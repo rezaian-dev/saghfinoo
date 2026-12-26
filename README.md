@@ -286,10 +286,3 @@ git push origin feature/amazing-feature
 **Saghfinoo © 2026**
 
 </div>
-
-<!-- rezaian-dev:shared-conventions -->
-
-## Repository conventions
-
-Shared editor, structure, quality and commit guidelines are documented in [CONTRIBUTING.md](CONTRIBUTING.md). Domain-specific content, licenses and existing public link restrictions remain unchanged.
-<!-- /rezaian-dev:shared-conventions -->
