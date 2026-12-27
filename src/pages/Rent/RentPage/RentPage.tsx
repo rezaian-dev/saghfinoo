@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { ToastContainer } from "react-toastify";
 import Header from "../../../layouts/Header/Header";
 import Footer from "../../../layouts/Footer/Footer";
-import { dataBase } from "../../../data/realEstateData";
+import { dataBase } from "../../../data/realEstateDataBase";
 import useModal from "../../../hooks/useModal";
 import { usePropertyFilter } from "../../../hooks/usePropertyFilters";
 import SearchBar from "../../../components/InteractiveComponents/Search/SearchBar/SearchBar";
@@ -11,7 +11,7 @@ import RentalPropertyListing from "../../../components/RealEstateComponents/List
 import RealEstateFilterMobile from "../../../components/InteractiveComponents/Filters/RealEstateFilterMobile/RealEstateFilterMobile";
 import RealEstateFilterDesktop from "../../../components/InteractiveComponents/Filters/RealEstateFilterDesktop/RealEstateFilterDesktop";
 import NotFoundView from "../../../components/MiscellaneousComponents/NotFoundView/NotFoundView";
-import FillterModal from "../../../components/CoreComponents/Modals/FillterModal/FillterModal";
+import FilterModal from "../../../components/CoreComponents/Modals/FilterModal/FilterModal";
 import PremierRealtorsModal from "../../../components/CoreComponents/Modals/PremierRealtorsModal/PremierRealtorsModal";
 
 export default function RentPage() {
@@ -101,7 +101,7 @@ export default function RentPage() {
 
       {/* 🎛️ Modals & Notifications */}
       <ToastContainer />
-      <FillterModal isOpenModal={modalState.filter} />
+      <FilterModal isOpenModal={modalState.filter} />
       <PremierRealtorsModal
         isOpenModal={modalState.premier}
         agencyId={agencyId}

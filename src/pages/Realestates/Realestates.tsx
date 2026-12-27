@@ -3,25 +3,17 @@ import Header from "../../layouts/Header/Header";
 import ListingHeader from "../../components/RealEstateComponents/Listing/ListingHeader/ListingHeader";
 import RealestatesListing from "../../components/RealEstateComponents/Listing/RealestatesListing/RealestatesListing";
 import Footer from "../../layouts/Footer/Footer";
-import { useLocation, useSearchParams } from "react-router-dom";
-import { dataCardRealestates } from "../../data/realEstateData";
+import { useSearchParams } from "react-router-dom";
+import { dataCardRealestates } from "../../data/realEstateDataCard";
 import { ToastContainer } from "react-toastify";
 
 export default function Realestates() {
-  // 🧭 Routing & filtering logic
-  const location = useLocation();
+  // 🧭 Derive the list synchronously so the first paint never shows an empty grid.
   const [searchParams] = useSearchParams();
-  const [listRealestates, setListRealestates] = useState([]);
-
-  useEffect(() => {
-    const cities = searchParams.get("city");
-    // 🏙️ Filter properties by city if specified in URL
-    setListRealestates(
-      cities
-        ? dataCardRealestates.filter((item) => cities.includes(item.city))
-        : dataCardRealestates
-    );
-  }, [location.search]);
+  const cities = searchParams.get("city");
+  const listRealestates = cities
+    ? dataCardRealestates.filter((item) => cities.includes(item.city))
+    : dataCardRealestates;
 
   return (
     <>

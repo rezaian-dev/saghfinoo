@@ -19,7 +19,7 @@ const HousingInfoBox = memo(({ title, caption, img, alt, btnContent, link }) => 
     <div className="housing-info-box">
       {/* 🖼️ Image */}
       <div>
-        <img className="image-full" loading="lazy" src={img} alt={alt} />
+        <img className="image-full" loading="lazy" src={img} alt={alt} width={280} height={145} />
       </div>
 
       {/* 📝 Content */}

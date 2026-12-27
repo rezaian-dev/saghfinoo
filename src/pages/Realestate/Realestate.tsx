@@ -8,14 +8,12 @@ import RealEstateAgents from "../../components/SpecializedComponents/RealEstateA
 import RealestateListing from "../../components/RealEstateComponents/Listing/RealestateListing/RealestateListing";
 import UserReviews from "../../components/UserComponents/Reviews/UserReviews/UserReviews";
 import PremierRealtorsModal from "../../components/CoreComponents/Modals/PremierRealtorsModal/PremierRealtorsModal";
-import FilterModal from "../../components/CoreComponents/Modals/FillterModal/FillterModal";
+import FilterModal from "../../components/CoreComponents/Modals/FilterModal/FilterModal";
 import ShareModal from "../../components/CoreComponents/Modals/ShareModal/ShareModal";
 import { useLocation, useParams } from "react-router-dom";
-import {
-  dataCardRealestates,
-  dataBase,
-  agents,
-} from "../../data/realEstateData";
+import { dataCardRealestates } from "../../data/realEstateDataCard";
+import { dataBase } from "../../data/realEstateDataBase";
+import { agents } from "../../data/realEstateDataAgents";
 import ReportAdModal from "../../components/CoreComponents/Modals/ReportAdModal/ReportAdModal";
 import { ToastContainer } from "react-toastify";
 

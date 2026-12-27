@@ -4,7 +4,8 @@ import Stepper from "../../../components/CoreComponents/Steps/Stepper/Stepper";
 import AdInputField from "../../../components/CoreComponents/Form/AdInputField/AdInputField";
 import AdTextInputField from "../../../components/CoreComponents/Form/AdTextInputField/AdTextInputField";
 import { useNavigate } from "react-router-dom";
-import { transactionTypes, propertyType } from "../../../data/realEstateData";
+import { transactionTypes } from "../../../data/realEstateData";
+import { propertyType } from "../../../data/realEstateDataOptions";
 import { FilterContext } from "../../../context/FilterContext";
 
 export default function PropertyTypeForm() {

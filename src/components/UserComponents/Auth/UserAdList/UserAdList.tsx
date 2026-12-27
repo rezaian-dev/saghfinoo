@@ -1,7 +1,7 @@
 import React, { memo, useEffect } from "react";
 import { Trash } from "iconsax-react";
 import Swal from "sweetalert2";
-import { dataBase } from "../../../../data/realEstateData";
+import { dataBase } from "../../../../data/realEstateDataBase";
 import NewRentalListingsBox from "../../../LayoutComponents/Boxes/NewRentalListingsBox/NewRentalListingsBox";
 
 /**
@@ -153,6 +153,7 @@ const cleanAd = (id) => {
             <NewRentalListingsBox
               key={item.id}
               {...item}
+              listing={item}
               myad={myad}
               savead={savead}
               cleanAd={() => cleanAd(item.id)}

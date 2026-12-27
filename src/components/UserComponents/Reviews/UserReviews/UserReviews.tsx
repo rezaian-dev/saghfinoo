@@ -5,7 +5,8 @@ import "swiper/css/navigation";
 import { Navigation } from "swiper/modules";
 import { ArrowLeft2, ArrowRight2 } from "iconsax-react";
 import useSwiperSlider from "../../../../hooks/useSwiperSlider";
-import { agents, dataCardRealestates } from "../../../../data/realEstateData";
+import { agents } from "../../../../data/realEstateDataAgents";
+import { dataCardRealestates } from "../../../../data/realEstateDataCard";
 import { useParams } from "react-router-dom";
 
 /**

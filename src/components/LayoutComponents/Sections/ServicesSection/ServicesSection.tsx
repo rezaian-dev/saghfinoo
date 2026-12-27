@@ -1,7 +1,7 @@
 import React, { memo } from "react";
 import ServicesSectionItems from "../ServicesSectionItems/ServicesSectionItems";
 import { Link } from "react-router-dom";
-import { desktopFooterSections } from "../../../../data/realEstateData";
+import { desktopFooterSections } from "../../../../data/realEstateDataFooter";
 
 const ServicesSection = memo(() => {
   // 📝 Data for sections to display in the services section

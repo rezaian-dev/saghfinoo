@@ -1,7 +1,7 @@
 import React, {memo} from 'react';
 import CategoryBoxes from '../../../InteractiveComponents/Filters/CategoryBoxes/CategoryBoxes';
 import ServicesSectionItems from '../../Sections/ServicesSectionItems/ServicesSectionItems';
-import { mobileFooterCategories, mobileFooterSections } from '../../../../data/realEstateData';
+import { mobileFooterCategories, mobileFooterSections } from '../../../../data/realEstateDataFooter';
 
 // 📌 Footer component for mobile version
 const FooterMobile = memo(() => {

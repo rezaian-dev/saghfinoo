@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import clsx from "classnames";
-import SyncLoader from "react-spinners/SyncLoader";
 import Pagination from "@mui/material/Pagination";
 import Stack from "@mui/material/Stack";
 import PaginationItem from "@mui/material/PaginationItem";
@@ -12,7 +11,6 @@ import NewRentalListingsBox from "../../../LayoutComponents/Boxes/NewRentalListi
 
 const RentalPropertyListing = ({ filteredProperties }) => {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [isLoading, setIsLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
 
   const itemsPerPage = 28;
@@ -52,9 +50,6 @@ const RentalPropertyListing = ({ filteredProperties }) => {
         updateURL(1);
       }
     }
-    setTimeout(() => {
-      setIsLoading(false);
-    }, 2000);
   }, [filteredProperties, searchParams]);
 
   // ⬅️ Function to handle page change in pagination
@@ -96,14 +91,8 @@ const RentalPropertyListing = ({ filteredProperties }) => {
       {/* 🏠 First section displaying property listings */}
       <div className="container">
         <div className="rental-property-listing__grid">
-          {!isLoading &&
-            selectedData.slice(0, 8).map((item) => <NewRentalListingsBox key={item.id} {...item} />)}
+          {selectedData.slice(0, 8).map((item) => <NewRentalListingsBox key={item.id} {...item} listing={item} />)}
         </div>
-        {isLoading && (
-          <div className="rental-property-listing__loader">
-            <SyncLoader color="#CB1B1B" />
-          </div>
-        )}
       </div>
 
       {/* 🏢 Realtors Section */}
@@ -116,14 +105,8 @@ const RentalPropertyListing = ({ filteredProperties }) => {
       {/* 🏠 Second section displaying property listings */}
       <div className="container">
         <div className="rental-property-listing__grid">
-          {!isLoading &&
-            selectedData.slice(8, 16).map((item) => <NewRentalListingsBox key={item.id} {...item} />)}
+          {selectedData.slice(8, 16).map((item) => <NewRentalListingsBox key={item.id} {...item} listing={item} />)}
         </div>
-        {isLoading && (
-          <div className="rental-property-listing__loader">
-            <SyncLoader color="#CB1B1B" />
-          </div>
-        )}
       </div>
 
       {/* 🔗 Related Links Section */}
@@ -134,14 +117,8 @@ const RentalPropertyListing = ({ filteredProperties }) => {
       {/* 🏠 Third section displaying property listings */}
       <div className="container">
         <div className="rental-property-listing__grid">
-          {!isLoading &&
-            selectedData.slice(16, 28).map((item) => <NewRentalListingsBox key={item.id} {...item} />)}
+          {selectedData.slice(16, 28).map((item) => <NewRentalListingsBox key={item.id} {...item} listing={item} />)}
         </div>
-        {isLoading && (
-          <div className="rental-property-listing__loader">
-            <SyncLoader color="#CB1B1B" />
-          </div>
-        )}
       </div>
 
       {/* 📄 Pagination */}

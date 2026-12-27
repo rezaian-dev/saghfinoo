@@ -14,7 +14,7 @@ import AgentCardModal from "../../../components/CoreComponents/Modals/AgentCardM
 import ReportAdModal from "../../../components/CoreComponents/Modals/ReportAdModal/ReportAdModal";
 import ShareModal from "../../../components/CoreComponents/Modals/ShareModal/ShareModal";
 import { useParams } from "react-router-dom";
-import { dataBase } from "../../../data/realEstateData";
+import { dataBase } from "../../../data/realEstateDataBase";
 import { ToastContainer } from "react-toastify";
 
 export default function HomeDetails() {

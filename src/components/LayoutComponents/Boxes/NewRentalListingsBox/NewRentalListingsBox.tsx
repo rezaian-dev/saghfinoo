@@ -3,7 +3,6 @@ import React, { memo, useContext } from "react";
 import clsx from "classnames";
 import { Link, useLocation } from "react-router-dom";
 import { FilterContext } from "../../../../context/FilterContext";
-import { dataBase } from "../../../../data/realEstateData";
 import useToast from "../../../../hooks/useToast";
 import { formatPrice } from "../../../../utils/priceUtils";
 import { handleSaveAd } from "../../../../utils/adUtils";
@@ -25,6 +24,7 @@ const NewRentalListingsBox = memo(
     myad = false, // 🏷️ Flag to indicate if this is user's own ad
     isAdConfirmed,
     cleanAd,
+    listing,
   }) => {
     // 🧭 Router hooks
     const location = useLocation();
@@ -114,7 +114,7 @@ const NewRentalListingsBox = memo(
                     }
                     loading="lazy"
                     alt="archiveMinus"
-                    onClick={(e) => handleSaveAd(e, id, acountUser, dataBase, setUserAdSaveLists,handleToastError)}
+                    onClick={(e) => handleSaveAd(e, id, acountUser, listing, setUserAdSaveLists, handleToastError)}
                   />
                 </>
               ) : (

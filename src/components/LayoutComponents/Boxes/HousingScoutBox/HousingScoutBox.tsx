@@ -40,7 +40,7 @@ const HousingScoutBox = memo(({ img, alt, price, caption }) => {
 
   return (
     <div className="housing-scout-box">
-      <img className="housing-scout-box__image" src={img} alt={alt} loading="lazy" />
+      <img className="housing-scout-box__image" src={img} alt={alt} loading="lazy" width={288} height={239} />
       <div className="housing-scout-box__content">
         <h5 className="housing-scout-box__price" ref={counterRef}>
           {formatNumber(0)}

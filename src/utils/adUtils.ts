@@ -18,7 +18,9 @@ export const handleSaveAd = (
   }
 
   // 🔍 Find the ad by its ID
-  const result = dataBase.find((item) => item.id === id);
+  const result = Array.isArray(dataBase)
+    ? dataBase.find((item) => item.id === id)
+    : dataBase;
   if (!result) return;
 
   // 👤 Get current user from localStorage

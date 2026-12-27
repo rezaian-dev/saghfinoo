@@ -6,7 +6,7 @@ import { Navigation } from "swiper/modules";
 import { ArrowLeft2, ArrowRight2 } from "iconsax-react";
 import TopConsultantsBox from "../../../LayoutComponents/Boxes/TopConsultantsBox/TopConsultantsBox";
 import useSwiperSlider from "../../../../hooks/useSwiperSlider";
-import { agents } from "../../../../data/realEstateData";
+import { agents } from "../../../../data/realEstateDataAgents";
 
 const TopConsultants = memo(() => {
   // 🔧 Swiper slider hooks and handlers

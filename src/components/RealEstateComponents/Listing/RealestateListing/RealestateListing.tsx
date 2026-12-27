@@ -3,7 +3,7 @@ import { FilterSearch } from "iconsax-react";
 import clsx from "classnames";
 import PropertyFilterDesktop from "../../../InteractiveComponents/Filters/PropertyFilterDesktop/PropertyFilterDesktop";
 import RealEstateFilterMobile from "../../../InteractiveComponents/Filters/RealEstateFilterMobile/RealEstateFilterMobile";
-import { dataBase } from "../../../../data/realEstateData";
+import { dataBase } from "../../../../data/realEstateDataBase";
 import NewRentalListingsBox from "../../../LayoutComponents/Boxes/NewRentalListingsBox/NewRentalListingsBox";
 import useShowItem from "../../../../hooks/useShowItem";
 import RangeFilterDesktop from "../../../InteractiveComponents/Filters/RangeFilterDesktop/RangeFilterDesktop";
@@ -143,7 +143,7 @@ const RealestateListing = memo(({realestate = true,ignoreTransactionType = true,
         {filteredProperties.length > 0 ? (
           <div className="realestate-listing__grid">
             {filteredProperties.slice(0, isCountShowItem).map((item) => (
-              <NewRentalListingsBox key={item.id} {...item} />
+              <NewRentalListingsBox key={item.id} {...item} listing={item} />
             ))}
           </div>
         ) : (

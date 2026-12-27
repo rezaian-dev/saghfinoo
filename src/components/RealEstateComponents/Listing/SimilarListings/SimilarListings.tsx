@@ -1,6 +1,6 @@
 import React, { memo } from "react";
 import NewRentalListingsBox from "../../../LayoutComponents/Boxes/NewRentalListingsBox/NewRentalListingsBox";
-import { dataBase } from "../../../../data/realEstateData";
+import { dataBase } from "../../../../data/realEstateDataBase";
 
 const SimilarListings = memo(({city,transactionType}) => {
   
@@ -18,7 +18,7 @@ const SimilarListings = memo(({city,transactionType}) => {
       <div className="similar-listings__grid">
         {/* 🔄 Loop through each item and display the NewRentalListingsBox */}
         {selectedCity.slice(0, 3).map((item) => (
-          <NewRentalListingsBox key={item.id} {...item} />
+          <NewRentalListingsBox key={item.id} {...item} listing={item} />
         ))}
       </div>
     </div>

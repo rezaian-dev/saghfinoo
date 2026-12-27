@@ -1,26 +1,19 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import Header from "../../layouts/Header/Header";
 import Footer from "../../layouts/Footer/Footer";
 import ListingHeader from "../../components/RealEstateComponents/Listing/ListingHeader/ListingHeader";
 import RealatorsListing from "../../components/RealEstateComponents/Listing/RealatorsListing/RealatorsListing";
-import { useLocation } from "react-router-dom";
-import { agents } from "../../data/realEstateData";
+import { useSearchParams } from "react-router-dom";
+import { agents } from "../../data/realEstateDataAgents";
 import { ToastContainer } from "react-toastify";
 
 export default function Realators() {
-  // 🧭 Routing and State Management
-  const location = useLocation();
-  const [filteredAgents, setFilteredAgents] = useState([]);
-
-  // 🔍 Filter agents based on URL city parameters
-  useEffect(() => {
-    const cityParams = new URLSearchParams(location.search).get("city")?.split(",");
-    setFilteredAgents(
-      cityParams 
-        ? agents.filter(agent => cityParams.includes(agent.city))
-        : agents
-    );
-  }, [location.search]);
+  // 🔍 Derive agents synchronously to avoid an empty-list layout shift.
+  const [searchParams] = useSearchParams();
+  const cityParams = searchParams.get("city")?.split(",");
+  const filteredAgents = cityParams
+    ? agents.filter(agent => cityParams.includes(agent.city))
+    : agents;
 
   return (
     <>

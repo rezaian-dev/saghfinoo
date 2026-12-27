@@ -1,7 +1,8 @@
 import React, { memo } from "react";
 import clsx from "classnames";
 import { Call, CloseCircle } from "iconsax-react";
-import {contactNumbers,premierAgencies } from "../../../../data/realEstateData";
+import { contactNumbers } from "../../../../data/realEstateDataOptions";
+import { premierAgencies } from "../../../../data/realEstateData";
 // 🏡 PremierRealtorsModal component
 const PremierRealtorsModal = memo(({ isOpenModal, agencyId, dataRelator, realestateData }) => {
     // 📋 Determine the agency data source

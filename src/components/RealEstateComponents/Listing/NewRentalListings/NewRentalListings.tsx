@@ -1,5 +1,5 @@
 import React, { memo } from "react";
-import { dataBase } from "../../../../data/realEstateData";
+import { dataBase } from "../../../../data/realEstateDataBase";
 import NewRentalListingsBox from "../../../LayoutComponents/Boxes/NewRentalListingsBox/NewRentalListingsBox";
 import { Link } from "react-router-dom";
 
@@ -25,7 +25,7 @@ const NewRentalListings = memo(() => {
       {/* 🧩 Grid layout to display rental listings */}
       <div className="new-rental__grid">
         {tehranRentalListings.slice(0, 8).map((listing) => (
-          <NewRentalListingsBox key={listing.id} {...listing} />
+          <NewRentalListingsBox key={listing.id} {...listing} listing={listing} />
         ))}
       </div>
     </>
