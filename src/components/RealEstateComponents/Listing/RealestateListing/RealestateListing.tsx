@@ -9,7 +9,7 @@ import useShowItem from "../../../../hooks/useShowItem";
 import RangeFilterDesktop from "../../../InteractiveComponents/Filters/RangeFilterDesktop/RangeFilterDesktop";
 import useRealEstateFilter from "../../../../hooks/useRealEstateFilter";
 import { FilterContext } from "../../../../context/FilterContext";
-import { usePropertyFilter } from "../../../../hooks/usePropertyFilters";
+import { usePropertyFilter } from "../../../../hooks/usePropertyFilter";
 
 // 🏠 Real Estate Listing Component
 const RealestateListing = memo(({realestate = true,ignoreTransactionType = true,dataRelator,dataList }) => {

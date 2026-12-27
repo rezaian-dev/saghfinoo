@@ -1,5 +1,5 @@
 import React, { useCallback } from "react";
-import { PROPERTY_FILTERS } from "../../../../hooks/UseFilterData";
+import { PROPERTY_FILTERS } from "../../../../data/filterConfig";
 import FilterButtonMobile from "../../../CoreComponents/Buttons/FilterButtonMobile/FilterButtonMobile";
 
 const FilterGroupMobile = ({ value, label, setValue, watch }) => {

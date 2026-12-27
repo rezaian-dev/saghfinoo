@@ -3,7 +3,7 @@ import clsx from "classnames";
 import { CloseCircle } from "iconsax-react";
 import { useForm } from "react-hook-form";
 import { FilterContext } from "../../../../context/FilterContext";
-import { allowedKeys, FILTER_CONFIG } from "../../../../hooks/UseFilterData";
+import { allowedKeys, FILTER_CONFIG } from "../../../../data/filterConfig";
 import FilterGroup from "../../../InteractiveComponents/Filters/FilterGroup/FilterGroup";
 import { useNavigate, useLocation } from "react-router-dom";
 

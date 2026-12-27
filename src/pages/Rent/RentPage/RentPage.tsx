@@ -4,7 +4,7 @@ import Header from "../../../layouts/Header/Header";
 import Footer from "../../../layouts/Footer/Footer";
 import { dataBase } from "../../../data/realEstateDataBase";
 import useModal from "../../../hooks/useModal";
-import { usePropertyFilter } from "../../../hooks/usePropertyFilters";
+import { usePropertyFilter } from "../../../hooks/usePropertyFilter";
 import SearchBar from "../../../components/InteractiveComponents/Search/SearchBar/SearchBar";
 import LeafletMap from "../../../components/InteractiveComponents/Map/LeafletMap/LeafletMap";
 import RentalPropertyListing from "../../../components/RealEstateComponents/Listing/RentalPropertyListing/RentalPropertyListing";

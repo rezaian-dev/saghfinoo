@@ -9,7 +9,7 @@ import {
   FILTER_VISIBILITY_RANGES,
   PROPERTY_FILTERS,
   keysToRemove,
-} from "./UseFilterData";
+} from "../data/filterConfig";
 import { useNavigate } from "react-router-dom";
 
 /**
