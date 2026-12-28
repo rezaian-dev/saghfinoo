@@ -7,7 +7,7 @@ export default function BuyPagination({ page, pages, query }: { page: number; pa
   const href = (p: number) => `/buy?${query}${query ? "&" : ""}page=${p}`;
   const btn = "flex size-8 items-center justify-center rounded border border-gray-4 text-gray-12";
   return (
-    <nav aria-label="صفحه‌بندی" className="mt-12 flex items-center justify-center gap-2">
+    <nav aria-label="صفحه‌بندی" className="flex items-center justify-center gap-2">
       {page > 1 ? <Link href={href(page - 1)} className={btn} aria-label="صفحه قبل"><ChevronRight className="size-4" /></Link> : <span className={`${btn} opacity-40`}><ChevronRight className="size-4" /></span>}
       {Array.from({ length: pages }, (_, i) => i + 1).map((p) => (
         <Link key={p} href={href(p)} aria-current={p === page ? "page" : undefined} className={`${btn} ${p === page ? "border-primary text-primary" : ""}`}>

@@ -14,7 +14,7 @@ import { toPersianDigits } from "@/lib/format";
 export const metadata: Metadata = { title: "خرید ملک | سقفینو" };
 
 const PAGE_SIZE = 20;
-const FILTER_CHIPS = ["فیلترهای بیشتر", "متراژ", "قیمت", "نوع ملک", "منطقه"];
+const FILTER_CHIPS = ["منطقه", "نوع ملک", "قیمت", "متراژ", "فیلترهای بیشتر"];
 
 type SearchParams = Promise<{ city?: string; propertyType?: string; page?: string }>;
 
@@ -28,36 +28,39 @@ export default async function BuyPage({ searchParams }: { searchParams: SearchPa
   ]);
 
   await connectDB();
-  const offices = JSON.parse(JSON.stringify(await RealestateCard.find({ city: "tehran" }).sort({ id: 1 }).limit(4).lean()));
+  const offices = JSON.parse(JSON.stringify(await RealestateCard.find({}).sort({ id: 1 }).limit(4).lean()));
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const query = propertyType ? `city=${city}&propertyType=${propertyType}` : `city=${city}`;
 
   return (
-    <div className="container flex flex-col gap-6 py-6">
+    <div className="container flex flex-col gap-6 pb-10 pt-[93px]">
       <div className="flex flex-col gap-3 md:flex-row md:items-center">
-        <div className="flex h-11 flex-1 items-center gap-2 rounded-lg border border-gray-4 bg-white px-4 text-sm text-gray-8">
-          <Search className="size-4" aria-hidden />
-          شهر مورد نظر را اضافه کنید
-        </div>
         <div className="flex flex-wrap gap-2">
           {FILTER_CHIPS.map((chip) => (
             <span key={chip} className="flex h-11 items-center gap-1 rounded-lg border border-gray-4 bg-white px-3 text-sm text-gray-12">
-              {chip === FILTER_CHIPS[0] && <SlidersHorizontal className="size-4" aria-hidden />}
+              {chip === FILTER_CHIPS[FILTER_CHIPS.length - 1] && <SlidersHorizontal className="size-4" aria-hidden />}
               {chip}
             </span>
           ))}
         </div>
+        <div className="flex h-11 flex-1 items-center gap-2 rounded-lg border border-gray-4 bg-white px-4 text-sm text-gray-8">
+          <Search className="size-4" aria-hidden />
+          شهر مورد نظر را اضافه کنید
+        </div>
       </div>
 
-      <BuyMap />
+      <div className="mt-[57px]"><BuyMap /></div>
 
-      <section>
-        <div className="mb-6 flex items-baseline justify-between">
-          <h1 className="text-2xl font-bold text-gray-12 md:text-[32px]">املاک فروشی</h1>
-          <p className="text-sm text-primary">{toPersianDigits(total)} مورد یافت شد</p>
+      <section className="mt-[66px]">
+        <div className="mb-[16px] flex items-start justify-between gap-4">
+          <div>
+            <h1 className="text-2xl font-bold text-gray-12 md:text-[32px]">املاک فروشی</h1>
+            <p className="mt-1 text-sm text-primary">{toPersianDigits(total)} مورد یافت شد</p>
+          </div>
+          <span className="flex h-9 items-center gap-1 rounded-lg border border-gray-4 bg-white px-3 text-sm text-gray-12">جدیدترین</span>
         </div>
         {items.length > 0 ? (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
             {items.map((item) => (
               <ListingCard key={item.id} item={item} />
             ))}
@@ -67,9 +70,9 @@ export default async function BuyPage({ searchParams }: { searchParams: SearchPa
         )}
       </section>
 
-      <BuyOffices offices={offices} />
-      <BuyRelatedLinks links={relatedLinks} />
-      <BuyPagination page={pageNumber} pages={pages} query={query} />
+      <div className="mt-[49px]"><BuyOffices offices={offices} /></div>
+      <div className="mt-[91px]"><BuyRelatedLinks links={relatedLinks} /></div>
+      <div className="mt-[61px]"><BuyPagination page={pageNumber} pages={pages} query={query} /></div>
     </div>
   );
 }

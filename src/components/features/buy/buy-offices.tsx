@@ -12,9 +12,9 @@ const imageSrc = (path: string) => `/${path.slice(path.indexOf("images/"))}`;
 // Real-estate office cards from the database (first four Tehran offices).
 export default function BuyOffices({ offices }: { offices: OfficeCard[] }) {
   return (
-    <section className="rounded-xl bg-gray-2 px-4 py-8 md:px-10 md:py-10">
+    <section className="relative rounded-xl bg-gray-2 px-4 py-8 md:px-10 md:py-[50px]">
       <h2 className="mb-6 text-right text-xl font-bold text-gray-12 md:text-[28px]">دفاتر املاک مرتبط</h2>
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-4">
         {offices.slice(0, 4).map((office) => (
           <Card key={String(office.id)} className="gap-3 rounded-xl border-gray-4 p-5 text-center shadow-border">
             <div className="relative mx-auto h-[70px] w-[100px]">
@@ -34,6 +34,8 @@ export default function BuyOffices({ offices }: { offices: OfficeCard[] }) {
           </Card>
         ))}
       </div>
+      {/* Carousel arrow (visual; the four offices are shown without sliding) */}
+      <span aria-hidden className="absolute start-6 top-1/2 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-border xl:flex">‹</span>
     </section>
   );
 }
