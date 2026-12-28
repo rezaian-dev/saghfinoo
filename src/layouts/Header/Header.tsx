@@ -2,7 +2,7 @@ import React, { memo, useContext, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import clsx from "classnames";
-import {ArrowLeft2, CloseCircle, Edit, HambergerMenu,ProfileCircle } from "iconsax-react";
+import { ChevronLeft, CircleX, Pencil, Menu, CircleUser } from "lucide-react";
 import useToggleMenu from "../../hooks/useToggleMenu";
 import useModal from "../../hooks/useModal";
 import ModalLogin from "../../components/CoreComponents/Modals/ModalLogin/ModalLogin";
@@ -104,7 +104,7 @@ const Header = memo(() => {
         {/* 📱 Mobile menu trigger */}
         <div className="menu-desktop__mobile-trigger">
           <span ref={navToggleRef} className="menu-desktop__hamburger">
-            <HambergerMenu size="24" color="#353535" variant="Outline" />
+            <Menu size="24" color="#353535" />
           </span>
           <Link href={"/"}>
             <img src="/images/logos/Logo.png" loading="lazy" alt="Logo" width={72} height={35} />
@@ -120,7 +120,7 @@ const Header = memo(() => {
             <Link href={"/profile"} className="header__profile-info">
               {user.image ? 
                 <img className="rounded-full w-14 h-14 object-cover" src={user.image} alt="imageUser" /> : 
-                <ProfileCircle size="24" color="#505050" />
+                <CircleUser size="24" color="#505050" />
               }
               <span>{userName}</span>
             </Link>
@@ -141,7 +141,7 @@ const Header = memo(() => {
         {/* ❌ Close button */}
         <div className="menu-mobile__close-button">
           <span ref={btnCloseRef} className="menu-mobile__close-icon">
-            <CloseCircle size="24" color="#505050" variant="Outline" />
+            <CircleX size="24" color="#505050" />
           </span>
         </div>
 
@@ -153,17 +153,17 @@ const Header = memo(() => {
                 <img className="rounded-full overflow-hidden object-cover w-[70px] h-[70px]" 
                   src={user.image} loading="lazy" alt="userProfile" />
               ) : (
-                <ProfileCircle size="70" color="#505050" variant="Outline" />
+                <CircleUser size="70" color="#505050" />
               )}
               <div className="flex items-center gap-x-2">
-                <Edit size="20" color="#505050" />
+                <Pencil size="20" color="#505050" />
                 <span>{userName}</span>
-                <ArrowLeft2 size="20" color="#505050" />
+                <ChevronLeft size="20" color="#505050" />
               </div>
             </Link>
           ) : (
             <div className="menu-mobile__profile-link">
-              <ProfileCircle size="20" color="#505050" variant="Outline" />
+              <CircleUser size="20" color="#505050" />
               <span>ورود یا ثبت‌ نام</span>
             </div>
           )}
@@ -180,7 +180,7 @@ const Header = memo(() => {
                     {icon}
                     <span>{label}</span>
                   </div>
-                  <ArrowLeft2 size="20" color="#505050" variant="Outline" />
+                  <ChevronLeft size="20" color="#505050" />
                 </div>
               ) : type === "logout" ? (
                 <div onClick={handleLogout}
@@ -189,7 +189,7 @@ const Header = memo(() => {
                     {icon}
                     <span>{label}</span>
                   </div>
-                  <ArrowLeft2 size="20" color="#505050" variant="Outline" />
+                  <ChevronLeft size="20" color="#505050" />
                 </div>
               ) : (
                 <Link href={path} className={clsx("menu-mobile__link", pathname.includes(path) && "text-primary")}>
@@ -197,7 +197,7 @@ const Header = memo(() => {
                     {icon}
                     <span>{label}</span>
                   </div>
-                  <ArrowLeft2 size="20" color="#505050" variant="Outline" />
+                  <ChevronLeft size="20" color="#505050" />
                 </Link>
               )}
             </li>

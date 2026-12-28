@@ -1,4 +1,4 @@
-import { CloseCircle } from "iconsax-react";
+import { CircleX } from "lucide-react";
 import React, { memo } from "react";
 import clsx from "clsx";
 import { useUserRegistration } from "../../../../hooks/useUserRegistration";
@@ -15,7 +15,7 @@ const UserRegistrationStep = memo(({ onToastSuccess, onToastError, usersDataBase
     <div className="user-registration">
       {/* Close button to exit registration ❌ */}
       <button className="user-registration__close-btn">
-        <CloseCircle size="20" color="#353535" />
+        <CircleX size="20" color="#353535" />
       </button>
 
       {/* Title and description for sign-up form 📝 */}

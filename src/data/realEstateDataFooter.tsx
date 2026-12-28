@@ -1,5 +1,6 @@
 import React from "react";
-import { Call, Instagram } from "iconsax-react";
+import { Phone } from "lucide-react";
+import { FaInstagram } from "react-icons/fa6";
 
 // 📦 Footer-only data stays out of agent and property dataset chunks.
 export const footerCategories = [
@@ -86,13 +87,13 @@ export const mobileFooterSections = [
         id: 1,
         content: "تلفن",
         link: "tel:02112345678",
-        icon: <Call size="16" color="#CB1B1B" variant="Bold" />,
+        icon: <Phone size="16" color="#CB1B1B" />,
       },
       {
         id: 2,
         content: "اینستاگرام",
         link: "https://www.instagram.com/saqfino",
-        icon: <Instagram size="16" color="#CB1B1B" variant="Bold" />,
+        icon: <FaInstagram size={16} color="#CB1B1B" />,
       },
       {
         id: 3,

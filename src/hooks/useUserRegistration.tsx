@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { v4 as uuidv4 } from "uuid";
-import { Eye, EyeSlash, Key, Mobile, User } from "iconsax-react";
+import { Eye, EyeOff, KeyRound, Smartphone, User } from "lucide-react";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { schema } from "./useFormValidation";
 import { useRouter } from "next/navigation";
@@ -102,15 +102,15 @@ export const useUserRegistration = (
     {
       name: "mobile",
       placeholder: "شماره موبایل خود را وارد کنید",
-      icon: Mobile,
+      icon: Smartphone,
     },
     {
       name: "password",
       placeholder: "رمز عبور خود را وارد کنید",
-      icon: Key,
+      icon: KeyRound,
       type: showPassword ? "text" : "password",
       rightIcon: {
-        component: showPassword ? EyeSlash : Eye,
+        component: showPassword ? EyeOff : Eye,
         onClick: togglePasswordVisibility,
       },
     },

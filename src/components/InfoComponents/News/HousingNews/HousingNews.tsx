@@ -5,7 +5,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/navigation";
 import { Navigation } from "swiper/modules";
-import { ArrowLeft2, ArrowRight2 } from "iconsax-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import HousingNewsBox from "@/components/LayoutComponents/Boxes/HousingNewsBox/HousingNewsBox";
 import useSwiperSlider from "@/hooks/useSwiperSlider";
 import { useCatalog } from "@/api/catalog";
@@ -48,13 +48,13 @@ const HousingNews = memo(() => {
 
         {!isBeginning && (
           <div onClick={handlePrev} className="navigation-button navigation-button--prev">
-            <ArrowRight2 className="navigation-button__icon" color="#353535" variant="Outline" />
+            <ChevronRight className="navigation-button__icon" color="#353535" />
           </div>
         )}
 
         {!isEnd && (
           <div onClick={handleNext} className="navigation-button navigation-button--next">
-            <ArrowLeft2 className="navigation-button__icon" color="#353535" variant="Outline" />
+            <ChevronLeft className="navigation-button__icon" color="#353535" />
           </div>
         )}
       </div>

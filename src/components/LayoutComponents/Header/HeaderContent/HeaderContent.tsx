@@ -1,6 +1,6 @@
 import React, { useState, useCallback, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { SearchNormal } from "iconsax-react";
+import { Search } from "lucide-react";
 import { TypeAnimation } from 'react-type-animation';
 import { cities } from "../../../../data/realEstateData";
 import clsx from "classnames";
@@ -137,10 +137,9 @@ const HeaderContent = () => {
         {/* 📝 Search input with suggestions */}
         <div className="search-box__input-container">
           <div className="search-box__input-wrapper">
-            <SearchNormal
+            <Search
               className="search-box__icon"
               color="#353535"
-              variant="Outline"
             />
             <input
               className={clsx(

@@ -1,7 +1,7 @@
 "use client";
 
 import { memo, useState } from "react";
-import { ArrowDown2 } from "iconsax-react";
+import { ChevronDown } from "lucide-react";
 import clsx from "clsx";
 import Link from "next/link";
 
@@ -31,7 +31,7 @@ const CategoryBoxes = memo(({ title, items }: CategoryBoxesProps) => {
 
       <span className="category-boxes__toggle" onClick={() => setShowMore((prev) => !prev)}>
         {showMore ? "مشاهده کمتر" : "مشاهده بیشتر"}
-        <ArrowDown2
+        <ChevronDown
           className={clsx("category-boxes__toggle-icon", { "rotate-180": showMore })}
           size="20"
           color="#871212"

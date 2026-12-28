@@ -1,25 +1,6 @@
 import React from "react";
-import {
-  User,
-  Call,
-  Sms,
-  Key,
-  Home,
-  Image,
-  Location,
-  NoteText,
-  RulerPen,
-  Setting2,
-  Instagram,
-  AddCircle,
-  Logout,
-  ReceiptText,
-  Edit,
-  House,
-  House2,
-  People,
-  Receipt21,
-} from "iconsax-react";
+import { FaInstagram } from "react-icons/fa6";
+import { User, Phone, Mail, KeyRound, Home, Image, MapPin, FileText, Ruler, Settings, CirclePlus, LogOut, ReceiptText, Pencil, House, Users, Receipt } from "lucide-react";
 
 import { propertyType } from "./realEstateDataOptions";
 export let userAdlist = [
@@ -236,7 +217,7 @@ export const FORM_FIELDS = {
     required: true,
     label: "شماره موبایل",
     shortLabel: "شماره",
-    icon: Call,
+    icon: Phone,
     dir: "ltr",
   },
   password: {
@@ -245,7 +226,7 @@ export const FORM_FIELDS = {
     required: true,
     label: "رمز عبور",
     shortLabel: "رمز",
-    icon: Key,
+    icon: KeyRound,
     dir: "ltr",
     hasToggle: true,
   },
@@ -255,7 +236,7 @@ export const FORM_FIELDS = {
     required: false,
     label: "ایمیل (اختیاری)",
     shortLabel: "ایمیل",
-    icon: Sms,
+    icon: Mail,
     dir: "ltr",
   },
 };
@@ -363,7 +344,7 @@ export const stepperStages = [
   {
     label: "موقعیت",
     id: 1,
-    icon: <Location className="!w-4 !h-4 xl:!w-6 xl:!h-6" color="#FFFFFF" />,
+    icon: <MapPin className="!w-4 !h-4 xl:!w-6 xl:!h-6" color="#FFFFFF" />,
   },
   {
     label: "نوع ملک",
@@ -373,17 +354,17 @@ export const stepperStages = [
   {
     label: "ابعاد",
     id: 3,
-    icon: <RulerPen className="!w-4 !h-4 xl:!w-6 xl:!h-6" color="#FFFFFF" />,
+    icon: <Ruler className="!w-4 !h-4 xl:!w-6 xl:!h-6" color="#FFFFFF" />,
   },
   {
     label: "امکانات",
     id: 4,
-    icon: <Setting2 className="!w-4 !h-4 xl:!w-6 xl:!h-6" color="#FFFFFF" />,
+    icon: <Settings className="!w-4 !h-4 xl:!w-6 xl:!h-6" color="#FFFFFF" />,
   },
   {
     label: "توضیحات",
     id: 5,
-    icon: <NoteText className="!w-4 !h-4 xl:!w-6 xl:!h-6" color="#FFFFFF" />,
+    icon: <FileText className="!w-4 !h-4 xl:!w-6 xl:!h-6" color="#FFFFFF" />,
   },
   {
     label: "رسانه",
@@ -460,13 +441,13 @@ export const contactOptions = [
   {
     id: 1,
     text: "تلفن",
-    icon: <Call size="24" color="#CB1B1B" variant="Bold" />,
+    icon: <Phone size="24" color="#CB1B1B" />,
     link: "tel:02141067000",
   },
   {
     id: 2,
     text: "اینستاگرام",
-    icon: <Instagram size="24" color="#CB1B1B" variant="Bold" />,
+    icon: <FaInstagram size={24} color="#CB1B1B" />,
     link: "https://www.instagram.com/",
   },
   {
@@ -585,21 +566,21 @@ export const profileMenuItems = [
     id: 1,
     title: "ویرایش اطلاعات",
     label: "editInfo",
-    icon: <Edit size="24" color="#717171" variant="Outline" />,
+    icon: <Pencil size="24" color="#717171" />,
     link: "/profile",
   },
   {
     id: 2,
     title: "ثبت آگهی جدید",
     label: "newAd",
-    icon: <AddCircle size="24" color="#717171" variant="Outline" />,
+    icon: <CirclePlus size="24" color="#717171" />,
     link: "/register/1",
   },
   {
     id: 3,
     title: "آگهی‌های من",
     label: "myAds",
-    icon: <ReceiptText size="24" color="#717171" variant="Outline" />,
+    icon: <ReceiptText size="24" color="#717171" />,
     link: "/profile/my-ads",
   },
   {
@@ -619,7 +600,7 @@ export const profileMenuItems = [
     id: 5,
     title: "خروج",
     label: "logout",
-    icon: <Logout size="24" color="#717171" variant="Outline" />,
+    icon: <LogOut size="24" color="#717171" />,
     link: "",
   },
 ];
@@ -635,7 +616,7 @@ export const menuItemsMobile = [
     id: 1,
     label: "ثبت آگهی",
     path: "/register/1",
-    icon: <AddCircle size="20" />,
+    icon: <CirclePlus size="20" />,
   },
   {
     id: 2,
@@ -652,25 +633,25 @@ export const menuItemsMobile = [
     ),
   },
   { id: 4, label: "اجاره خانه", path: "/rent", icon: <House size="20" /> },
-  { id: 5, label: "خرید خانه", path: "/buy", icon: <Key size="20" /> },
+  { id: 5, label: "خرید خانه", path: "/buy", icon: <KeyRound size="20" /> },
   {
     id: 6,
     label: "املاک و مستغلات",
     path: "/realestates",
-    icon: <House2 size="20" />,
+    icon: <House size="20" />,
   },
   {
     id: 7,
     label: "مشاورین املاک",
     path: "/realators",
-    icon: <People size="20" />,
+    icon: <Users size="20" />,
   },
-  { id: 8, label: "اخبار روز", path: "/news", icon: <Receipt21 size="20" /> },
+  { id: 8, label: "اخبار روز", path: "/news", icon: <Receipt size="20" /> },
   {
     id: 9,
     label: "خروج",
     path: "",
-    icon: <Logout size="20" />,
+    icon: <LogOut size="20" />,
     type: "logout",
   },
 ];

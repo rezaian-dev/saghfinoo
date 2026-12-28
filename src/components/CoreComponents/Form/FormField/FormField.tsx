@@ -1,16 +1,17 @@
 import { memo } from "react";
 import clsx from "clsx";
+import type { LucideIcon } from "lucide-react";
 import type { FieldError, UseFormRegisterReturn } from "react-hook-form";
-import type { Icon as IconType } from "iconsax-react";
+
 
 type FormFieldProps = {
-  icon: IconType;
+  icon: LucideIcon;
   placeholder?: string;
   type?: string;
   error?: FieldError;
   registerProps: UseFormRegisterReturn;
   disabled?: boolean;
-  rightIcon?: { component: IconType; onClick?: () => void };
+  rightIcon?: { component: LucideIcon; onClick?: () => void };
 };
 
 // Standard form field with icon, error message and optional right icon.
