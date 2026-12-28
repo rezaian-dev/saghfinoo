@@ -1,16 +1,108 @@
-import { memo } from "react";
-import FooterDesktop from "./footer-desktop/footer-desktop";
-import FooterMobile from "./footer-mobile/footer-mobile";
+import type { ReactNode } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { Separator } from "@/components/ui/separator";
+import { contactOptions } from "@/data/real-estate-data";
+import {
+  desktopFooterSections,
+  footerCategories,
+  mobileFooterCategories,
+  mobileFooterSections,
+} from "@/data/real-estate-data-footer";
 
- const Footer = memo((() => {
+type FooterItem = { id: number | string; content: string; link?: string; icon?: ReactNode };
+type FooterGroup = { id: number | string; title: string; items: FooterItem[] };
+
+// Link column: items with a link are navigable; others render as plain text.
+function FooterColumn({ title, items, className }: FooterGroup & { className?: string }) {
   return (
-    <>
-      {/* Render the desktop version of the footer */}
-      <FooterDesktop />
-      
-      {/* Render the mobile version of the footer */}
-      <FooterMobile />
-    </>
+    <div className={className}>
+      <h4 className="mb-3 text-sm font-bold text-gray-12">{title}</h4>
+      <ul className="flex flex-col gap-2 text-xs text-gray-8">
+        {items.map(({ id, content, link, icon }) => (
+          <li key={id} className="flex items-center gap-2">
+            {icon}
+            {link ? (
+              <Link href={link} className="transition-colors hover:text-primary">
+                {content}
+              </Link>
+            ) : (
+              <span>{content}</span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
   );
-}));
-export default Footer
+}
+
+// Brand block: logo and the company description.
+function BrandBlock() {
+  return (
+    <div className="flex flex-col gap-4">
+      <Link href="/" className="w-fit">
+        <Image src="/images/logos/Logo-footer.png" alt="سقفینو" width={150} height={71} />
+      </Link>
+      <div className="flex flex-col gap-2 text-sm text-gray-11">
+        <span className="font-bold text-gray-12">تجربه لذت خانه‌دار شدن سریع و آسان</span>
+        <p className="leading-6">
+          سقفینو پلی است تا به سرعت در بین هزاران آگهی ثبت‌شده جست‌وجو کنید. ملک مورد نظر را پیدا کنید و برای انجام معامله‌ای مطمئن، با مشاورین املاک معتمد و متخصص شهرتان در ارتباط باشید.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+// Site footer: one structure, two column counts (desktop 4 columns, mobile 2).
+// Sections come from the data modules until the database migration replaces them.
+export default function Footer() {
+  return (
+    <footer className="mx-auto w-full max-w-[1224px] px-4 pb-10 pt-12 md:px-0">
+      <h3 className="mb-10 text-center text-2xl font-bold text-gray-12 md:text-[32px]">
+        سقفینو؛ سقفی ایده‌آل برای زندگی
+      </h3>
+
+      {/* 🖥️ Desktop */}
+      <div className="hidden flex-col gap-10 md:flex">
+        <div className="grid grid-cols-4 gap-8">
+          {footerCategories.map((group) => (
+            <FooterColumn key={group.id} {...group} />
+          ))}
+          <FooterColumn
+            id="contact"
+            title="با ما در ارتباط باشید"
+            items={contactOptions.map((o) => ({ id: o.id, content: o.text, link: o.link, icon: o.icon }))}
+          />
+        </div>
+
+        <Separator />
+
+        <div className="grid grid-cols-4 gap-8">
+          <BrandBlock />
+          {desktopFooterSections.map((group) => (
+            <FooterColumn key={group.id} {...group} />
+          ))}
+        </div>
+      </div>
+
+      {/* 📱 Mobile */}
+      <div className="flex flex-col gap-8 md:hidden">
+        <div className="grid grid-cols-2 gap-6">
+          {mobileFooterCategories.map((group) => (
+            <FooterColumn key={group.id} {...group} />
+          ))}
+          {mobileFooterSections.map((group) => (
+            <FooterColumn key={group.id} {...group} />
+          ))}
+        </div>
+        <Separator />
+        <BrandBlock />
+      </div>
+
+      {/* 🌆 City graphic */}
+      <div className="relative mx-auto mt-12 h-[120px] w-full max-w-[1224px] md:mt-16 md:h-[180px]">
+        <Image src="/images/footer_graphic_city.png" alt="" fill sizes="100vw" className="object-contain" />
+      </div>
+    </footer>
+  );
+}

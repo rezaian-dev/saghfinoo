@@ -50,14 +50,10 @@ export default function HomeNewUser() {
       </main>
 
       {/* 🦶 Footer with copyright */}
-      <footer className="home-new-user__footer">
-        <div className="container">
-          <Footer />
-        </div>
-        <p className="footer-copyright-shared">
-          حقوق این سایت متعلق به سقفینو است
-        </p>
-      </footer>
+      <div className="bg-gray-2">
+        <Footer />
+        <p className="footer-copyright-shared">حقوق این سایت متعلق به سقفینو است</p>
+      </div>
     </>
   );
 }

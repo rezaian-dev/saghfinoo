@@ -78,7 +78,7 @@ export default function Header() {
       <div className="hidden h-[115px] items-center justify-between rounded-2xl bg-white px-9 shadow-md md:flex">
         <nav className="flex min-w-0 items-center gap-12">
           <Link href="/" aria-label="صفحه اصلی">
-            <Image src="/images/logos/Logo.png" alt="Logo" width={130} height={65} priority />
+            <Image src="/images/logos/Logo.png" alt="Logo" width={131} height={63} priority />
           </Link>
           <ul className="flex items-center gap-7 whitespace-nowrap">
             {menuItemsDesktop.map(({ id, name, path }) => (
@@ -219,7 +219,7 @@ export default function Header() {
         </Sheet>
 
         <Link href="/" aria-label="صفحه اصلی">
-          <Image src="/images/logos/Logo.png" alt="Logo" width={72} height={35} priority />
+          <Image src="/images/logos/Logo.png" alt="Logo" width={73} height={35} priority />
         </Link>
 
         <Button size="sm" className="rounded-lg bg-primary text-white hover:bg-shade-3" onClick={handleRegister}>
