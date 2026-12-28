@@ -1,28 +1,27 @@
+"use client";
+
 import { useState } from "react";
+import type { Swiper as SwiperType } from "swiper";
 
+// Tracks a Swiper instance and its begin/end position for the prev/next buttons.
 export default function useSwiperSlider() {
-  const [isBeginning, setIsBeginning] = useState(true); // Track if the slider is at the beginning
-  const [isEnd, setIsEnd] = useState(false); // Track if the slider is at the end
-  const [swiper, setSwiper] = useState(null); // Store Swiper instance
+  const [isBeginning, setIsBeginning] = useState(true);
+  const [isEnd, setIsEnd] = useState(false);
+  const [swiper, setSwiper] = useState<SwiperType | null>(null);
 
-  // Handle previous slide action
   const handlePrev = () => {
-    if (swiper) {
-      swiper.slidePrev();
-      setIsBeginning(swiper.isBeginning);
-      setIsEnd(swiper.isEnd);
-    }
+    if (!swiper) return;
+    swiper.slidePrev();
+    setIsBeginning(swiper.isBeginning);
+    setIsEnd(swiper.isEnd);
   };
 
-  // Handle next slide action
   const handleNext = () => {
-    if (swiper) {
-      swiper.slideNext();
-      setIsBeginning(swiper.isBeginning);
-      setIsEnd(swiper.isEnd);
-    }
+    if (!swiper) return;
+    swiper.slideNext();
+    setIsBeginning(swiper.isBeginning);
+    setIsEnd(swiper.isEnd);
   };
- 
 
-  return {isBeginning, setIsBeginning, isEnd, handleNext, handlePrev,setSwiper,setIsEnd};
+  return { isBeginning, setIsBeginning, isEnd, setIsEnd, handleNext, handlePrev, setSwiper };
 }

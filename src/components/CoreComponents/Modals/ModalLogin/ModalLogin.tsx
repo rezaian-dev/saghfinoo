@@ -1,6 +1,6 @@
 import React, { memo, useContext, useEffect } from "react";
 import { ToastContainer } from "react-toastify";
-import { useLocation } from "react-router-dom";
+import { usePathname } from "next/navigation";
 import "react-toastify/dist/ReactToastify.css";
 import clsx from "classnames";
 import useToast from "../../../../hooks/useToast";
@@ -9,7 +9,7 @@ import { FilterContext } from "../../../../context/FilterContext";
 
 // Modal component for login flow 💻🔐
 const ModalLogin = memo(({ isOpenModal, setIsOpenModal }) => {
-  const location = useLocation();
+  const pathname = usePathname();
 
   const {
     showVerificationStep,
@@ -47,7 +47,7 @@ const ModalLogin = memo(({ isOpenModal, setIsOpenModal }) => {
       }));
       setProtectedRedirect(false); // 🚫 Clear redirect flag after handling
     }
-  }, [location.pathname,isOpenModal,protectedRedirect,]);
+  }, [pathname,isOpenModal,protectedRedirect,]);
 
   return (
     <div

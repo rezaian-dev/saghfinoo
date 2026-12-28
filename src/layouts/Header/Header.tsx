@@ -1,5 +1,6 @@
 import React, { memo, useContext, useEffect } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import clsx from "classnames";
 import {ArrowLeft2, CloseCircle, Edit, HambergerMenu,ProfileCircle } from "iconsax-react";
 import useToggleMenu from "../../hooks/useToggleMenu";
@@ -17,8 +18,8 @@ const Header = memo(() => {
   const { handleModalClick, modalState, setModalState } = useModal(closeMenu);
   const { user, setUser } = useContext(FilterContext);
   const { handleToastError } = useToast();
-  const { pathname } = useLocation();
-  const navigate = useNavigate();
+  const pathname = usePathname();
+  const router = useRouter();
 
   // 👤 User profile setup
   const userProfilePages = ["/profile", "/profile/my-ads", "/profile/saved-ads"];
@@ -27,7 +28,7 @@ const Header = memo(() => {
   
   // 🔘 Click handler for ad registration
   const handleRegisterClick = () => {
-    user ? navigate("/register/1") : handleToastError("لطفاً ابتدا وارد حساب کاریری خود شوید!");
+    user ? router.push("/register/1") : handleToastError("لطفاً ابتدا وارد حساب کاریری خود شوید!");
   };
 
   // 📤 Logout handler
@@ -48,7 +49,7 @@ const Header = memo(() => {
         setTimeout(() => {
           setUser(null);
         }, 500);
-        navigate("/", { replace: true });
+        router.replace("/");
       }
     });
   };
@@ -84,7 +85,7 @@ const Header = memo(() => {
         <div className="child:md:flex child:hidden">
           <nav className="flex">
             {/* 🏠 Logo */}
-            <Link to={"/"}>
+            <Link href={"/"}>
               <img className="menu-desktop__logo" src="/images/logos/Logo.png" loading="lazy" alt="Logo" />
             </Link>
             
@@ -92,7 +93,7 @@ const Header = memo(() => {
             <ul className="menu-desktop__items">
               {menuItemsDesktop.map(({ name, id, path }) => (
                 <li key={id} className={clsx("group relative", pathname.includes(path) && "text-primary")}>
-                  <Link to={path} className="menu-desktop__link">{name}</Link>
+                  <Link href={path} className="menu-desktop__link">{name}</Link>
                   <span className="menu-desktop__underline"></span>
                 </li>
               ))}
@@ -105,7 +106,7 @@ const Header = memo(() => {
           <span ref={navToggleRef} className="menu-desktop__hamburger">
             <HambergerMenu size="24" color="#353535" variant="Outline" />
           </span>
-          <Link to={"/"}>
+          <Link href={"/"}>
             <img src="/images/logos/Logo.png" loading="lazy" alt="Logo" width={72} height={35} />
           </Link>
           <button className="menu-desktop__register-link" onClick={handleRegisterClick}>
@@ -116,7 +117,7 @@ const Header = memo(() => {
         {/* 👤 User actions area */}
         <div className="menu-desktop__user-actions">
           {user ? (
-            <Link to={"/profile"} className="header__profile-info">
+            <Link href={"/profile"} className="header__profile-info">
               {user.image ? 
                 <img className="rounded-full w-14 h-14 object-cover" src={user.image} alt="imageUser" /> : 
                 <ProfileCircle size="24" color="#505050" />
@@ -147,7 +148,7 @@ const Header = memo(() => {
         {/* 👤 Profile section */}
         <div className={clsx("menu-mobile__profile-section", (user && (user.firstName || userName)) && "py-1")}>
           {user ? (
-            <Link to={"/profile"} className="menu-mobile__profile-info">
+            <Link href={"/profile"} className="menu-mobile__profile-info">
               {user.image ? (
                 <img className="rounded-full overflow-hidden object-cover w-[70px] h-[70px]" 
                   src={user.image} loading="lazy" alt="userProfile" />
@@ -191,7 +192,7 @@ const Header = memo(() => {
                   <ArrowLeft2 size="20" color="#505050" variant="Outline" />
                 </div>
               ) : (
-                <Link to={path} className={clsx("menu-mobile__link", pathname.includes(path) && "text-primary")}>
+                <Link href={path} className={clsx("menu-mobile__link", pathname.includes(path) && "text-primary")}>
                   <div className="menu-mobile__link-content">
                     {icon}
                     <span>{label}</span>

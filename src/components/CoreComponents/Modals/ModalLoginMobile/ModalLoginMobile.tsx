@@ -41,7 +41,7 @@ const ModalLoginMobile = memo(({ isOpenModal, menuModal, setIsOpenModal }) => {
       setIsOpenModal((prev) => ({ ...prev, mobile: true })); // 📲 Open mobile modal
       setProtectedRedirect(false); // 🚫 Reset redirect flag
     }
-  }, [location.pathname, isOpenModal, protectedRedirect]); // 🔄 Dependencies
+  }, [pathname, isOpenModal, protectedRedirect]); // 🔄 Dependencies
 
   return (
     <div className={clsx("modal-login", isOpenModal && "modal-login--open")}>

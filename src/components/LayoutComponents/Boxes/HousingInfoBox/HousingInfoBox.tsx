@@ -1,45 +1,58 @@
-import React, { memo, useContext } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { FilterContext } from "../../../../context/FilterContext";
-import useToast from "../../../../hooks/useToast";
+"use client";
 
-const HousingInfoBox = memo(({ title, caption, img, alt, btnContent, link }) => {
-  const navigate = useNavigate();
+import { memo, useContext } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { FilterContext } from "@/context/FilterContext";
+import useToast from "@/hooks/useToast";
+
+type HousingInfoBoxProps = {
+  title: string;
+  caption: string;
+  img: string;
+  alt: string;
+  btnContent: string;
+  link: string;
+};
+
+const REGISTER_LINK = "/register/1";
+
+// Info card with an image, text and an action button.
+// The register button requires a logged-in user.
+const HousingInfoBox = memo(({ title, caption, img, alt, btnContent, link }: HousingInfoBoxProps) => {
+  const router = useRouter();
   const { user } = useContext(FilterContext);
   const { handleToastError } = useToast();
 
-  // 🚀 Handle button click based on user login
   const handleClick = () => {
-    user ? navigate(link) : handleToastError("لطفاً ابتدا وارد حساب کاریری خود شوید!");
+    if (user) router.push(link);
+    else handleToastError("لطفاً ابتدا وارد حساب کاریری خود شوید!");
   };
-
-  const isRegisterLink = link === "/register/1";
 
   return (
     <div className="housing-info-box">
-      {/* 🖼️ Image */}
       <div>
         <img className="image-full" loading="lazy" src={img} alt={alt} width={280} height={145} />
       </div>
 
-      {/* 📝 Content */}
       <div className="housing-info-box__content">
         <h5 className="housing-info-box__title">{title}</h5>
         <p className="housing-info-box__caption">{caption}</p>
       </div>
 
-      {/* 🔘 Action Button */}
-      {isRegisterLink ? (
+      {link === REGISTER_LINK ? (
         <button onClick={handleClick} className="housing-info-box__button">
           {btnContent}
         </button>
       ) : (
-        <Link to={link} className="housing-info-box__button">
+        <Link href={link} className="housing-info-box__button">
           {btnContent}
         </Link>
       )}
     </div>
   );
 });
+
+HousingInfoBox.displayName = "HousingInfoBox";
 
 export default HousingInfoBox;

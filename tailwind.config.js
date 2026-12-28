@@ -1,5 +1,5 @@
 /** @type {import('tailwindcss').Config} */
-export default {
+const config = {
   content: ["./index.html", "./src/**/*.{js,jsx,ts,tsx}"],
   theme: {
     extend: {
@@ -99,3 +99,5 @@ export default {
     "MuiSvgIcon-root",
   ],
 };
+
+export default config;

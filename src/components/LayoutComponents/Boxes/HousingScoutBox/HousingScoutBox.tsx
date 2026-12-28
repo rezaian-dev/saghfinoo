@@ -1,42 +1,45 @@
-import React, { memo, useEffect, useRef } from "react";
+"use client";
 
-const HousingScoutBox = memo(({ img, alt, price, caption }) => {
-  const counterRef = useRef();
-  const countRef = useRef(0); // 🧮 Hold current count without triggering re-render
+import { memo, useEffect, useRef } from "react";
+
+type HousingScoutBoxProps = {
+  img: string;
+  alt: string;
+  price: number;
+  caption: string;
+};
+
+const formatNumber = (num: number) => num.toLocaleString("fa-IR").replace(/٬/g, ".");
+
+// Card whose price counts up once it scrolls into view.
+const HousingScoutBox = memo(({ img, alt, price, caption }: HousingScoutBoxProps) => {
+  const counterRef = useRef<HTMLHeadingElement>(null);
+  const countRef = useRef(0);
 
   useEffect(() => {
+    const animateCounter = () => {
+      const increment = Math.max(1, Math.floor(price / 400));
+
+      const timer = setInterval(() => {
+        countRef.current += increment;
+        if (countRef.current >= price) {
+          countRef.current = price;
+          clearInterval(timer);
+        }
+        if (counterRef.current) counterRef.current.innerText = formatNumber(countRef.current);
+      }, 80);
+    };
+
     const scrollHandler = () => {
-      // 👀 Start counting when the element appears on screen
-      if (countRef.current === 0 && counterRef.current.getBoundingClientRect().top < window.innerHeight) {
-        animateCounter();
-      }
+      const top = counterRef.current?.getBoundingClientRect().top ?? Infinity;
+      if (countRef.current === 0 && top < window.innerHeight) animateCounter();
     };
 
     window.addEventListener("scroll", scrollHandler);
-    scrollHandler(); // ⚡ Check immediately after mount
+    scrollHandler();
 
-    return () => window.removeEventListener("scroll", scrollHandler); // 🧹 Clean up on unmount
-  }, []);
-
-  const animateCounter = () => {
-    const increment = Math.max(1, Math.floor(price / 400)); // ➕ How much to increase each step
-
-    const timer = setInterval(() => {
-      countRef.current += increment;
-
-      if (countRef.current >= price) {
-        countRef.current = price;
-        clearInterval(timer); // 🛑 Stop timer when done
-      }
-
-      // 🔢 Update the DOM directly
-      if (counterRef.current) {
-        counterRef.current.innerText = formatNumber(countRef.current);
-      }
-    }, 80); // ⏳ Update every 80ms
-  };
-
-  const formatNumber = (num) => num.toLocaleString("fa-IR").replace(/٬/g, "."); // 🌍 Persian number format
+    return () => window.removeEventListener("scroll", scrollHandler);
+  }, [price]);
 
   return (
     <div className="housing-scout-box">
@@ -50,5 +53,7 @@ const HousingScoutBox = memo(({ img, alt, price, caption }) => {
     </div>
   );
 });
+
+HousingScoutBox.displayName = "HousingScoutBox";
 
 export default HousingScoutBox;

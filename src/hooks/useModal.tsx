@@ -49,14 +49,14 @@ const useModal = (closeMenu) => {
       // ❌ Close the premier modal
       setModalState(prev => ({ ...prev, premier: false }));
     
-      const urlParams = new URLSearchParams(location.search);
+      const urlParams = new URLSearchParams(window.location.search);
     
       if (urlParams.has("agency-id")) {
         // 🧹 Remove 'agency-id' from the URL
         urlParams.delete("agency-id");
     
         const newSearch = urlParams.toString();
-        const newUrl = `${location.pathname}${newSearch ? `?${newSearch}` : ""}`;
+        const newUrl = `${window.location.pathname}${newSearch ? `?${newSearch}` : ""}`;
     
         // 🔄 Update the URL without page reload
         window.history.replaceState(null, "", newUrl);

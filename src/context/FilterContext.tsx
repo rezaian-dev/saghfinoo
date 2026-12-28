@@ -1,4 +1,5 @@
 import React, { createContext, useEffect, useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
 
 // 🌐 Global Context for Real Estate Application
 export const FilterContext = createContext();
@@ -9,6 +10,8 @@ export const FilterContext = createContext();
  * Manages user data, filters, and global application state
  */
 const FilterProvider = ({ children }) => {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
   // 👥 USER MANAGEMENT
   const [usersDataBase, setUsersDataBase] = useState([]);
   const [user, setUser] = useState(null);
@@ -41,7 +44,7 @@ const FilterProvider = ({ children }) => {
     setFiltersCountDesktop(+localStorage.getItem("filtersDesktopCount") || 0);
     setFiltersCountMobile(+localStorage.getItem("filtersMobileCount") || 0);
     setFilterCount(+localStorage.getItem("filterCount") || 0);
-  }, [location.search]);
+  }, [searchParams]);
   
   // 🧹 RESET FILTERS WHEN NAVIGATING TO NEW PAGE
   useEffect(() => {
@@ -54,7 +57,7 @@ const FilterProvider = ({ children }) => {
     setFiltersCountDesktop(0);
     setFiltersCountMobile(0);
     setFilterCount(0);
-  }, [location.pathname]);
+  }, [pathname]);
 
   useEffect(() => {
     // 🗄️ Load persisted data
@@ -72,7 +75,7 @@ const FilterProvider = ({ children }) => {
     };
     
     loadPersistedData();
-  }, [location.pathname]);
+  }, [pathname]);
   
   // 📦 Context value object
   const contextValue = {

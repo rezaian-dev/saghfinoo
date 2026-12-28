@@ -1,45 +1,34 @@
-import React, { memo } from "react";
+import { memo } from "react";
+import Link from "next/link";
 import ServicesSectionItems from "../ServicesSectionItems/ServicesSectionItems";
-import { Link } from "react-router-dom";
-import { desktopFooterSections } from "../../../../data/realEstateDataFooter";
+import { desktopFooterSections } from "@/data/realEstateDataFooter";
 
-const ServicesSection = memo(() => {
-  // 📝 Data for sections to display in the services section
-
-  return (
-    <div className="services-section">
-      {/* 🖥️ Left side container with logo and description */}
-      <div className="services-section__left">
-        <div>
-          <Link to={"/"}>
-          <img
-            src="../../images/logos/Logo-footer.png"
-            loading="lazy"
-            alt="logoFooter"
-          />
-          </Link>
-        </div>
-        <div className="services-section__description">
-          <span className="services-section__subtitle">
-            تجربه لذت خانه‌دار شدن سریع و آسان
-          </span>
-          <p className="services-section__text">
-            سقفینو پلی است تا به سرعت در بین هزاران آگهی ثبت‌شده جست‌وجو کنید.
-            ملک مورد نظر را پیدا کنید و برای انجام معامله‌ای مطمئن، با مشاورین
-            املاک معتمد و متخصص شهرتان در ارتباط باشید.
-          </p>
-        </div>
+// Footer block with the logo, description and link columns.
+const ServicesSection = memo(() => (
+  <div className="services-section">
+    <div className="services-section__left">
+      <div>
+        <Link href="/">
+          <img src="/images/logos/Logo-footer.png" loading="lazy" alt="logoFooter" />
+        </Link>
       </div>
-
-      {/* 🧭 Right side container with the services sections */}
-      <div className="services-section__right">
-        {/* Rendering each section with its items */}
-        {desktopFooterSections.map((item) => (
-          <ServicesSectionItems key={item.id} {...item} />
-        ))}
+      <div className="services-section__description">
+        <span className="services-section__subtitle">تجربه لذت خانه‌دار شدن سریع و آسان</span>
+        <p className="services-section__text">
+          سقفینو پلی است تا به سرعت در بین هزاران آگهی ثبت‌شده جست‌وجو کنید. ملک مورد نظر را پیدا کنید و برای
+          انجام معامله‌ای مطمئن، با مشاورین املاک معتمد و متخصص شهرتان در ارتباط باشید.
+        </p>
       </div>
     </div>
-  );
-});
+
+    <div className="services-section__right">
+      {desktopFooterSections.map((item) => (
+        <ServicesSectionItems key={item.id} {...item} />
+      ))}
+    </div>
+  </div>
+));
+
+ServicesSection.displayName = "ServicesSection";
 
 export default ServicesSection;

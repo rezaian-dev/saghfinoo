@@ -4,7 +4,7 @@ import { v4 as uuidv4 } from "uuid";
 import { Eye, EyeSlash, Key, Mobile, User } from "iconsax-react";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { schema } from "./useFormValidation";
-import { useNavigate } from "react-router-dom";
+import { useRouter } from "next/navigation";
 
 // 🔧 Custom hook for handling user registration logic
 export const useUserRegistration = (
@@ -19,7 +19,7 @@ export const useUserRegistration = (
   // ⏳ Show loading during submit
   const [isSubmitting, setIsSubmitting] = useState(false);
   // 🚀 Hook to navigate between pages using React Router
-  const navigate = useNavigate();
+  const router = useRouter();
 
   // 📋 Setup form with validation
   const {
@@ -87,7 +87,7 @@ export const useUserRegistration = (
       setUser(newUser); // 👤 Set current user
       setIsSubmitting(false);
       reset(); // 🔄 Clear form
-      navigate("/home-pro-user");
+      router.push("/home-pro-user");
     }, 3600);
   };
 

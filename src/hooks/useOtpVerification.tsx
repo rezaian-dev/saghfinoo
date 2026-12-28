@@ -1,5 +1,5 @@
 import { useReducer, useEffect, useRef } from "react";
-import { useNavigate } from "react-router-dom";
+import { useRouter } from "next/navigation";
 // 🔄 Reducer function to manage OTP state
 const otpReducer = (state, { type, payload }) => {
   switch (type) {
@@ -56,7 +56,7 @@ export const useOtpVerification = (
 
   const [state, dispatch] = useReducer(otpReducer, initialState);
   const timerRef = useRef();
-  const navigate = useNavigate();
+  const router = useRouter();
 
   // ========================
   // Timer and OTP Logic
@@ -105,7 +105,7 @@ export const useOtpVerification = (
         setUser(userTarget); // 👤 Set logged-in user
         localStorage.setItem("user", JSON.stringify(userTarget)); // 💾 Save to localStorage
         
-        navigate("/home-pro-user")
+        router.push("/home-pro-user")
       }, 3600);
   
     } else {

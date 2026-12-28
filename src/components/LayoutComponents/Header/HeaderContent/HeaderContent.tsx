@@ -1,5 +1,5 @@
 import React, { useState, useCallback, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useRouter } from "next/navigation";
 import { SearchNormal } from "iconsax-react";
 import { TypeAnimation } from 'react-type-animation';
 import { cities } from "../../../../data/realEstateData";
@@ -17,7 +17,7 @@ const HeaderContent = () => {
   const [isInputDisabled, setIsInputDisabled] = useState(false);
 
   const { handleToastError } = useToast();
-  const navigate = useNavigate();
+  const router = useRouter();
 
   // ⏱️ Enable input after timeout when disabled
   useEffect(() => {
@@ -47,7 +47,7 @@ const HeaderContent = () => {
   const navigateToPropertyPage = useCallback((slug) => {
     const url = new URL(window.location.href);
     url.searchParams.set("city", slug);
-    navigate(`/${listingType === "rent" ? "rent" : "buy"}${url.search}`);
+    router.push(`/${listingType === "rent" ? "rent" : "buy"}${url.search}`);
   }, [listingType, navigate]);
 
   // 🏙️ Select city from suggestions
