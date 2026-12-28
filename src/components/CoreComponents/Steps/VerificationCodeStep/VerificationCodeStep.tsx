@@ -2,7 +2,7 @@ import { useRef, memo, useEffect } from "react";
 import OtpInput from "react-otp-input";
 import { Clock } from "lucide-react";
 import { useForm } from "react-hook-form";
-import clsx from "classnames";
+import clsx from "clsx";
 import { useOtpVerification } from "../../../../hooks/useOtpVerification";
 
 const VerificationCodeStep = memo(

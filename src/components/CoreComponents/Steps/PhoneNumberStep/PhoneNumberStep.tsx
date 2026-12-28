@@ -1,5 +1,5 @@
 import { memo, useState } from "react";
-import clsx from "classnames";
+import clsx from "clsx";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { schemaPhoneNumber } from "../../../../hooks/useFormValidation";

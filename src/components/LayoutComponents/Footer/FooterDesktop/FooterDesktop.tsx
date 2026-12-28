@@ -1,3 +1,4 @@
+import { memo } from "react";
 
 import CategoryBoxes from "../../../InteractiveComponents/Filters/CategoryBoxes/CategoryBoxes";
 import ContactInfoBox from "../../Boxes/ContactInfoBox/ContactInfoBox";

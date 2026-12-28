@@ -78,9 +78,6 @@ export const useUserRegistration = (
     const updatedUsers = [...(usersDataBase || []), newUser];
     setUsersDataBase(updatedUsers);
 
-    // 💾 Save user info to localStorage
-    localStorage.setItem("usersDataBase", JSON.stringify(updatedUsers));
-    localStorage.setItem("user", JSON.stringify(newUser));
 
     // ⏱️ Simulate delay and reset form
     setTimeout(() => {

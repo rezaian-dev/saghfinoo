@@ -103,7 +103,6 @@ export const useOtpVerification = (
         let userTarget = usersDataBase.find(user => user.mobile === userPhoneNumber);
   
         setUser(userTarget); // 👤 Set logged-in user
-        localStorage.setItem("user", JSON.stringify(userTarget)); // 💾 Save to localStorage
         
         router.push("/home-pro-user")
       }, 3600);

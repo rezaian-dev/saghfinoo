@@ -3,8 +3,8 @@ import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
 import { TypeAnimation } from 'react-type-animation';
 import { cities } from "../../../../data/realEstateData";
-import clsx from "classnames";
-import useToast from "../../../../hooks/useToast";
+import clsx from "clsx";
+import { notifyError } from "@/lib/toast";
 import { ToastContainer } from "react-toastify";
 
 // 🏠 Header component with animated title and city search functionality
@@ -15,8 +15,6 @@ const HeaderContent = () => {
   const [selectedCity, setSelectedCity] = useState(null);
   const [listingType, setListingType] = useState("buy");
   const [isInputDisabled, setIsInputDisabled] = useState(false);
-
-  const { handleToastError } = useToast();
   const router = useRouter();
 
   // ⏱️ Enable input after timeout when disabled
@@ -76,11 +74,11 @@ const HeaderContent = () => {
         setSelectedCity(matchedCity);
         navigateToPropertyPage(matchedCity.slug);
       } else {
-        handleToastError("شهر مورد نظر یافت نشد!");
+        notifyError("شهر مورد نظر یافت نشد!");
         setIsInputDisabled(true);
       }
     }
-  }, [searchInput, selectedCity, navigateToPropertyPage, handleToastError]);
+  }, [searchInput, selectedCity, navigateToPropertyPage]);
 
   // 🔄 Switch between rent and buy options
   const toggleListingType = useCallback((type) => setListingType(type), []);

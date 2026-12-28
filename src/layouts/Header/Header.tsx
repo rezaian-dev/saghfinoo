@@ -1,12 +1,13 @@
-import { memo, useContext, useEffect } from "react";
+import { memo, useEffect } from "react";
 import Link from "next/link";
+import { useAppStore } from "@/stores/app-store";
 import { usePathname, useRouter } from "next/navigation";
-import clsx from "classnames";
+import clsx from "clsx";
 import { ChevronLeft, CircleX, Pencil, Menu, CircleUser } from "lucide-react";
 import useToggleMenu from "../../hooks/useToggleMenu";
 import useModal from "../../hooks/useModal";
 import AuthModal from "@/components/CoreComponents/Modals/AuthModal/AuthModal";
-import useToast from "../../hooks/useToast";
+import { notifyError } from "@/lib/toast";
 import Swal from "sweetalert2"; // 🚨 Make sure Swal is imported
 import { menuItemsDesktop,menuItemsMobile } from "../../data/realEstateData";
 
@@ -14,8 +15,7 @@ const Header = memo(() => {
   // 🎮 State management hooks
   const { dropdowns, navToggleRef, menuRef, btnCloseRef, handleClick, closeMenu } = useToggleMenu();
   const { handleModalClick, modalState, setModalState } = useModal(closeMenu);
-  const { user, setUser } = useFilterContext();
-  const { handleToastError } = useToast();
+  const { user, setUser } = useAppStore();
   const pathname = usePathname();
   const router = useRouter();
 
@@ -26,7 +26,7 @@ const Header = memo(() => {
   
   // 🔘 Click handler for ad registration
   const handleRegisterClick = () => {
-    user ? router.push("/register/1") : handleToastError("لطفاً ابتدا وارد حساب کاریری خود شوید!");
+    user ? router.push("/register/1") : notifyError("لطفاً ابتدا وارد حساب کاریری خود شوید!");
   };
 
   // 📤 Logout handler
@@ -43,7 +43,6 @@ const Header = memo(() => {
       cancelButtonText: "خیر",
     }).then((result) => {
       if (result.isConfirmed) {
-        localStorage.removeItem("user");
         setTimeout(() => {
           setUser(null);
         }, 500);

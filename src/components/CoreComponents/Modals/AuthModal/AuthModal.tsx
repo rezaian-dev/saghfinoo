@@ -6,9 +6,9 @@ import { usePathname } from "next/navigation";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { useMediaQuery } from "usehooks-ts";
-import useToast from "@/hooks/useToast";
+import { notifyError, notifySuccess } from "@/lib/toast";
 import AuthStep from "@/components/CoreComponents/Steps/AuthStep/AuthStep";
-import { useFilterContext } from "@/context/FilterContext";
+import { useAppStore } from "@/stores/app-store";
 
 const DESKTOP_QUERY = "(min-width: 768px)";
 
@@ -31,9 +31,10 @@ const AuthModal = memo(({ modalState, setIsOpenModal }: AuthModalProps) => {
     userRegister, setUserRegister,
     usersDataBase, setUsersDataBase,
     setUser, protectedRedirect, setProtectedRedirect,
-  } = useFilterContext();
+  } = useAppStore();
 
-  const { handleToastSuccess, handleToastError } = useToast(setIsOpenModal, modalKey);
+  // A success toast closes this modal when it is dismissed.
+  const closeModal = () => setIsOpenModal((prev) => ({ ...prev, [modalKey]: false }));
 
   // Reset the auth flow when the modal opens.
   useEffect(() => {
@@ -62,8 +63,8 @@ const AuthModal = memo(({ modalState, setIsOpenModal }: AuthModalProps) => {
       usersDataBase={usersDataBase}
       setUsersDataBase={setUsersDataBase}
       setUser={setUser}
-      handleToastSuccess={handleToastSuccess}
-      handleToastError={handleToastError}
+      handleToastSuccess={(message) => notifySuccess(message, closeModal)}
+      handleToastError={notifyError}
     />
   );
 

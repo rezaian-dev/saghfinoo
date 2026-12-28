@@ -1,9 +1,10 @@
 import { useState, useCallback } from "react";
+import { useAppStore } from "@/stores/app-store";
 
 // 🪝 Custom hook for managing multiple modals
 const useModal = (closeMenu) => {
 
-  const user = JSON.parse(localStorage.getItem("user")) || "";
+  const user = useAppStore((s) => s.user);
 
   // 🏗️ Initial modal states
   const [modalState, setModalState] = useState({

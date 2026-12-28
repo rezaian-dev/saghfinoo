@@ -3,8 +3,8 @@
 import { memo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useFilterContext } from "@/context/FilterContext";
-import useToast from "@/hooks/useToast";
+import { useAppStore } from "@/stores/app-store";
+import { notifyError } from "@/lib/toast";
 
 type HousingInfoBoxProps = {
   title: string;
@@ -21,12 +21,11 @@ const REGISTER_LINK = "/register/1";
 // The register button requires a logged-in user.
 const HousingInfoBox = memo(({ title, caption, img, alt, btnContent, link }: HousingInfoBoxProps) => {
   const router = useRouter();
-  const { user } = useFilterContext();
-  const { handleToastError } = useToast();
+  const { user } = useAppStore();
 
   const handleClick = () => {
     if (user) router.push(link);
-    else handleToastError("لطفاً ابتدا وارد حساب کاریری خود شوید!");
+    else notifyError("لطفاً ابتدا وارد حساب کاریری خود شوید!");
   };
 
   return (
