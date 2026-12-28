@@ -1,8 +1,10 @@
 "use client";
 
-import { memo } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { useAppStore } from "@/stores/app-store";
 import { notifyError } from "@/lib/toast";
 
@@ -19,39 +21,38 @@ const REGISTER_LINK = "/register/1";
 
 // Info card with an image, text and an action button.
 // The register button requires a logged-in user.
-const HousingInfoBox = memo(({ title, caption, img, alt, btnContent, link }: HousingInfoBoxProps) => {
+export default function HousingInfoBox({ title, caption, img, alt, btnContent, link }: HousingInfoBoxProps) {
   const router = useRouter();
-  const { user } = useAppStore();
+  const user = useAppStore((s) => s.user);
+  const isRegister = link === REGISTER_LINK;
 
-  const handleClick = () => {
+  const handleRegister = () => {
     if (user) router.push(link);
-    else notifyError("لطفاً ابتدا وارد حساب کاریری خود شوید!");
+    else notifyError("لطفاً ابتدا وارد حساب کاربری خود شوید!");
   };
 
   return (
-    <div className="housing-info-box">
-      <div>
-        <img className="image-full" loading="lazy" src={img} alt={alt} width={280} height={145} />
+    <Card className="gap-4 rounded-xl border-gray-4 py-0 shadow-border">
+      <div className="relative h-[145px] w-full overflow-hidden rounded-t-xl">
+        <Image src={img} alt={alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
       </div>
 
-      <div className="housing-info-box__content">
-        <h5 className="housing-info-box__title">{title}</h5>
-        <p className="housing-info-box__caption">{caption}</p>
-      </div>
+      <CardContent className="flex flex-1 flex-col gap-3 px-4">
+        <h5 className="text-lg font-bold text-gray-12">{title}</h5>
+        <p className="text-sm leading-6 text-gray-11">{caption}</p>
+      </CardContent>
 
-      {link === REGISTER_LINK ? (
-        <button onClick={handleClick} className="housing-info-box__button">
-          {btnContent}
-        </button>
-      ) : (
-        <Link href={link} className="housing-info-box__button">
-          {btnContent}
-        </Link>
-      )}
-    </div>
+      <CardFooter className="px-4 pb-4">
+        {isRegister ? (
+          <Button className="w-full rounded-lg bg-primary text-white hover:bg-shade-3" onClick={handleRegister}>
+            {btnContent}
+          </Button>
+        ) : (
+          <Button asChild className="w-full rounded-lg bg-primary text-white hover:bg-shade-3">
+            <Link href={link}>{btnContent}</Link>
+          </Button>
+        )}
+      </CardFooter>
+    </Card>
   );
-});
-
-HousingInfoBox.displayName = "HousingInfoBox";
-
-export default HousingInfoBox;
+}
