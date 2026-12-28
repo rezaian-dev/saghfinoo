@@ -116,7 +116,7 @@ const HeaderContent = () => {
       </div>
 
       {/* 🔍 Search card: listing type tabs and city search */}
-      <div className="mx-auto w-full max-w-[816px] overflow-hidden rounded-xl border border-gray-7 bg-white shadow-border">
+      <div className="mx-auto mt-[72px] w-full max-w-[816px] overflow-hidden rounded-xl border border-gray-7 bg-white shadow-border">
         <Tabs value={listingType} onValueChange={(v) => toggleListingType(v as ListingType)}>
           <TabsList className="grid h-auto w-full grid-cols-2 rounded-none bg-transparent p-0">
             {/* Rent first: it sits on the right in RTL, as in the design */}

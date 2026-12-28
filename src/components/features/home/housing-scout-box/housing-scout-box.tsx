@@ -21,7 +21,7 @@ export default function HousingScoutBox({ img, alt, price, caption }: HousingSco
       <div className="relative h-[239px] w-full">
         <Image src={img} alt={alt} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover" />
       </div>
-      <CardContent className="flex flex-col items-center gap-1 px-4 py-4 text-center">
+      <CardContent className="flex flex-col items-center gap-1 px-4 py-6 text-center">
         <CountUp
           end={price}
           duration={2}

@@ -37,7 +37,7 @@ const CARDS = [
 // Home section: three cards that guide visitors to rent, buy or list a property.
 const HousingPlanner = memo(() => (
   <>
-    <h3 className="title">سقفینو چطور به خانه‌دار شدن شما کمک می‌کند</h3>
+    <h3 className="title leading-[45px]">سقفینو چطور به خانه‌دار شدن شما کمک می‌کند</h3>
     <div className="grid gap-6 md:grid-cols-3">
       {CARDS.map((item) => (
         <HousingInfoBox key={item.id} {...item} />

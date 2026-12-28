@@ -32,8 +32,8 @@ export default function HousingInfoBox({ title, caption, img, alt, btnContent, l
   };
 
   return (
-    <Card className="gap-4 rounded-xl border-gray-4 py-0 shadow-border">
-      <div className="relative h-[145px] w-full overflow-hidden rounded-t-xl">
+    <Card className="gap-6 rounded-xl border-gray-4 py-0 shadow-border">
+      <div className="relative h-[258px] w-full overflow-hidden rounded-t-xl">
         <Image src={img} alt={alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
       </div>
 
@@ -42,7 +42,7 @@ export default function HousingInfoBox({ title, caption, img, alt, btnContent, l
         <p className="text-sm leading-6 text-gray-11">{caption}</p>
       </CardContent>
 
-      <CardFooter className="px-4 pb-4">
+      <CardFooter className="px-4 pb-5">
         {isRegister ? (
           <Button className="w-full rounded-lg bg-primary text-white hover:bg-shade-3" onClick={handleRegister}>
             {btnContent}

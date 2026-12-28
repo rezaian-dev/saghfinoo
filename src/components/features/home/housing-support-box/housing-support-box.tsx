@@ -12,7 +12,7 @@ export default function HousingSupportBox({ img, alt, caption }: HousingSupportB
   return (
     <Card className="w-40 gap-0 rounded-xl border-gray-4 py-0 shadow-border md:w-[180px]">
       <CardContent className="flex flex-col items-center gap-4 p-4">
-        <div className="relative h-24 w-full">
+        <div className="relative h-[112px] w-full">
           <Image src={img} alt={alt} fill sizes="180px" className="object-contain" />
         </div>
         <p className="text-center text-sm leading-6 text-gray-12">{caption}</p>
