@@ -4,11 +4,10 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
 // Client records. Fields not yet typed stay loose until their consumers are migrated.
-// Sample user record. Fields match the registration form and the profile header.
+// Signed-in user for the header and profile pages. No secrets are stored here.
 export type User = {
   id?: string;
   mobile: string;
-  password?: string;
   firstName?: string;
   lastName?: string;
   fullName?: string;
@@ -23,7 +22,6 @@ const resolve = <T>(prev: T, next: Updater<T>): T =>
 type AppState = {
   // Session and auth flow
   user: User | null;
-  usersDataBase: User[];
   userRegister: boolean;
   userPhoneNumber: string;
   showVerificationStep: boolean;
@@ -45,7 +43,6 @@ type AppState = {
   filtersCountMobile: number;
   // Setters
   setUser: (v: Updater<User | null>) => void;
-  setUsersDataBase: (v: Updater<User[]>) => void;
   setUserRegister: (v: Updater<boolean>) => void;
   setUserPhoneNumber: (v: Updater<string>) => void;
   setShowVerificationStep: (v: Updater<boolean>) => void;
@@ -70,7 +67,6 @@ export const useAppStore = create<AppState>()(
   persist(
     (set) => ({
       user: null,
-      usersDataBase: [],
       userRegister: false,
       userPhoneNumber: "",
       showVerificationStep: false,
@@ -88,7 +84,6 @@ export const useAppStore = create<AppState>()(
       filtersCountDesktop: 0,
       filtersCountMobile: 0,
       setUser: (v) => set((s) => ({ user: resolve(s.user, v) })),
-      setUsersDataBase: (v) => set((s) => ({ usersDataBase: resolve(s.usersDataBase, v) })),
       setUserRegister: (v) => set((s) => ({ userRegister: resolve(s.userRegister, v) })),
       setUserPhoneNumber: (v) => set((s) => ({ userPhoneNumber: resolve(s.userPhoneNumber, v) })),
       setShowVerificationStep: (v) => set((s) => ({ showVerificationStep: resolve(s.showVerificationStep, v) })),
@@ -111,7 +106,21 @@ export const useAppStore = create<AppState>()(
       name: "saghfinoo-app",
       storage: createJSONStorage(() => localStorage),
       skipHydration: true, // rehydrated on the client after mount to avoid SSR mismatches
-      partialize: (s) => ({ user: s.user, usersDataBase: s.usersDataBase, userAdSaveLists: s.userAdSaveLists }),
+      partialize: (s) => ({ user: s.user, userAdSaveLists: s.userAdSaveLists }),
     },
   ),
 );
+
+// Drop the plaintext account list kept by older builds.
+if (typeof window !== "undefined") {
+  try {
+    const raw = localStorage.getItem("saghfinoo-app");
+    if (raw?.includes("usersDataBase")) {
+      const saved = JSON.parse(raw);
+      delete saved.state?.usersDataBase;
+      localStorage.setItem("saghfinoo-app", JSON.stringify(saved));
+    }
+  } catch {
+    // Ignore unreadable storage.
+  }
+}

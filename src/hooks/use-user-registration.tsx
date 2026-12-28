@@ -4,91 +4,64 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Eye, EyeOff, KeyRound, Smartphone, User, type LucideIcon } from "lucide-react";
-import { registrationSchema, type RegistrationValues } from "@/lib/validation/auth-schemas";
-import { useAppStore } from "@/stores/app-store";
+import { Eye, EyeOff, KeyRound, User, type LucideIcon } from "lucide-react";
+import { useAuthFlow } from "@/hooks/use-auth-flow";
+import { signUpSchema, type SignUpValues } from "@/lib/validation/auth-schemas";
+import { SECURITY_QUESTIONS } from "@/lib/auth/security-questions";
 
 type ToastFn = (message: string) => void;
 
 type FieldConfig = {
-  name: keyof RegistrationValues;
+  name: "name" | "password" | "securityAnswer";
   placeholder: string;
   icon: LucideIcon;
   type?: string;
   rightIcon?: { component: LucideIcon; onClick: (event?: React.MouseEvent) => void };
 };
 
-// Registration form logic: validation, duplicate check and saving the new user.
-export const useUserRegistration = (onToastSuccess: ToastFn, onToastError: ToastFn) => {
+// Sign-up logic: validation, account creation (Better Auth) and the security question fields.
+export const useUserRegistration = (phone: string, onToastSuccess: ToastFn, onToastError: ToastFn) => {
   const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const router = useRouter();
-  const usersDataBase = useAppStore((s) => s.usersDataBase);
-  const setUsersDataBase = useAppStore((s) => s.setUsersDataBase);
-  const setUser = useAppStore((s) => s.setUser);
+  const { signUp } = useAuthFlow();
 
   const {
     register,
     handleSubmit,
     formState: { errors },
-    reset,
-  } = useForm<RegistrationValues>({
+  } = useForm<SignUpValues>({
     mode: "onChange",
-    resolver: zodResolver(registrationSchema),
-    defaultValues: { firstName: "", lastName: "", mobile: "", password: "" },
+    resolver: zodResolver(signUpSchema),
+    defaultValues: { name: "", phone, password: "", securityQuestion: SECURITY_QUESTIONS[0], securityAnswer: "" },
   });
 
-  // Show or hide the password without submitting the form.
   const togglePasswordVisibility = (event?: React.MouseEvent) => {
     event?.stopPropagation();
     event?.preventDefault();
     setShowPassword((prev) => !prev);
   };
 
-  const onSubmit = (data: RegistrationValues) => {
+  const onSubmit = async (data: SignUpValues) => {
     setIsSubmitting(true);
-
-    if (usersDataBase.some((user) => user.mobile === data.mobile)) {
-      onToastError("این شماره از قبل ثبت نام شده");
-      setIsSubmitting(false);
-      return;
-    }
-
+    const res = await signUp(data);
+    setIsSubmitting(false);
+    if (!res.ok) return onToastError(res.error);
     onToastSuccess("ثبت نام با موفقیت انجام شد");
-
-    const newUser = {
-      id: crypto.randomUUID(),
-      firstName: data.firstName,
-      lastName: data.lastName,
-      mobile: data.mobile,
-      password: data.password,
-    };
-    setUsersDataBase([...usersDataBase, newUser]);
-
-    // Short delay so the success toast is visible before the redirect.
-    setTimeout(() => {
-      setUser(newUser);
-      setIsSubmitting(false);
-      reset();
-      router.push("/home-pro-user");
-    }, 3600);
+    router.refresh(); // reload server data for the signed-in view
   };
 
   const fields: FieldConfig[] = [
-    { name: "firstName", placeholder: "نام خود را وارد کنید", icon: User },
-    { name: "lastName", placeholder: "نام خانوادگی خود را وارد کنید", icon: User },
-    { name: "mobile", placeholder: "شماره موبایل خود را وارد کنید", icon: Smartphone },
+    { name: "name", placeholder: "نام و نام خانوادگی", icon: User },
     {
       name: "password",
-      placeholder: "رمز عبور خود را وارد کنید",
+      placeholder: "رمز عبور (حداقل ۸ حرف انگلیسی و عدد)",
       icon: KeyRound,
       type: showPassword ? "text" : "password",
-      rightIcon: {
-        component: showPassword ? EyeOff : Eye,
-        onClick: togglePasswordVisibility,
-      },
+      rightIcon: { component: showPassword ? EyeOff : Eye, onClick: togglePasswordVisibility },
     },
+    { name: "securityAnswer", placeholder: "پاسخ سؤال امنیتی", icon: KeyRound },
   ];
 
-  return { showPassword, isSubmitting, errors, register, handleSubmit, togglePasswordVisibility, onSubmit, fields };
+  return { isSubmitting, errors, register, handleSubmit, onSubmit, fields, questions: SECURITY_QUESTIONS };
 };

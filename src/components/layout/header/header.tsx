@@ -32,6 +32,7 @@ import { useAppStore } from "@/stores/app-store";
 import { notifyError } from "@/lib/toast";
 import { cn } from "@/lib/utils";
 import { menuItemsDesktop, menuItemsMobile } from "@/data/real-estate-data";
+import { authClient } from "@/lib/auth/auth-client";
 
 // Items hidden from the mobile menu outside the profile pages (ids from the menu data).
 const HIDDEN_OUTSIDE_PROFILE = new Set([2, 3, 9]);
@@ -66,8 +67,9 @@ export default function Header() {
   // Open the login modal for the active layout.
   const openLogin = () => setAuthOpen((prev) => ({ ...prev, [isDesktop ? "main" : "mobile"]: true }));
 
-  const logout = () => {
+  const logout = async () => {
     setMenuOpen(false);
+    await authClient.signOut();
     setUser(null);
     router.replace("/");
   };

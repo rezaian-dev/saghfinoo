@@ -1,5 +1,4 @@
 import type { Dispatch, SetStateAction } from "react";
-import type { User } from "@/stores/app-store";
 
 // Shared prop types for the auth flow steps.
 export type SetValue<T> = Dispatch<SetStateAction<T>>;
@@ -14,20 +13,23 @@ export type AuthFlowProps = {
   setUserPhoneNumber: SetValue<string>;
   userRegister: boolean;
   setUserRegister: SetValue<boolean>;
-  usersDataBase: User[];
-  setUser: SetValue<User | null>;
   handleToastSuccess: ToastFn;
   handleToastError: ToastFn;
 };
 
-export type PhoneStepProps = Pick<AuthFlowProps, "setShowVerificationStep" | "setUserPhoneNumber" | "setUserRegister" | "usersDataBase">;
+export type PhoneStepProps = Pick<AuthFlowProps, "setShowVerificationStep" | "setUserPhoneNumber" | "setUserRegister">;
 
-export type VerificationStepProps = Pick<AuthFlowProps, "showVerificationStep" | "setShowVerificationStep" | "userPhoneNumber" | "usersDataBase" | "setUser"> & {
+// Password login step (for existing accounts).
+export type LoginStepProps = {
+  phone: string;
+  onBack: () => void;
   onToastSuccess: ToastFn;
   onToastError: ToastFn;
 };
 
 export type RegistrationStepProps = {
+  phone: string;
+  onBack: () => void;
   onToastSuccess: ToastFn;
   onToastError: ToastFn;
 };

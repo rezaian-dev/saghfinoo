@@ -1,7 +1,7 @@
 import { memo } from "react";
 import type { AuthFlowProps } from "../../auth-types";
-import VerificationCodeStep from "../verification-code-step/verification-code-step";
-import VerificationCodeStepMobile from "../verification-code-step-mobile/verification-code-step-mobile";
+import PasswordLoginStep from "../password-login-step/password-login-step";
+import PasswordLoginStepMobile from "../password-login-step-mobile/password-login-step-mobile";
 import UserRegistrationStepMobile from "../user-registration-step-mobile/user-registration-step-mobile";
 import UserRegistrationStep from "../user-registration-step/user-registration-step";
 import PhoneNumberStep from "../phone-number-step/phone-number-step";
@@ -17,42 +17,32 @@ const AuthStep = memo(function AuthStep({
   setUserPhoneNumber, // Function to set phone number 📝
   userRegister, // Flag to show user registration step ✍️
   setUserRegister, // Function to toggle user registration 🖊️
-  usersDataBase, // Users database 📚
-  setUser, // Function to set the user data 👤
   handleToastSuccess, // Function to show success toast 🎉
   handleToastError, // Function to show error toast ❌
 }: AuthFlowProps) {
-  // Render verification step based on the current state 🔑
+  // Existing account: password login 🔑
   if (showVerificationStep) {
-    return isMobile ? (
-      <VerificationCodeStepMobile
-        showVerificationStep={showVerificationStep}
-        setShowVerificationStep={setShowVerificationStep}
-        userPhoneNumber={userPhoneNumber}
+    const LoginStep = isMobile ? PasswordLoginStepMobile : PasswordLoginStep;
+    return (
+      <LoginStep
+        phone={userPhoneNumber}
+        onBack={() => setShowVerificationStep(false)}
         onToastSuccess={handleToastSuccess}
         onToastError={handleToastError}
-        usersDataBase={usersDataBase}
-        setUser={setUser}
-      />
-    ) : (
-      <VerificationCodeStep
-        showVerificationStep={showVerificationStep}
-        setShowVerificationStep={setShowVerificationStep}
-        userPhoneNumber={userPhoneNumber}
-        onToastSuccess={handleToastSuccess}
-        onToastError={handleToastError}
-        usersDataBase={usersDataBase}
-        setUser={setUser}
       />
     );
   }
 
-  // Render user registration step if necessary 📝
+  // New account: sign-up 📝
   if (userRegister) {
-    return isMobile ? (
-      <UserRegistrationStepMobile onToastSuccess={handleToastSuccess} onToastError={handleToastError} />
-    ) : (
-      <UserRegistrationStep onToastSuccess={handleToastSuccess} onToastError={handleToastError} />
+    const RegistrationStep = isMobile ? UserRegistrationStepMobile : UserRegistrationStep;
+    return (
+      <RegistrationStep
+        phone={userPhoneNumber}
+        onBack={() => setUserRegister(false)}
+        onToastSuccess={handleToastSuccess}
+        onToastError={handleToastError}
+      />
     );
   }
 
@@ -62,14 +52,12 @@ const AuthStep = memo(function AuthStep({
       setShowVerificationStep={setShowVerificationStep}
       setUserPhoneNumber={setUserPhoneNumber}
       setUserRegister={setUserRegister}
-      usersDataBase={usersDataBase}
     />
   ) : (
     <PhoneNumberStep
       setShowVerificationStep={setShowVerificationStep}
       setUserPhoneNumber={setUserPhoneNumber}
       setUserRegister={setUserRegister}
-      usersDataBase={usersDataBase}
     />
   );
 });

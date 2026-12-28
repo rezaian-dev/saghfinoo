@@ -7,12 +7,12 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { phoneNumberSchema, type PhoneNumberValues } from "@/lib/validation/auth-schemas";
 import type { PhoneStepProps } from "../../auth-types";
+import { useAuthFlow } from "@/hooks/use-auth-flow";
 
 const PhoneNumberStep = memo(function PhoneNumberStep({
   setShowVerificationStep,
   setUserPhoneNumber,
   setUserRegister,
-  usersDataBase,
 }: PhoneStepProps) {
   // 📝 Setup form with validation schema (zod + react-hook-form)
   const {
@@ -30,18 +30,14 @@ const PhoneNumberStep = memo(function PhoneNumberStep({
   // ✅ Checkbox state for terms agreement
   const [isAccept, setIsAccept] = useState(false);
 
-  // 🚀 Form submission logic
-  const onSubmit = (data: PhoneNumberValues) => {
-    const alreadyExists = usersDataBase
-      ? usersDataBase.some((user) => user.mobile === data.mobileNumber)
-      : false;
+  const { lookupPhone } = useAuthFlow();
 
-    if (!alreadyExists) {
-      setUserRegister(true); // 🆕 New user, show register flow
-    } else {
-      setUserPhoneNumber(data.mobileNumber); // 🔁 Existing user, go to verification
-      setShowVerificationStep(true);
-    }
+  // Existing account: password login. New number: sign-up.
+  const onSubmit = async (data: PhoneNumberValues) => {
+    const exists = await lookupPhone(data.mobileNumber);
+    setUserPhoneNumber(data.mobileNumber);
+    setUserRegister(!exists);
+    setShowVerificationStep(exists);
   };
 
   return (

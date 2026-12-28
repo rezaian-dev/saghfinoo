@@ -32,8 +32,7 @@ const AuthModal = memo(({ modalState, setIsOpenModal }: AuthModalProps) => {
     showVerificationStep, setShowVerificationStep,
     userPhoneNumber, setUserPhoneNumber,
     userRegister, setUserRegister,
-    usersDataBase,
-    setUser, protectedRedirect, setProtectedRedirect,
+    protectedRedirect, setProtectedRedirect,
   } = useAppStore();
 
   // A success toast closes this modal when it is dismissed.
@@ -63,8 +62,6 @@ const AuthModal = memo(({ modalState, setIsOpenModal }: AuthModalProps) => {
       setUserPhoneNumber={setUserPhoneNumber}
       userRegister={userRegister}
       setUserRegister={setUserRegister}
-      usersDataBase={usersDataBase}
-      setUser={setUser}
       handleToastSuccess={(message: string) => notifySuccess(message, closeModal)}
       handleToastError={notifyError}
     />

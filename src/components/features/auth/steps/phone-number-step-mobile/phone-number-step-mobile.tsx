@@ -7,8 +7,10 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { phoneNumberSchema, type PhoneNumberValues } from "@/lib/validation/auth-schemas";
 import type { PhoneStepProps } from "../../auth-types";
+import { useAuthFlow } from "@/hooks/use-auth-flow";
 
-const PhoneNumberStepMobile = memo(function PhoneNumberStepMobile({ setShowVerificationStep, setUserPhoneNumber, usersDataBase, setUserRegister }: PhoneStepProps) {
+const PhoneNumberStepMobile = memo(function PhoneNumberStepMobile({ setShowVerificationStep, setUserPhoneNumber, setUserRegister }: PhoneStepProps) {
+      const { lookupPhone } = useAuthFlow();
 
       const {register,handleSubmit,formState: { errors } } = useForm<PhoneNumberValues>({
         resolver: zodResolver(phoneNumberSchema),
@@ -20,18 +22,12 @@ const PhoneNumberStepMobile = memo(function PhoneNumberStepMobile({ setShowVerif
     const [isAccept, setIsAccept] = useState(false); // State to handle terms acceptance ✅
 
     // 📌 Handle form submission
-    const onSubmit = (data: PhoneNumberValues) => {
-      const alreadyExists = usersDataBase
-        ? usersDataBase.some((user) => user.mobile === data.mobileNumber)
-        : false;
-
-      if (!alreadyExists) {
-        setUserRegister(true);
-      } else {
-        setUserRegister(false);
-        setUserPhoneNumber(data.mobileNumber);
-        setShowVerificationStep(true);
-      }
+    // Existing account: password login. New number: sign-up.
+    const onSubmit = async (data: PhoneNumberValues) => {
+      const exists = await lookupPhone(data.mobileNumber);
+      setUserPhoneNumber(data.mobileNumber);
+      setUserRegister(!exists);
+      setShowVerificationStep(exists);
     };
 
     return (
