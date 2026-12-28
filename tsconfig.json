@@ -41,7 +41,6 @@
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [
-    "node_modules",
-    "legacy"
+    "node_modules"
   ]
 }
