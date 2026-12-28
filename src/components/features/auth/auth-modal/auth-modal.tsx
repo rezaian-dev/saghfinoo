@@ -1,7 +1,6 @@
 "use client";
 
 import { memo, useEffect, type Dispatch, type SetStateAction } from "react";
-import type { ModalStates } from "@/hooks/use-modal";
 import clsx from "clsx";
 import { usePathname } from "next/navigation";
 import { ToastContainer } from "react-toastify";
@@ -13,9 +12,11 @@ import { useAppStore } from "@/stores/app-store";
 
 const DESKTOP_QUERY = "(min-width: 768px)";
 
+// Open flags: `main` for desktop, `mobile` for small screens.
+type AuthModalState = { main: boolean; mobile: boolean };
 type AuthModalProps = {
-  modalState: ModalStates;
-  setIsOpenModal: Dispatch<SetStateAction<ModalStates>>;
+  modalState: AuthModalState;
+  setIsOpenModal: Dispatch<SetStateAction<AuthModalState>>;
 };
 
 // Login modal: one instance for both layouts. The layout follows the viewport (768px breakpoint).

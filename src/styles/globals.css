@@ -1,5 +1,7 @@
 /* Global styles: Tailwind v4 entry and the project theme (tokens from the former tailwind.config.js). */
+@layer theme, base, legacy, components, utilities;
 @import "tailwindcss";
+@import "./final.css" layer(legacy); /* legacy CSS, removed in the Tailwind port */
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
@@ -123,8 +125,9 @@
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
+  /* Brand red so shadcn components match the site (#cb1b1b). */
+  --primary: #cb1b1b;
+  --primary-foreground: #ffffff;
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);

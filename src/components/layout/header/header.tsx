@@ -1,213 +1,233 @@
 "use client";
 
-import { memo, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { useAppStore } from "@/stores/app-store";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import clsx from "clsx";
-import { ChevronLeft, CircleX, Pencil, Menu, CircleUser } from "lucide-react";
-import useToggleMenu from "../../../hooks/use-toggle-menu";
-import useModal from "../../../hooks/use-modal";
+import { useMediaQuery } from "usehooks-ts";
+import { ChevronLeft, CircleUser, Menu } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import AuthModal from "@/components/features/auth/auth-modal/auth-modal";
+import { useAppStore } from "@/stores/app-store";
 import { notifyError } from "@/lib/toast";
-import Swal from "sweetalert2"; // 🚨 Make sure Swal is imported
-import { menuItemsDesktop,menuItemsMobile } from "../../../data/real-estate-data";
+import { cn } from "@/lib/utils";
+import { menuItemsDesktop, menuItemsMobile } from "@/data/real-estate-data";
 
-const Header = memo(() => {
-  // 🎮 State management hooks
-  const { dropdowns, menuRef, handleClick, closeMenu } = useToggleMenu();
-  const { handleModalClick, modalState, setModalState } = useModal(closeMenu);
-  const { user, setUser } = useAppStore();
+// Items hidden from the mobile menu outside the profile pages (ids from the menu data).
+const HIDDEN_OUTSIDE_PROFILE = new Set([2, 3, 9]);
+const DESKTOP_QUERY = "(min-width: 768px)";
+
+// Top bar for every visitor. One component for both layouts; the breakpoint is the 768px `md` variant.
+export default function Header() {
   const pathname = usePathname();
   const router = useRouter();
+  const user = useAppStore((s) => s.user);
+  const setUser = useAppStore((s) => s.setUser);
+  const isDesktop = useMediaQuery(DESKTOP_QUERY, { initializeWithValue: false });
+  const [authOpen, setAuthOpen] = useState({ main: false, mobile: false });
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  // 👤 User profile setup
-  const userProfilePages = ["/profile", "/profile/my-ads", "/profile/saved-ads"];
-  const isUserProfilePage = userProfilePages.includes(pathname);
-  let userName = user?.fullName?.split(" ")[0] || user?.firstName?.split(" ")[0];
-  
-  // 🔘 Click handler for ad registration
-  const handleRegisterClick = () => {
-    user ? router.push("/register/1") : notifyError("لطفاً ابتدا وارد حساب کاریری خود شوید!");
-  };
-
-  // 📤 Logout handler
-  const handleLogout = (e: React.MouseEvent) => {
-    e.preventDefault();
-    Swal.fire({
-      title: "خروج از حساب کاربری",
-      text: "آیا مطمئن هستید که می‌خواهید از حساب کاربری خود خارج شوید؟",
-      icon: "warning",
-      showCancelButton: true,
-      confirmButtonColor: "#2F80ED",
-      cancelButtonColor: "#CB1B1B",
-      confirmButtonText: "بله",
-      cancelButtonText: "خیر",
-    }).then((result) => {
-      if (result.isConfirmed) {
-        setTimeout(() => {
-          setUser(null);
-        }, 500);
-        router.replace("/");
-      }
-    });
-  };
-
-  // 🧮 Filter menu items based on page
-  const filteredMenuItems = isUserProfilePage
+  const userName = user?.fullName?.split(" ")[0] ?? user?.firstName?.split(" ")[0];
+  const isProfilePage = pathname.startsWith("/profile");
+  const mobileItems = isProfilePage
     ? menuItemsMobile
-    : menuItemsMobile.filter((item) => item.id !== 2 && item.id !== 3 && item.id !== 9);
+    : menuItemsMobile.filter((item) => !HIDDEN_OUTSIDE_PROFILE.has(item.id));
 
-  // 🎯 Setup event listeners
-  useEffect(() => {
-    document.addEventListener("click", handleClick);
-    document.addEventListener("click", handleModalClick);
-    return () => {
-      document.removeEventListener("click", handleClick);
-      document.removeEventListener("click", handleModalClick);
-    };
-  }, []);
+  // Register an ad only when logged in.
+  const handleRegister = () => {
+    if (user) {
+      setMenuOpen(false);
+      router.push("/register/1");
+    } else {
+      notifyError("لطفاً ابتدا وارد حساب کاربری خود شوید!");
+    }
+  };
 
-  // 🎨 Check if current page needs gray background
-  const needsGrayBg = [
-    "/realestates", "/realators", "/news", "/news-details", 
-    "/rent", "/profile/saved-ads","/profile/my-ads", "/about", "/buy", "/news/news-details"
-  ].includes(pathname);
+  // Open the login modal for the active layout.
+  const openLogin = () => setAuthOpen((prev) => ({ ...prev, [isDesktop ? "main" : "mobile"]: true }));
+
+  const logout = () => {
+    setMenuOpen(false);
+    setUser(null);
+    router.replace("/");
+  };
 
   return (
     <>
-      {/* 🖥️ Desktop header */}
-      <div className={clsx("menu-desktop", "md:bg-gray-2", { "bg-gray-2": needsGrayBg })}>
-        <div className="child:md:flex child:hidden">
-          <nav className="flex">
-            {/* 🏠 Logo */}
-            <Link href={"/"}>
-              <img className="menu-desktop__logo" src="/images/logos/Logo.png" loading="lazy" alt="Logo" />
-            </Link>
-            
-            {/* 📑 Navigation menu */}
-            <ul className="menu-desktop__items">
-              {menuItemsDesktop.map(({ name, id, path }) => (
-                <li key={id} className={clsx("group relative", pathname.includes(path) && "text-primary")}>
-                  <Link href={path} className="menu-desktop__link">{name}</Link>
-                  <span className="menu-desktop__underline"></span>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-
-        {/* 📱 Mobile menu trigger */}
-        <div className="menu-desktop__mobile-trigger">
-          <span className="menu-desktop__hamburger">
-            <Menu size="24" color="#353535" />
-          </span>
-          <Link href={"/"}>
-            <img src="/images/logos/Logo.png" loading="lazy" alt="Logo" width={72} height={35} />
+      {/* 🖥️ Desktop bar */}
+      <div className="hidden h-[115px] items-center justify-between rounded-2xl bg-white px-9 shadow-md md:flex">
+        <nav className="flex min-w-0 items-center gap-12">
+          <Link href="/" aria-label="صفحه اصلی">
+            <Image src="/images/logos/Logo.png" alt="Logo" width={130} height={65} priority />
           </Link>
-          <button className="menu-desktop__register-link" onClick={handleRegisterClick}>
-            ثبت آگهی
-          </button>
-        </div>
+          <ul className="flex items-center gap-7 whitespace-nowrap">
+            {menuItemsDesktop.map(({ id, name, path }) => (
+              <li key={id}>
+                <Link
+                  href={path}
+                  className={cn(
+                    "text-base text-gray-11 transition-colors hover:text-primary",
+                    pathname.includes(path) && "text-primary",
+                  )}
+                >
+                  {name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-        {/* 👤 User actions area */}
-        <div className="menu-desktop__user-actions">
+        <div className="flex shrink-0 items-center gap-4">
           {user ? (
-            <Link href={"/profile"} className="header__profile-info">
-              {user.image ? 
-                <img className="rounded-full w-14 h-14 object-cover" src={user.image} alt="imageUser" /> : 
-                <CircleUser size="24" color="#505050" />
-              }
+            <Link href="/profile" className="flex items-center gap-2 text-gray-11">
+              {user.image ? (
+                <Image src={user.image} alt="" width={40} height={40} className="size-10 rounded-full object-cover" />
+              ) : (
+                <CircleUser className="size-6" />
+              )}
               <span>{userName}</span>
             </Link>
           ) : (
-            <a href="#" className="menu-desktop__login-link" onClick={(e) => e.preventDefault()}>
+            <Button variant="link" className="text-base text-gray-11" onClick={openLogin}>
               ورود
-            </a>
+            </Button>
           )}
-
-          <button className="register-ad-desktop" onClick={handleRegisterClick}>
+          <Button variant="outline" className="h-10 rounded-lg border-primary px-6 text-base text-primary hover:bg-tint-1" onClick={handleRegister}>
             ثبت آگهی
-          </button>
+          </Button>
         </div>
       </div>
 
-      {/* 📱 Mobile menu panel */}
-      <div ref={menuRef} className={clsx("menu-mobile", { "menu-mobile--open": dropdowns.menuMobile })}>
-        {/* ❌ Close button */}
-        <div className="menu-mobile__close-button">
-          <span className="menu-mobile__close-icon">
-            <CircleX size="24" color="#505050" />
-          </span>
-        </div>
+      {/* 📱 Mobile bar */}
+      <div className="flex h-[58px] items-center justify-between rounded-2xl bg-white px-4 shadow-md md:hidden">
+        <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+          <SheetTrigger asChild>
+            <Button variant="ghost" size="icon" aria-label="باز کردن منو">
+              <Menu className="size-6 text-gray-11" />
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="right" className="w-[280px] gap-0 p-0">
+            <SheetHeader className="p-4">
+              <SheetTitle className="sr-only">منوی سقفینو</SheetTitle>
+              <SheetDescription className="sr-only">دسترسی به بخش‌های سایت</SheetDescription>
+            </SheetHeader>
 
-        {/* 👤 Profile section */}
-        <div className={clsx("menu-mobile__profile-section", (user && (user.firstName || userName)) && "py-1")}>
-          {user ? (
-            <Link href={"/profile"} className="menu-mobile__profile-info">
-              {user.image ? (
-                <img className="rounded-full overflow-hidden object-cover w-[70px] h-[70px]" 
-                  src={user.image} loading="lazy" alt="userProfile" />
+            <div className="border-b p-4">
+              {user ? (
+                <SheetClose asChild>
+                  <Link href="/profile" className="flex items-center gap-3 text-gray-11">
+                    {user.image ? (
+                      <Image src={user.image} alt="" width={56} height={56} className="size-14 rounded-full object-cover" />
+                    ) : (
+                      <CircleUser className="size-14" />
+                    )}
+                    <span>{userName}</span>
+                    <ChevronLeft className="ms-auto size-5" />
+                  </Link>
+                </SheetClose>
               ) : (
-                <CircleUser size="70" color="#505050" />
+                <button
+                  type="button"
+                  className="flex items-center gap-2 text-gray-11"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    openLogin();
+                  }}
+                >
+                  <CircleUser className="size-5" />
+                  <span>ورود یا ثبت‌ نام</span>
+                </button>
               )}
-              <div className="flex items-center gap-x-2">
-                <Pencil size="20" color="#505050" />
-                <span>{userName}</span>
-                <ChevronLeft size="20" color="#505050" />
-              </div>
-            </Link>
-          ) : (
-            <div className="menu-mobile__profile-link">
-              <CircleUser size="20" color="#505050" />
-              <span>ورود یا ثبت‌ نام</span>
             </div>
-          )}
-        </div>
 
-        {/* 📋 Mobile menu items */}
-        <ul className="menu-mobile__list">
-          {filteredMenuItems.map(({ label, icon, id, path, type }) => (
-            <li key={id} className="menu-mobile__list-item">
-              {id === 1 ? (
-                <div onClick={handleRegisterClick}
-                  className={clsx("menu-mobile__link cursor-pointer", pathname.includes(path) && "text-primary")}>
-                  <div className="menu-mobile__link-content">
-                    {icon}
-                    <span>{label}</span>
-                  </div>
-                  <ChevronLeft size="20" color="#505050" />
-                </div>
-              ) : type === "logout" ? (
-                <div onClick={handleLogout}
-                  className={clsx("menu-mobile__link cursor-pointer")}>
-                  <div className="menu-mobile__link-content">
-                    {icon}
-                    <span>{label}</span>
-                  </div>
-                  <ChevronLeft size="20" color="#505050" />
-                </div>
-              ) : (
-                <Link href={path} className={clsx("menu-mobile__link", pathname.includes(path) && "text-primary")}>
-                  <div className="menu-mobile__link-content">
-                    {icon}
-                    <span>{label}</span>
-                  </div>
-                  <ChevronLeft size="20" color="#505050" />
-                </Link>
-              )}
-            </li>
-          ))}
-        </ul>
+            <ul className="flex flex-col">
+              {mobileItems.map((item) => {
+                const row = "flex w-full items-center gap-3 border-b px-4 py-4 text-gray-11";
+                if (item.id === 1) {
+                  return (
+                    <li key={item.id}>
+                      <button type="button" className={row} onClick={handleRegister}>
+                        {item.icon}
+                        <span>{item.label}</span>
+                        <ChevronLeft className="ms-auto size-5" />
+                      </button>
+                    </li>
+                  );
+                }
+                if (item.type === "logout") {
+                  return (
+                    <li key={item.id}>
+                      <AlertDialog>
+                        <AlertDialogTrigger className={row}>
+                          {item.icon}
+                          <span>{item.label}</span>
+                          <ChevronLeft className="ms-auto size-5" />
+                        </AlertDialogTrigger>
+                        <AlertDialogContent dir="rtl">
+                          <AlertDialogHeader>
+                            <AlertDialogTitle>خروج از حساب کاربری</AlertDialogTitle>
+                            <AlertDialogDescription>
+                              آیا مطمئن هستید که می‌خواهید از حساب کاربری خود خارج شوید؟
+                            </AlertDialogDescription>
+                          </AlertDialogHeader>
+                          <AlertDialogFooter>
+                            <AlertDialogCancel>خیر</AlertDialogCancel>
+                            <AlertDialogAction onClick={logout}>بله</AlertDialogAction>
+                          </AlertDialogFooter>
+                        </AlertDialogContent>
+                      </AlertDialog>
+                    </li>
+                  );
+                }
+                return (
+                  <li key={item.id}>
+                    <SheetClose asChild>
+                      <Link
+                        href={item.path}
+                        className={cn(row, pathname.includes(item.path) && "text-primary")}
+                      >
+                        {item.icon}
+                        <span>{item.label}</span>
+                        <ChevronLeft className="ms-auto size-5" />
+                      </Link>
+                    </SheetClose>
+                  </li>
+                );
+              })}
+            </ul>
+          </SheetContent>
+        </Sheet>
+
+        <Link href="/" aria-label="صفحه اصلی">
+          <Image src="/images/logos/Logo.png" alt="Logo" width={72} height={35} priority />
+        </Link>
+
+        <Button size="sm" className="rounded-lg bg-primary text-white hover:bg-shade-3" onClick={handleRegister}>
+          ثبت آگهی
+        </Button>
       </div>
 
-      {/* 🌫️ Background overlay */}
-      <div className={clsx("overlay", dropdowns.menuMobile && "overlay--active")} />
-
-      {/* 🔐 Login modal (layout follows the viewport) */}
-      <AuthModal modalState={modalState} setIsOpenModal={setModalState} />
+      <AuthModal modalState={authOpen} setIsOpenModal={setAuthOpen} />
     </>
   );
-});
-
-export default Header;
+}
