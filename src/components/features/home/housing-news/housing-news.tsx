@@ -30,15 +30,15 @@ export default function HousingNews() {
           ))}
         </CarouselContent>
 
-        {/* Arrows swap sides for RTL: "previous" sits on the right. */}
+        {/* Arrows sit inside the carousel below 1400px and outside it on wide screens. */}
         <CarouselPrevious
-          className="start-auto end-0 top-1/2 -translate-y-1/2 translate-x-full md:-end-12 md:translate-x-0"
+          className="start-auto end-2 top-1/2 -translate-y-1/2 min-[1400px]:-end-12"
           aria-label="خبر قبلی"
         >
           <ChevronRight />
         </CarouselPrevious>
         <CarouselNext
-          className="start-0 end-auto top-1/2 -translate-y-1/2 -translate-x-full md:-start-12 md:translate-x-0"
+          className="start-2 end-auto top-1/2 -translate-y-1/2 min-[1400px]:-start-12"
           aria-label="خبر بعدی"
         >
           <ChevronLeft />

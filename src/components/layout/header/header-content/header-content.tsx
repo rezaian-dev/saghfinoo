@@ -94,7 +94,7 @@ const HeaderContent = () => {
     <>
       {/* 📝 Animated header title */}
       <div className="header-content">
-        <h1 className="header-content__title text-[54px] leading-[65px] font-bold text-white">
+        <h1 className="header-content__title text-[32px] leading-[44px] font-bold text-white md:text-[54px] md:leading-[65px]">
           <TypeAnimation
             sequence={[
               'سقفینو؛ سقفی برای همه', 2000,
@@ -110,7 +110,7 @@ const HeaderContent = () => {
             cursor={true}
           />
         </h1>
-        <h3 className="header-content__subtitle text-[32px] leading-[45px] font-medium text-white">
+        <h3 className="header-content__subtitle text-lg leading-8 font-medium text-white md:text-[32px] md:leading-[45px]">
           آسانی و سرعت در پیدا کردن یک سقف تازه را در سقفینو تجربه کنید
         </h3>
       </div>

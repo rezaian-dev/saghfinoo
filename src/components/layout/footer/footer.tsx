@@ -41,7 +41,7 @@ function BrandBlock() {
   return (
     <div className="flex flex-col gap-4">
       <Link href="/" className="w-fit">
-        <Image src="/images/logos/Logo-footer.png" alt="سقفینو" width={150} height={71} />
+        <Image src="/images/logos/Logo-footer.png" alt="سقفینو" width={150} height={71} className="h-auto w-[150px]" />
       </Link>
       <div className="flex flex-col gap-2 text-sm text-gray-11">
         <span className="font-bold text-gray-12">تجربه لذت خانه‌دار شدن سریع و آسان</span>
@@ -57,7 +57,7 @@ function BrandBlock() {
 // Sections come from the data modules until the database migration replaces them.
 export default function Footer() {
   return (
-    <footer className="mx-auto w-full max-w-[1224px] px-4 pb-10 pt-12 md:px-0">
+    <footer className="mx-auto w-full max-w-[1224px] px-4 pb-10 pt-12 md:px-8 xl:px-0">
       <h3 className="mb-10 text-center text-2xl font-bold text-gray-12 md:text-[32px]">
         سقفینو؛ سقفی ایده‌آل برای زندگی
       </h3>

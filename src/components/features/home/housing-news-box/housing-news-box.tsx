@@ -18,7 +18,7 @@ export default function HousingNewsBox({ caption, img, alt, link }: HousingNewsB
     <Card className="gap-0 overflow-hidden rounded-xl border-gray-4 py-0 shadow-border">
       <Link href={link} className="block">
         <div className="relative h-[270px] w-full">
-          <Image src={toSrc(img)} alt={alt} fill sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, 50vw" className="object-cover" />
+          <Image src={toSrc(img)} alt={alt} fill sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
         </div>
         <CardContent className="p-4">
           <h5 className="line-clamp-2 text-base font-bold leading-7 text-gray-12">{caption}</h5>
