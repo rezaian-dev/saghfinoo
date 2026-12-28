@@ -50,21 +50,9 @@ const AuthStep = memo(({
   // Render user registration step if necessary 📝
   if (userRegister) {
     return isMobile ? (
-      <UserRegistrationStepMobile
-        onToastSuccess={handleToastSuccess}
-        onToastError={handleToastError}
-        usersDataBase={usersDataBase}
-        setUsersDataBase={setUsersDataBase}
-        setUser={setUser}
-      />
+      <UserRegistrationStepMobile onToastSuccess={handleToastSuccess} onToastError={handleToastError} />
     ) : (
-      <UserRegistrationStep
-        onToastSuccess={handleToastSuccess}
-        onToastError={handleToastError}
-        usersDataBase={usersDataBase}
-        setUsersDataBase={setUsersDataBase}
-        setUser={setUser}
-      />
+      <UserRegistrationStep onToastSuccess={handleToastSuccess} onToastError={handleToastError} />
     );
   }
 

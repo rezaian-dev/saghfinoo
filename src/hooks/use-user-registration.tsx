@@ -1,107 +1,83 @@
 "use client";
 
 import { useState } from "react";
-import { useForm } from "react-hook-form";
-import { v4 as uuidv4 } from "uuid";
-import { Eye, EyeOff, KeyRound, Smartphone, User } from "lucide-react";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { registrationSchema } from "@/lib/validation/auth-schemas";
 import { useRouter } from "next/navigation";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Eye, EyeOff, KeyRound, Smartphone, User, type LucideIcon } from "lucide-react";
+import { registrationSchema, type RegistrationValues } from "@/lib/validation/auth-schemas";
+import { useAppStore } from "@/stores/app-store";
 
-// 🔧 Custom hook for handling user registration logic
-export const useUserRegistration = (
-  onToastSuccess, // ✅ Toast for success
-  onToastError, // ❌ Toast for error
-  usersDataBase, // 📦 List of all users
-  setUsersDataBase, // 🔄 Update users in state
-  setUser // 👤 Set current logged-in user
-) => {
-  // 👁️ Toggle password visibility
+type ToastFn = (message: string) => void;
+
+type FieldConfig = {
+  name: keyof RegistrationValues;
+  placeholder: string;
+  icon: LucideIcon;
+  type?: string;
+  rightIcon?: { component: LucideIcon; onClick: (event?: React.MouseEvent) => void };
+};
+
+// Registration form logic: validation, duplicate check and saving the new user.
+export const useUserRegistration = (onToastSuccess: ToastFn, onToastError: ToastFn) => {
   const [showPassword, setShowPassword] = useState(false);
-  // ⏳ Show loading during submit
   const [isSubmitting, setIsSubmitting] = useState(false);
-  // 🚀 Hook to navigate between pages with the Next.js router
   const router = useRouter();
+  const usersDataBase = useAppStore((s) => s.usersDataBase);
+  const setUsersDataBase = useAppStore((s) => s.setUsersDataBase);
+  const setUser = useAppStore((s) => s.setUser);
 
-  // 📋 Setup form with validation
   const {
     register,
     handleSubmit,
     formState: { errors },
     reset,
-  } = useForm({
+  } = useForm<RegistrationValues>({
     mode: "onChange",
     resolver: zodResolver(registrationSchema),
-    defaultValues: {
-      firstName: "",
-      lastName: "",
-      mobile: "",
-      password: "",
-    },
+    defaultValues: { firstName: "", lastName: "", mobile: "", password: "" },
   });
 
-  // 🔁 Toggle show/hide password
-  const togglePasswordVisibility = (event) => {
-    if (event) {
-      event.stopPropagation();
-      event.preventDefault();
-    }
-    setShowPassword(!showPassword);
+  // Show or hide the password without submitting the form.
+  const togglePasswordVisibility = (event?: React.MouseEvent) => {
+    event?.stopPropagation();
+    event?.preventDefault();
+    setShowPassword((prev) => !prev);
   };
 
-  // 🚀 Handle form submit
-  const onSubmit = (data) => {
+  const onSubmit = (data: RegistrationValues) => {
     setIsSubmitting(true);
 
-    // 🔍 Check if user already exists
-    const alreadyExists = usersDataBase
-      ? usersDataBase.some((user) => user.mobile === data.mobile)
-      : false;
-
-    if (alreadyExists) {
-      onToastError("این شماره از قبل ثبت نام شده"); // ⚠️ Duplicate mobile
+    if (usersDataBase.some((user) => user.mobile === data.mobile)) {
+      onToastError("این شماره از قبل ثبت نام شده");
       setIsSubmitting(false);
       return;
     }
 
-    onToastSuccess("ثبت نام با موفقیت انجام شد"); // ✅ Success message
+    onToastSuccess("ثبت نام با موفقیت انجام شد");
 
-    // 🆕 Create new user
-    let newUser = {
-      id: uuidv4(),
+    const newUser = {
+      id: crypto.randomUUID(),
       firstName: data.firstName,
       lastName: data.lastName,
       mobile: data.mobile,
       password: data.password,
     };
+    setUsersDataBase([...usersDataBase, newUser]);
 
-    // 🗂️ Update user list
-    const updatedUsers = [...(usersDataBase || []), newUser];
-    setUsersDataBase(updatedUsers);
-
-
-    // ⏱️ Simulate delay and reset form
+    // Short delay so the success toast is visible before the redirect.
     setTimeout(() => {
-      setUser(newUser); // 👤 Set current user
+      setUser(newUser);
       setIsSubmitting(false);
-      reset(); // 🔄 Clear form
+      reset();
       router.push("/home-pro-user");
     }, 3600);
   };
 
-  // 📑 Form input fields config
-  const fields = [
+  const fields: FieldConfig[] = [
     { name: "firstName", placeholder: "نام خود را وارد کنید", icon: User },
-    {
-      name: "lastName",
-      placeholder: "نام خانوادگی خود را وارد کنید",
-      icon: User,
-    },
-    {
-      name: "mobile",
-      placeholder: "شماره موبایل خود را وارد کنید",
-      icon: Smartphone,
-    },
+    { name: "lastName", placeholder: "نام خانوادگی خود را وارد کنید", icon: User },
+    { name: "mobile", placeholder: "شماره موبایل خود را وارد کنید", icon: Smartphone },
     {
       name: "password",
       placeholder: "رمز عبور خود را وارد کنید",
@@ -114,15 +90,5 @@ export const useUserRegistration = (
     },
   ];
 
-  // 🔙 Expose hook values & functions
-  return {
-    showPassword,
-    isSubmitting,
-    errors,
-    register,
-    handleSubmit,
-    togglePasswordVisibility,
-    onSubmit,
-    fields,
-  };
+  return { showPassword, isSubmitting, errors, register, handleSubmit, togglePasswordVisibility, onSubmit, fields };
 };

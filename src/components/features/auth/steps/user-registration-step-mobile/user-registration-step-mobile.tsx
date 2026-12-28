@@ -6,15 +6,9 @@ import FormFieldMobile from "../../../../ui/form-field-mobile/form-field-mobile"
 import { useUserRegistration } from "../../../../../hooks/use-user-registration";
 
 // 📱 Mobile user registration step
-const UserRegistrationStepMobile = memo(({ onToastSuccess, onToastError, usersDataBase, setUsersDataBase, setUser }) => {
+const UserRegistrationStepMobile = memo(({ onToastSuccess, onToastError }: { onToastSuccess: (message: string) => void; onToastError: (message: string) => void }) => {
   // 🧠 Hook to handle registration logic
-  const { isSubmitting, errors, register, handleSubmit, onSubmit, fields } = useUserRegistration(
-    onToastSuccess,
-    onToastError,
-    usersDataBase,
-    setUsersDataBase,
-    setUser
-  );
+  const { isSubmitting, errors, register, handleSubmit, onSubmit, fields } = useUserRegistration(onToastSuccess, onToastError);
 
   return (
     <div className="user-registration-mobile">

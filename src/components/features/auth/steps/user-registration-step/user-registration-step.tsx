@@ -7,11 +7,9 @@ import { useUserRegistration } from "../../../../../hooks/use-user-registration"
 import FormField from "../../../../ui/form-field/form-field";
 
 // UserRegistrationStep component for user sign-up form 📋
-const UserRegistrationStep = memo(({ onToastSuccess, onToastError, usersDataBase, setUsersDataBase, setUser }) => {
+const UserRegistrationStep = memo(({ onToastSuccess, onToastError }: { onToastSuccess: (message: string) => void; onToastError: (message: string) => void }) => {
   // Destructure hooks for form state and validation ✅
-  const { isSubmitting, errors, register, handleSubmit, onSubmit,fields } = useUserRegistration(
-    onToastSuccess, onToastError, usersDataBase, setUsersDataBase, setUser
-  );
+  const { isSubmitting, errors, register, handleSubmit, onSubmit,fields } = useUserRegistration(onToastSuccess, onToastError);
 
   return (
     <div className="user-registration">
