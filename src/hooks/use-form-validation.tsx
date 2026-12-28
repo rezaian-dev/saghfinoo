@@ -65,7 +65,7 @@ export const schemaPhoneNumber = yup.object({
  * 👤 Profile Fields Schema
  * For validating user profile form: name, mobile, password, email
  */
-export const schemaّFieldProfile = yup.object({
+export const schemaFieldProfile = yup.object({
   fullName: yup
     .string()
     .required("*نام و نام خانوادگی الزامی است")

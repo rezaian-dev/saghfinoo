@@ -51,7 +51,6 @@ export const useUserRegistration = (
 
   // 🚀 Handle form submit
   const onSubmit = (data) => {
-    console.log(data);
     setIsSubmitting(true);
 
     // 🔍 Check if user already exists
