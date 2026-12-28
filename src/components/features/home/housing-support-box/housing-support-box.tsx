@@ -1,4 +1,5 @@
-import { memo } from "react";
+import Image from "next/image";
+import { Card, CardContent } from "@/components/ui/card";
 
 type HousingSupportBoxProps = {
   img: string;
@@ -6,16 +7,16 @@ type HousingSupportBoxProps = {
   caption: string;
 };
 
-// Support card: an image with a caption underneath.
-const HousingSupportBox = memo(({ img, alt, caption }: HousingSupportBoxProps) => (
-  <div className="housing-support-box">
-    <div className="min-h-20">
-      <img className="image-full" src={img} loading="lazy" alt={alt} />
-    </div>
-    <p className="housing-support-box__caption">{caption}</p>
-  </div>
-));
-
-HousingSupportBox.displayName = "HousingSupportBox";
-
-export default HousingSupportBox;
+// Small support card: an illustration with a caption underneath.
+export default function HousingSupportBox({ img, alt, caption }: HousingSupportBoxProps) {
+  return (
+    <Card className="w-40 gap-0 rounded-xl border-gray-4 py-0 shadow-border md:w-[180px]">
+      <CardContent className="flex flex-col items-center gap-4 p-4">
+        <div className="relative h-24 w-full">
+          <Image src={img} alt={alt} fill sizes="180px" className="object-contain" />
+        </div>
+        <p className="text-center text-sm leading-6 text-gray-12">{caption}</p>
+      </CardContent>
+    </Card>
+  );
+}
