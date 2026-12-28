@@ -5,22 +5,23 @@ import "swiper/css/navigation";
 import { Navigation } from "swiper/modules";
 import { ArrowLeft2, ArrowRight2 } from "iconsax-react";
 import useSwiperSlider from "../../../../hooks/useSwiperSlider";
-import { agents } from "../../../../data/realEstateDataAgents";
-import { dataCardRealestates } from "../../../../data/realEstateDataCard";
+
 import { useParams } from "react-router-dom";
+import { useCatalog } from "../../../../api/catalog";
 
 /**
  * 📝 UserReviews Component
  * Displays user reviews for a selected consultant with swiper slider functionality
  */
 const UserReviews = memo(() => {
+  const dataCardRealestates = useCatalog<any>("realestate-cards?limit=100");
+  const agents = useCatalog<any>("agents?limit=100");
   const {id} = useParams();
  
   const target = agents.find(item => item.id === +id)
 
   // 🔍 Filter selected consultant's reviews
-  const selectedConsultant = id ? dataCardRealestates.filter((item) => item.title ===target.agency) : dataCardRealestates;
-
+  const selectedConsultant = id ? dataCardRealestates.filter((item) => item.title === target?.agency) : dataCardRealestates;
 
   // 🔄 Swiper slider state and handlers
   const { isBeginning, setIsBeginning, isEnd, handleNext, handlePrev, setSwiper, setIsEnd } = useSwiperSlider();
@@ -48,7 +49,7 @@ const UserReviews = memo(() => {
           }}
         >
           {/* 🔄 Render reviews from selected consultant */}
-          {selectedConsultant[0].reviews.map(({ id, userName, rating, comment, image }) => (
+          {(selectedConsultant[0]?.reviews ?? []).map(({ id, userName, rating, comment, image }) => (
             <SwiperSlide className="p-1" key={id}>
               <div className="user-reviews__card">
                 <div className="user-reviews__card-header">

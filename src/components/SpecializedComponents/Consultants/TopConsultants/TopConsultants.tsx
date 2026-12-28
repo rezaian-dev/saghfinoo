@@ -6,9 +6,10 @@ import { Navigation } from "swiper/modules";
 import { ArrowLeft2, ArrowRight2 } from "iconsax-react";
 import TopConsultantsBox from "../../../LayoutComponents/Boxes/TopConsultantsBox/TopConsultantsBox";
 import useSwiperSlider from "../../../../hooks/useSwiperSlider";
-import { agents } from "../../../../data/realEstateDataAgents";
+import { useCatalog } from "../../../../api/catalog";
 
 const TopConsultants = memo(() => {
+  const agents = useCatalog<any>("agents?limit=100");
   // 🔧 Swiper slider hooks and handlers
   const {
     isBeginning,

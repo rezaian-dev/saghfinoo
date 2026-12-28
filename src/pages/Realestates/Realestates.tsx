@@ -4,10 +4,12 @@ import ListingHeader from "../../components/RealEstateComponents/Listing/Listing
 import RealestatesListing from "../../components/RealEstateComponents/Listing/RealestatesListing/RealestatesListing";
 import Footer from "../../layouts/Footer/Footer";
 import { useSearchParams } from "react-router-dom";
-import { dataCardRealestates } from "../../data/realEstateDataCard";
+
 import { ToastContainer } from "react-toastify";
+import { useCatalog } from "../../api/catalog";
 
 export default function Realestates() {
+  const dataCardRealestates = useCatalog<any>("realestate-cards?limit=100");
   // 🧭 Derive the list synchronously so the first paint never shows an empty grid.
   const [searchParams] = useSearchParams();
   const cities = searchParams.get("city");

@@ -1,9 +1,11 @@
 import React, { memo } from "react";
-import { dataBase } from "../../../../data/realEstateDataBase";
+
 import NewRentalListingsBox from "../../../LayoutComponents/Boxes/NewRentalListingsBox/NewRentalListingsBox";
 import { Link } from "react-router-dom";
+import { useCatalog } from "../../../../api/catalog";
 
 const NewRentalListings = memo(() => {
+  const dataBase = useCatalog<any>("listings?limit=100");
   // 🏙️ Filter rental listings in Tehran
   const tehranRentalListings = dataBase.filter(
     (property) => property.city === "tehran" && property.transactionType === "rent"

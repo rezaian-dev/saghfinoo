@@ -1,8 +1,9 @@
 import React, { memo } from "react";
 import { Link } from "react-router-dom";
-import { constructionNewsArticles } from "../../../../data/realEstateData";
+import { useCatalog } from "../../../../api/catalog";
 
 const ConstructionNews = memo((() => {
+  const constructionNewsArticles = useCatalog<any>("news?category=construction&limit=100");
 
   return (
     <div>

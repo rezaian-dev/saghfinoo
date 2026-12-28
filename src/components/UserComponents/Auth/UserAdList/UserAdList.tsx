@@ -1,8 +1,9 @@
 import React, { memo, useEffect } from "react";
 import { Trash } from "iconsax-react";
 import Swal from "sweetalert2";
-import { dataBase } from "../../../../data/realEstateDataBase";
+
 import NewRentalListingsBox from "../../../LayoutComponents/Boxes/NewRentalListingsBox/NewRentalListingsBox";
+import { useCatalog } from "../../../../api/catalog";
 
 /**
  * 📋 UserAdList Component
@@ -12,6 +13,7 @@ import NewRentalListingsBox from "../../../LayoutComponents/Boxes/NewRentalListi
  */
 
 const UserAdList = memo(({ myad, savead, adList, setAdList }) => {
+  const dataBase = useCatalog<any>("listings?limit=100");
   // 🧹 Delete all ads with confirmation
   const cleanAllAds = () => {
     Swal.fire({
@@ -84,8 +86,6 @@ const cleanAd = (id) => {
   localStorage.setItem("usersDataBase", JSON.stringify(updatedUsers));
 };
 
-
-
   // 📥 Load user ads from localStorage on mount
   useEffect(() => {
     if (myad) {
@@ -136,7 +136,7 @@ const cleanAd = (id) => {
 
       loadUserAds();
     }
-  }, [location.pathname]);
+  }, [location.pathname, dataBase]);
 
   return (
     <div>

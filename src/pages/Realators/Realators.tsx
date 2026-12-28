@@ -4,10 +4,12 @@ import Footer from "../../layouts/Footer/Footer";
 import ListingHeader from "../../components/RealEstateComponents/Listing/ListingHeader/ListingHeader";
 import RealatorsListing from "../../components/RealEstateComponents/Listing/RealatorsListing/RealatorsListing";
 import { useSearchParams } from "react-router-dom";
-import { agents } from "../../data/realEstateDataAgents";
+
 import { ToastContainer } from "react-toastify";
+import { useCatalog } from "../../api/catalog";
 
 export default function Realators() {
+  const agents = useCatalog<any>("agents?limit=100");
   // 🔍 Derive agents synchronously to avoid an empty-list layout shift.
   const [searchParams] = useSearchParams();
   const cityParams = searchParams.get("city")?.split(",");

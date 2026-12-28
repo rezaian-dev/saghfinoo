@@ -6,9 +6,10 @@ import { Navigation } from "swiper/modules";
 import { ArrowLeft2, ArrowRight2 } from "iconsax-react";
 import HousingNewsBox from "../../../LayoutComponents/Boxes/HousingNewsBox/HousingNewsBox";
 import useSwiperSlider from "../../../../hooks/useSwiperSlider";
-import { housingNewsArticles } from "../../../../data/realEstateData";
+import { useCatalog } from "../../../../api/catalog";
 
 const HousingNews = memo(() => {
+  const housingNewsArticles = useCatalog<any>("news?category=housing&limit=100");
   const { isBeginning, setIsBeginning, isEnd, handleNext, handlePrev, setSwiper, setIsEnd } = useSwiperSlider();
 
   return (

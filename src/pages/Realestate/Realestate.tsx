@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo } from "react";
 import Header from "../../layouts/Header/Header";
 import Footer from "../../layouts/Footer/Footer";
 import useModal from "../../hooks/useModal";
@@ -11,20 +11,29 @@ import PremierRealtorsModal from "../../components/CoreComponents/Modals/Premier
 import FilterModal from "../../components/CoreComponents/Modals/FilterModal/FilterModal";
 import ShareModal from "../../components/CoreComponents/Modals/ShareModal/ShareModal";
 import { useLocation, useParams } from "react-router-dom";
-import { dataCardRealestates } from "../../data/realEstateDataCard";
-import { dataBase } from "../../data/realEstateDataBase";
-import { agents } from "../../data/realEstateDataAgents";
+
 import ReportAdModal from "../../components/CoreComponents/Modals/ReportAdModal/ReportAdModal";
 import { ToastContainer } from "react-toastify";
+import { useCatalog } from "../../api/catalog";
 
 export default function Realestate() {
+  const dataCardRealestates = useCatalog<any>("realestate-cards?limit=100");
+  const dataBase = useCatalog<any>("listings?limit=100");
+  const agents = useCatalog<any>("agents?limit=100");
   // 🧭 Routing and State Management
   const location = useLocation();
   const { id } = useParams();
-  const [realestateData, setRealestateData] = useState([]);
-  const [propertyListings, setPropertyListings] = useState([]);
-  const [realtorList, setRealtorList] = useState([]);
-  const [reviewsList, setReviewsList] = useState([]);
+
+  // 🔍 Agency page data is derived from the catalog during render (no effect), so the first paint is final.
+  const { realestateData, propertyListings, realtorList, reviewsList } = useMemo(() => {
+    const targetAgency = dataCardRealestates.find((item) => item.id === +id);
+    return {
+      realestateData: targetAgency || {},
+      propertyListings: dataBase.filter((item) => item.advisor.office === targetAgency?.title),
+      realtorList: agents.filter((item) => item.agency === targetAgency?.title),
+      reviewsList: targetAgency?.reviews || [],
+    };
+  }, [id, dataCardRealestates, dataBase, agents]);
 
   // 🪟 Modal Management
   const { modalState, setModalState, handleModalClick } = useModal();
@@ -62,21 +71,6 @@ export default function Realestate() {
   ];
   
 
-  // 🔍 Data Initialization Effect
-  useEffect(() => {
-    const targetAgency = dataCardRealestates.find((item) => item.id === +id);
-    const agencyProperties = dataBase.filter(
-      (item) => item.advisor.office === targetAgency?.title
-    );
-    const agencyRealtors = agents.filter(
-      (item) => item.agency === targetAgency?.title
-    );
-
-    setReviewsList(targetAgency?.reviews || []);
-    setRealestateData(targetAgency || {});
-    setPropertyListings(agencyProperties);
-    setRealtorList(agencyRealtors);
-  }, [id, location.search]);
 
   // 🖱️ Modal Event Listeners
   useEffect(() => {
@@ -84,21 +78,6 @@ export default function Realestate() {
     return () => document.removeEventListener("click", handleModalClick);
   }, [handleModalClick]);
 
-  // 🔍 Data Initialization Effect
-  useEffect(() => {
-    const targetAgency = dataCardRealestates.find((item) => item.id === +id);
-    const agencyProperties = dataBase.filter(
-      (item) => item.advisor.office === targetAgency?.title
-    );
-    const agencyRealtors = agents.filter(
-      (item) => item.agency === targetAgency?.title
-    );
-
-    setReviewsList(targetAgency?.reviews || []);
-    setRealestateData(targetAgency || {});
-    setPropertyListings(agencyProperties);
-    setRealtorList(agencyRealtors);
-  }, [id, location.search]);
 
   // 🖱️ Modal Event Listeners
   useEffect(() => {

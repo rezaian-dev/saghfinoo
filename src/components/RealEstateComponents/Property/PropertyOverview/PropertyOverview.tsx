@@ -2,9 +2,10 @@ import React, { memo, useContext } from "react";
 import { Buliding, ExportCurve, RulerPen, TableLamp, Warning2 } from "iconsax-react";
 import { FilterContext } from "../../../../context/FilterContext";
 import useToast from "../../../../hooks/useToast";
-import { dataBase } from "../../../../data/realEstateDataBase";
+
 import { convertToPersianNumber, formatPrice } from "../../../../utils/priceUtils";
 import { handleSaveAd } from "../../../../utils/adUtils";
+import { useCatalog } from "../../../../api/catalog";
 /**
  * 🏢 PropertyOverview Component
  * Displays comprehensive property information including:
@@ -32,6 +33,7 @@ const PropertyOverview = memo(({
   // 🔍 Context hooks
   const { user: acountUser, userAdSaveLists, setUserAdSaveLists } = useContext(FilterContext);
   const { handleToastError } = useToast();
+  const dataBase = useCatalog<any>("listings?limit=100");
 
   /**
    * 🚨 Handle report ad click

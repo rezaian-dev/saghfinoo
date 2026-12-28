@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo } from "react";
 import Header from "../../layouts/Header/Header";
 import Footer from "../../layouts/Footer/Footer";
 import useModal from "../../hooks/useModal";
@@ -11,22 +11,20 @@ import FilterModal from "../../components/CoreComponents/Modals/FilterModal/Filt
 import ReportAdModal from "../../components/CoreComponents/Modals/ReportAdModal/ReportAdModal";
 import RatingModal from "../../components/CoreComponents/Modals/RatingModal/RatingModal";
 import ShareModal from "../../components/CoreComponents/Modals/ShareModal/ShareModal";
-import { agents } from "../../data/realEstateDataAgents";
+
 import { useLocation, useParams } from "react-router-dom";
 import { ToastContainer } from "react-toastify";
+import { useCatalog } from "../../api/catalog";
 
 export default function Realator() {
+  const agents = useCatalog<any>("agents?limit=100");
   // 🧭 Routing and State Management
   const location = useLocation();
   const { id } = useParams();
-  const [dataRelator, setDataRelator] = useState([]);
   const { modalState, setModalState, handleModalClick } = useModal();
 
-  // 🔍 Fetch Realtor Data
-  useEffect(() => {
-    const result = agents.filter((item) => item.id === +id);
-    setDataRelator(result);
-  }, [location.search]);
+  // 🔍 Realtor data is derived from the catalog during render (no effect), so the first paint is final.
+  const dataRelator = useMemo(() => agents.filter((item) => item.id === +id), [agents, id]);
 
   // 🖱️ Modal Event Listeners
   useEffect(() => {

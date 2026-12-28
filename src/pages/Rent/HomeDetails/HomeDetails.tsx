@@ -14,10 +14,12 @@ import AgentCardModal from "../../../components/CoreComponents/Modals/AgentCardM
 import ReportAdModal from "../../../components/CoreComponents/Modals/ReportAdModal/ReportAdModal";
 import ShareModal from "../../../components/CoreComponents/Modals/ShareModal/ShareModal";
 import { useParams } from "react-router-dom";
-import { dataBase } from "../../../data/realEstateDataBase";
+
 import { ToastContainer } from "react-toastify";
+import { useCatalog } from "../../../api/catalog";
 
 export default function HomeDetails() {
+  const dataBase = useCatalog<any>("listings?limit=100");
   const { modalState, setModalState, handleModalClick } = useModal();
 
   const { id } = useParams();

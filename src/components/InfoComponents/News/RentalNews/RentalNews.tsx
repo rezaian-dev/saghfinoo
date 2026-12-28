@@ -4,9 +4,12 @@ import clsx from "classnames";
 import { useSearchParams } from "react-router-dom";
 import SmallNewsCard from "../../Cards/SmallNewsCard/SmallNewsCard";
 import MainNewsCard from "../../Cards/MainNewsCard/MainNewsCard";
-import { featuredRentalArticle, secondaryRentalArticles } from "../../../../data/realEstateData";
+import { useCatalog } from "../../../../api/catalog";
 
  const RentalNews = memo((() => {
+  const rentalNews = useCatalog<any>("news?category=rental&limit=100");
+  const featuredRentalArticle = rentalNews.slice(0, 1);
+  const secondaryRentalArticles = rentalNews.slice(1);
 
   const [searchParams, setSearchParams] = useSearchParams(); // For handling URL search params
   const [currentPage, setCurrentPage] = useState(1);

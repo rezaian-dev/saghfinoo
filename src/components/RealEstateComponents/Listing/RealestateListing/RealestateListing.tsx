@@ -3,16 +3,18 @@ import { FilterSearch } from "iconsax-react";
 import clsx from "classnames";
 import PropertyFilterDesktop from "../../../InteractiveComponents/Filters/PropertyFilterDesktop/PropertyFilterDesktop";
 import RealEstateFilterMobile from "../../../InteractiveComponents/Filters/RealEstateFilterMobile/RealEstateFilterMobile";
-import { dataBase } from "../../../../data/realEstateDataBase";
+
 import NewRentalListingsBox from "../../../LayoutComponents/Boxes/NewRentalListingsBox/NewRentalListingsBox";
 import useShowItem from "../../../../hooks/useShowItem";
 import RangeFilterDesktop from "../../../InteractiveComponents/Filters/RangeFilterDesktop/RangeFilterDesktop";
 import useRealEstateFilter from "../../../../hooks/useRealEstateFilter";
 import { FilterContext } from "../../../../context/FilterContext";
 import { usePropertyFilter } from "../../../../hooks/usePropertyFilter";
+import { useCatalog } from "../../../../api/catalog";
 
 // 🏠 Real Estate Listing Component
 const RealestateListing = memo(({realestate = true,ignoreTransactionType = true,dataRelator,dataList }) => {
+  const dataBase = useCatalog<any>("listings?limit=100");
     const {
       setValue,
       handleSubmit,

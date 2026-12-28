@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { ToastContainer } from "react-toastify";
 import Header from "../../../layouts/Header/Header";
 import Footer from "../../../layouts/Footer/Footer";
-import { dataBase } from "../../../data/realEstateDataBase";
+
 import useModal from "../../../hooks/useModal";
 import { usePropertyFilter } from "../../../hooks/usePropertyFilter";
 import SearchBar from "../../../components/InteractiveComponents/Search/SearchBar/SearchBar";
@@ -13,8 +13,10 @@ import RealEstateFilterDesktop from "../../../components/InteractiveComponents/F
 import NotFoundView from "../../../components/MiscellaneousComponents/NotFoundView/NotFoundView";
 import FilterModal from "../../../components/CoreComponents/Modals/FilterModal/FilterModal";
 import PremierRealtorsModal from "../../../components/CoreComponents/Modals/PremierRealtorsModal/PremierRealtorsModal";
+import { useCatalog } from "../../../api/catalog";
 
 export default function RentPage() {
+  const dataBase = useCatalog<any>("listings?limit=100");
   // 🔄 State Management
   const [agencyId, setAgencyId] = useState("");
 
