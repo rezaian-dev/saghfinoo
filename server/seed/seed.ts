@@ -12,8 +12,8 @@ import mongoose from "mongoose";
 const SECTIONS: { file: string; model: Model<CatalogDoc>; prefix: string }[] = [
   { file: "listings.json", model: Listing, prefix: "listing" },
   { file: "agents.json", model: Agent, prefix: "agent" },
-  { file: "realestate_cards.json", model: RealestateCard, prefix: "card" },
-  { file: "news_articles.json", model: NewsArticle, prefix: "news" },
+  { file: "realestate-cards.json", model: RealestateCard, prefix: "card" },
+  { file: "news-articles.json", model: NewsArticle, prefix: "news" },
 ];
 
 // 🖼️ Source records used paths relative to the old src/data folder; the API serves public/ at "/".
