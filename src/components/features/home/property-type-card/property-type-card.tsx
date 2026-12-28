@@ -15,7 +15,7 @@ type HousingScoutBoxProps = {
 const formatNumber = (num: number) => num.toLocaleString("fa-IR").replace(/٬/g, ".");
 
 // Card whose count runs up once it scrolls into view.
-export default function HousingScoutBox({ img, alt, price, caption }: HousingScoutBoxProps) {
+export default function PropertyTypeCard({ img, alt, price, caption }: HousingScoutBoxProps) {
   return (
     <Card className="gap-0 overflow-hidden rounded-xl border-gray-4 py-0 shadow-border">
       <div className="relative h-[239px] w-full">

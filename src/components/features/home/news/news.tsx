@@ -1,7 +1,7 @@
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import HousingNewsBox from "@/components/features/home/housing-news-box/housing-news-box";
+import NewsCard from "@/components/features/home/news-card/news-card";
 import {
   Carousel,
   CarouselContent,
@@ -14,7 +14,7 @@ import { useCatalog } from "@/lib/api/catalog";
 type NewsArticle = { id: number; caption: string; img: string; alt: string; link: string };
 
 // Home section: a carousel of housing news. Embla runs right-to-left for the Persian layout.
-export default function HousingNews() {
+export default function News() {
   const articles = useCatalog<NewsArticle>("news?category=housing&limit=100");
 
   return (
@@ -25,7 +25,7 @@ export default function HousingNews() {
         <CarouselContent className="-ms-4">
           {articles.map((item) => (
             <CarouselItem key={item.id} className="ps-4 basis-full sm:basis-1/2 lg:basis-1/3 xl:basis-1/4">
-              <HousingNewsBox caption={item.caption} img={item.img} alt={item.alt} link={item.link} />
+              <NewsCard caption={item.caption} img={item.img} alt={item.alt} link={item.link} />
             </CarouselItem>
           ))}
         </CarouselContent>

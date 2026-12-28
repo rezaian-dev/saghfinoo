@@ -1,20 +1,20 @@
 
 import Header from "@/components/layout/header/header";
 import SiteFooter from "@/components/layout/footer/site-footer";
-import HeaderContent from "@/components/layout/header/header-content/header-content";
-import HousingPlanner from "@/components/features/home/housing-planner/housing-planner";
-import HousingScout from "@/components/features/home/housing-scout/housing-scout";
-import HousingSupport from "@/components/features/home/housing-support/housing-support";
-import HousingNews from "@/components/features/home/housing-news/housing-news";
+import Hero from "@/components/features/home/hero/hero";
+import Planner from "@/components/features/home/planner/planner";
+import PropertyTypes from "@/components/features/home/property-types/property-types";
+import Advisors from "@/components/features/home/advisors/advisors";
+import News from "@/components/features/home/news/news";
 
-export default function HomeNewUser() {
+export default function HomeView() {
   return (
     <>
       {/* 🏗️ Header section with navigation and hero content */}
       <header className="home-new-user__header">
         <div className="container">
           <Header />
-          <HeaderContent />
+          <Hero />
         </div>
       </header>
 
@@ -23,28 +23,28 @@ export default function HomeNewUser() {
         {/* 🗓️ Housing planning tools */}
         <section className="home-new-user__empowerment">
           <div className="container">
-            <HousingPlanner />
+            <Planner />
           </div>
         </section>
 
         {/* 🔍 Property discovery section */}
         <section className="section-spacing-shared">
           <div className="container">
-            <HousingScout />
+            <PropertyTypes />
           </div>
         </section>
 
         {/* 🛟 Support resources */}
         <section className="section-spacing-shared">
           <div className="container">
-            <HousingSupport />
+            <Advisors />
           </div>
         </section>
 
         {/* 📰 Real estate news */}
         <section className="section-spacing-shared">
           <div className="container">
-            <HousingNews />
+            <News />
           </div>
         </section>
       </main>

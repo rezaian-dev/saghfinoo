@@ -1,5 +1,5 @@
 import { memo } from "react";
-import HousingScoutBox from "@/components/features/home/housing-scout-box/housing-scout-box";
+import PropertyTypeCard from "@/components/features/home/property-type-card/property-type-card";
 
 const CARDS = [
   { id: 1, img: "/images/landing/home-newuser/residential-house.webp", alt: "ResidentialHouse", price: 28900, caption: "خانه مسکونی" },
@@ -9,17 +9,17 @@ const CARDS = [
 ];
 
 // Home section: property types with counters that animate on scroll.
-const HousingScout = memo(() => (
+const PropertyTypes = memo(() => (
   <>
     <h3 className="title leading-[45px]">در سقفینو دنبال چه نوع ملکی هستید</h3>
     <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
       {CARDS.map((item) => (
-        <HousingScoutBox key={item.id} {...item} />
+        <PropertyTypeCard key={item.id} {...item} />
       ))}
     </div>
   </>
 ));
 
-HousingScout.displayName = "HousingScout";
+PropertyTypes.displayName = "PropertyTypes";
 
-export default HousingScout;
+export default PropertyTypes;

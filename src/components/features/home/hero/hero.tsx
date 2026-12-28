@@ -15,7 +15,7 @@ import { notifyError } from "@/lib/toast";
 import { ToastContainer } from "react-toastify";
 
 // 🏠 Header component with animated title and city search functionality
-const HeaderContent = () => {
+const Hero = () => {
   // 📊 States
   const [citiesFounded, setCitiesFounded] = useState<City[]>([]);
   const [searchInput, setSearchInput] = useState("");
@@ -178,4 +178,4 @@ const HeaderContent = () => {
   );
 };
 
-export default HeaderContent;
+export default Hero;

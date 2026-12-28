@@ -1,4 +1,4 @@
-import HousingSupportBox from "@/components/features/home/housing-support-box/housing-support-box";
+import AdvisorCard from "@/components/features/home/advisor-card/advisor-card";
 
 const CARDS = [
   { id: 1, img: "/images/landing/home-newuser/kharid_ejare_melk.webp", alt: "kharidEjareMelk", caption: "امکان خرید و اجاره ملک در اکثر نقاط کشور" },
@@ -7,7 +7,7 @@ const CARDS = [
 ];
 
 // Home section: intro text and three support cards.
-export default function HousingSupport() {
+export default function Advisors() {
   return (
     <>
       <div className="mb-8 text-center md:mb-10">
@@ -16,7 +16,7 @@ export default function HousingSupport() {
       </div>
       <div className="flex flex-wrap justify-center gap-6 md:gap-12">
         {CARDS.map((item) => (
-          <HousingSupportBox key={item.id} img={item.img} alt={item.alt} caption={item.caption} />
+          <AdvisorCard key={item.id} img={item.img} alt={item.alt} caption={item.caption} />
         ))}
       </div>
     </>

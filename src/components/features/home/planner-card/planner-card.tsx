@@ -21,7 +21,7 @@ const REGISTER_LINK = "/register/1";
 
 // Info card with an image, text and an action button.
 // The register button requires a logged-in user.
-export default function HousingInfoBox({ title, caption, img, alt, btnContent, link }: HousingInfoBoxProps) {
+export default function PlannerCard({ title, caption, img, alt, btnContent, link }: HousingInfoBoxProps) {
   const router = useRouter();
   const user = useAppStore((s) => s.user);
   const isRegister = link === REGISTER_LINK;

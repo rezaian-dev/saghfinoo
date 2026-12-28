@@ -8,7 +8,7 @@ type HousingSupportBoxProps = {
 };
 
 // Small support card: an illustration with a caption underneath.
-export default function HousingSupportBox({ img, alt, caption }: HousingSupportBoxProps) {
+export default function AdvisorCard({ img, alt, caption }: HousingSupportBoxProps) {
   return (
     <Card className="w-40 gap-0 rounded-xl border-gray-4 py-0 shadow-border md:w-[180px]">
       <CardContent className="flex flex-col items-center gap-4 p-4">

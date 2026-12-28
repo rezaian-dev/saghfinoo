@@ -1,5 +1,5 @@
 import { memo } from "react";
-import HousingInfoBox from "@/components/features/home/housing-info-box/housing-info-box";
+import PlannerCard from "@/components/features/home/planner-card/planner-card";
 
 const CARDS = [
   {
@@ -35,17 +35,17 @@ const CARDS = [
 ];
 
 // Home section: three cards that guide visitors to rent, buy or list a property.
-const HousingPlanner = memo(() => (
+const Planner = memo(() => (
   <>
     <h3 className="title leading-[45px]">سقفینو چطور به خانه‌دار شدن شما کمک می‌کند</h3>
     <div className="grid gap-6 md:grid-cols-3">
       {CARDS.map((item) => (
-        <HousingInfoBox key={item.id} {...item} />
+        <PlannerCard key={item.id} {...item} />
       ))}
     </div>
   </>
 ));
 
-HousingPlanner.displayName = "HousingPlanner";
+Planner.displayName = "Planner";
 
-export default HousingPlanner;
+export default Planner;

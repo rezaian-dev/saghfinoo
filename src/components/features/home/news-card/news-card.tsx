@@ -13,7 +13,7 @@ type HousingNewsBoxProps = {
 const toSrc = (path: string) => (path.startsWith("/") || path.startsWith("http") ? path : `/${path}`);
 
 // News teaser: a linked image with a headline.
-export default function HousingNewsBox({ caption, img, alt, link }: HousingNewsBoxProps) {
+export default function NewsCard({ caption, img, alt, link }: HousingNewsBoxProps) {
   return (
     <Card className="gap-0 overflow-hidden rounded-xl border-gray-4 py-0 shadow-border">
       <Link href={link} className="block">
