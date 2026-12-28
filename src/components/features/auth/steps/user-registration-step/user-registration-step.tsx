@@ -1,3 +1,5 @@
+"use client";
+
 import { CircleX } from "lucide-react";
 import { memo } from "react";
 import clsx from "clsx";

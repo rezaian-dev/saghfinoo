@@ -1,3 +1,5 @@
+"use client";
+
 import { memo } from "react";
 import clsx from "clsx";
 import FormFieldMobile from "../../../../ui/form-field-mobile/form-field-mobile";

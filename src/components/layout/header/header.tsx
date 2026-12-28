@@ -1,3 +1,5 @@
+"use client";
+
 import { memo, useEffect } from "react";
 import Link from "next/link";
 import { useAppStore } from "@/stores/app-store";

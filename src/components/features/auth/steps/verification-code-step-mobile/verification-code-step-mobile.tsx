@@ -1,3 +1,5 @@
+"use client";
+
 import { useRef, memo } from "react";
 import OtpInput from "react-otp-input";
 import { Clock } from "lucide-react";

@@ -1,3 +1,5 @@
+"use client";
+
 import { memo, useState } from "react";
 import clsx from "clsx";
 import { useForm } from "react-hook-form";

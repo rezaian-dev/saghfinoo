@@ -1,3 +1,5 @@
+"use client";
+
 // 🌐 Read-only catalog client. Sample cards and content are served by the Saghfinoo API (Express).
 //    In dev/preview, Vite proxies `/api` to the API server, so the browser never sees the API port.
 import { useEffect, useState } from "react";

@@ -1,3 +1,5 @@
+"use client";
+
 import { useReducer, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 // 🔄 Reducer function to manage OTP state
