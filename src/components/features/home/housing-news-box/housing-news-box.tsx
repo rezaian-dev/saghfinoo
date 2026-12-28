@@ -1,5 +1,6 @@
-import { memo } from "react";
+import Image from "next/image";
 import Link from "next/link";
+import { Card, CardContent } from "@/components/ui/card";
 
 type HousingNewsBoxProps = {
   caption: string;
@@ -8,18 +9,21 @@ type HousingNewsBoxProps = {
   link: string;
 };
 
+// Seed rows store image paths without a leading slash; next/image needs one.
+const toSrc = (path: string) => (path.startsWith("/") || path.startsWith("http") ? path : `/${path}`);
+
 // News teaser: a linked image with a headline.
-const HousingNewsBox = memo(({ caption, img, alt, link }: HousingNewsBoxProps) => (
-  <div className="housing-news-box">
-    <Link href={link}>
-      <div>
-        <img className="housing-news-box__image" src={img} loading="lazy" alt={alt} />
-      </div>
-      <h5 className="housing-news-box__caption">{caption}</h5>
-    </Link>
-  </div>
-));
-
-HousingNewsBox.displayName = "HousingNewsBox";
-
-export default HousingNewsBox;
+export default function HousingNewsBox({ caption, img, alt, link }: HousingNewsBoxProps) {
+  return (
+    <Card className="gap-0 overflow-hidden rounded-xl border-gray-4 py-0 shadow-border">
+      <Link href={link} className="block">
+        <div className="relative h-[180px] w-full">
+          <Image src={toSrc(img)} alt={alt} fill sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, 50vw" className="object-cover" />
+        </div>
+        <CardContent className="p-4">
+          <h5 className="line-clamp-2 text-base font-bold leading-7 text-gray-12">{caption}</h5>
+        </CardContent>
+      </Link>
+    </Card>
+  );
+}

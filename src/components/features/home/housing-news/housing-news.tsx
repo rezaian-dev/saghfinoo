@@ -1,72 +1,49 @@
 "use client";
 
-import { memo, useRef, useState } from "react";
-import { Swiper, SwiperSlide } from "swiper/react";
-import type { Swiper as SwiperInstance } from "swiper";
-import "swiper/css";
-import "swiper/css/navigation";
-import { Navigation } from "swiper/modules";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import HousingNewsBox from "@/components/features/home/housing-news-box/housing-news-box";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 import { useCatalog } from "@/lib/api/catalog";
 
 type NewsArticle = { id: number; caption: string; img: string; alt: string; link: string };
 
-// Home section: a carousel of housing news with prev/next buttons.
-const HousingNews = memo(() => {
+// Home section: a carousel of housing news. Embla runs right-to-left for the Persian layout.
+export default function HousingNews() {
   const articles = useCatalog<NewsArticle>("news?category=housing&limit=100");
-  // Swiper instance and edge flags drive the prev/next buttons.
-  const swiperRef = useRef<SwiperInstance | null>(null);
-  const [isBeginning, setIsBeginning] = useState(true);
-  const [isEnd, setIsEnd] = useState(false);
-  const handlePrev = () => swiperRef.current?.slidePrev();
-  const handleNext = () => swiperRef.current?.slideNext();
 
   return (
     <>
-      <h3 className="title">آخرین اخبار املاک را از سقفینو دنبال کنید</h3>
+      <h3 className="mb-8 text-2xl font-bold text-gray-12 md:text-[32px]">آخرین اخبار املاک را از سقفینو دنبال کنید</h3>
 
-      <div className="housing-news__carousel">
-        <Swiper
-          spaceBetween={24}
-          slidesPerView={4}
-          loop={false}
-          modules={[Navigation]}
-          onSwiper={(swiper) => (swiperRef.current = swiper)}
-          onSlideChange={(swiper) => {
-            setIsBeginning(swiper.isBeginning);
-            setIsEnd(swiper.isEnd);
-          }}
-          breakpoints={{
-            320: { slidesPerView: 1, spaceBetween: 16 },
-            390: { slidesPerView: 2, spaceBetween: 16 },
-            1024: { slidesPerView: 3, spaceBetween: 16 },
-            1280: { slidesPerView: 4, spaceBetween: 24 },
-          }}
-        >
+      <Carousel opts={{ align: "start", direction: "rtl" }} className="relative">
+        <CarouselContent className="-ms-4">
           {articles.map((item) => (
-            <SwiperSlide key={item.id}>
-              <HousingNewsBox {...item} />
-            </SwiperSlide>
+            <CarouselItem key={item.id} className="ps-4 basis-full sm:basis-1/2 lg:basis-1/3 xl:basis-1/4">
+              <HousingNewsBox caption={item.caption} img={item.img} alt={item.alt} link={item.link} />
+            </CarouselItem>
           ))}
-        </Swiper>
+        </CarouselContent>
 
-        {!isBeginning && (
-          <div onClick={handlePrev} className="navigation-button navigation-button--prev">
-            <ChevronRight className="navigation-button__icon" color="#353535" />
-          </div>
-        )}
-
-        {!isEnd && (
-          <div onClick={handleNext} className="navigation-button navigation-button--next">
-            <ChevronLeft className="navigation-button__icon" color="#353535" />
-          </div>
-        )}
-      </div>
+        {/* Arrows swap sides for RTL: "previous" sits on the right. */}
+        <CarouselPrevious
+          className="start-auto end-0 top-1/2 -translate-y-1/2 translate-x-full md:-end-12 md:translate-x-0"
+          aria-label="خبر قبلی"
+        >
+          <ChevronRight />
+        </CarouselPrevious>
+        <CarouselNext
+          className="start-0 end-auto top-1/2 -translate-y-1/2 -translate-x-full md:-start-12 md:translate-x-0"
+          aria-label="خبر بعدی"
+        >
+          <ChevronLeft />
+        </CarouselNext>
+      </Carousel>
     </>
   );
-});
-
-HousingNews.displayName = "HousingNews";
-
-export default HousingNews;
+}
