@@ -3,8 +3,8 @@
 import { memo, useState } from "react";
 import clsx from "clsx";
 import { useForm } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
-import { schemaPhoneNumber } from "../../../../../hooks/use-form-validation";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { phoneNumberSchema } from "@/lib/validation/auth-schemas";
 
 const PhoneNumberStep = memo(({
   setShowVerificationStep,
@@ -12,13 +12,13 @@ const PhoneNumberStep = memo(({
   setUserRegister,
   usersDataBase,
 }) => {
-  // 📝 Setup form with validation schema (yup + react-hook-form)
+  // 📝 Setup form with validation schema (zod + react-hook-form)
   const {
     register,
     handleSubmit,
     formState: { errors },
   } = useForm({
-    resolver: yupResolver(schemaPhoneNumber),
+    resolver: zodResolver(phoneNumberSchema),
     mode: "onChange",
     defaultValues: {
       mobileNumber: "",

@@ -2,14 +2,14 @@
 
 import { memo, useState } from "react";
 import clsx from "clsx";
-import { yupResolver } from "@hookform/resolvers/yup";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { schemaPhoneNumber } from "../../../../../hooks/use-form-validation";
+import { phoneNumberSchema } from "@/lib/validation/auth-schemas";
 
 const PhoneNumberStepMobile = memo(({ setShowVerificationStep, setUserPhoneNumber, usersDataBase, setUserRegister }) => {
 
       const {register,handleSubmit,formState: { errors } } = useForm({
-        resolver: yupResolver(schemaPhoneNumber),
+        resolver: zodResolver(phoneNumberSchema),
         mode:"onChange",
         defaultValues: {
           mobileNumber: "",

@@ -4,8 +4,8 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { v4 as uuidv4 } from "uuid";
 import { Eye, EyeOff, KeyRound, Smartphone, User } from "lucide-react";
-import { yupResolver } from "@hookform/resolvers/yup";
-import { schema } from "./use-form-validation";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { registrationSchema } from "@/lib/validation/auth-schemas";
 import { useRouter } from "next/navigation";
 
 // 🔧 Custom hook for handling user registration logic
@@ -31,7 +31,7 @@ export const useUserRegistration = (
     reset,
   } = useForm({
     mode: "onChange",
-    resolver: yupResolver(schema),
+    resolver: zodResolver(registrationSchema),
     defaultValues: {
       firstName: "",
       lastName: "",
