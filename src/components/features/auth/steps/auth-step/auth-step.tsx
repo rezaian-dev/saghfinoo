@@ -1,4 +1,5 @@
 import { memo } from "react";
+import type { AuthFlowProps } from "../../auth-types";
 import VerificationCodeStep from "../verification-code-step/verification-code-step";
 import VerificationCodeStepMobile from "../verification-code-step-mobile/verification-code-step-mobile";
 import UserRegistrationStepMobile from "../user-registration-step-mobile/user-registration-step-mobile";
@@ -8,7 +9,7 @@ import PhoneNumberStepMobile from "../phone-number-step-mobile/phone-number-step
 
 
 // Common Auth step component for both desktop and mobile 🖥️📱
-const AuthStep = memo(({
+const AuthStep = memo(function AuthStep({
   isMobile, // Check if the view is mobile or desktop 📱🖥️
   showVerificationStep, // Flag to show verification step ✅
   setShowVerificationStep, // Function to toggle verification step 🔄
@@ -17,11 +18,10 @@ const AuthStep = memo(({
   userRegister, // Flag to show user registration step ✍️
   setUserRegister, // Function to toggle user registration 🖊️
   usersDataBase, // Users database 📚
-  setUsersDataBase, // Function to update users database 🛠️
   setUser, // Function to set the user data 👤
   handleToastSuccess, // Function to show success toast 🎉
   handleToastError, // Function to show error toast ❌
-}) => {
+}: AuthFlowProps) {
   // Render verification step based on the current state 🔑
   if (showVerificationStep) {
     return isMobile ? (

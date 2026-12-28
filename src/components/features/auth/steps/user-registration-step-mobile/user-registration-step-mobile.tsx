@@ -1,12 +1,14 @@
 "use client";
 
 import { memo } from "react";
+import type { RegistrationStepProps } from "../../auth-types";
 import clsx from "clsx";
+import Image from "next/image";
 import FormFieldMobile from "../../../../ui/form-field-mobile/form-field-mobile";
 import { useUserRegistration } from "../../../../../hooks/use-user-registration";
 
 // 📱 Mobile user registration step
-const UserRegistrationStepMobile = memo(({ onToastSuccess, onToastError }: { onToastSuccess: (message: string) => void; onToastError: (message: string) => void }) => {
+const UserRegistrationStepMobile = memo(function UserRegistrationStepMobile({ onToastSuccess, onToastError }: RegistrationStepProps) {
   // 🧠 Hook to handle registration logic
   const { isSubmitting, errors, register, handleSubmit, onSubmit, fields } = useUserRegistration(onToastSuccess, onToastError);
 
@@ -14,14 +16,7 @@ const UserRegistrationStepMobile = memo(({ onToastSuccess, onToastError }: { onT
     <div className="user-registration-mobile">
       {/* 🔹 Logo */}
       <div className="user-registration-mobile__logo">
-        <img
-          src="../../images/logos/Logo.png"
-          width={80}
-          height={40}
-          loading="lazy"
-          alt="Logo"
-          className="mx-auto"
-        />
+        <Image src="/images/logos/Logo.png" width={131} height={63} alt="Logo" className="mx-auto h-auto w-20" />
       </div>
 
       {/* 📝 Title */}

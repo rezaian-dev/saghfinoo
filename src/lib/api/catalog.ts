@@ -32,7 +32,7 @@ export function preloadCatalog(paths: string[]): Promise<void> {
 }
 
 // 📦 Returns the list for `path` (e.g. "listings?limit=100"). Served synchronously when preloaded.
-export function useCatalog<T = any>(path: string): T[] {
+export function useCatalog<T = unknown>(path: string): T[] {
   const [items, setItems] = useState<T[]>(() => (resolved.get(path) as T[] | undefined) ?? (EMPTY as T[]));
   useEffect(() => {
     let alive = true;

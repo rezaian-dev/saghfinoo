@@ -2,13 +2,15 @@
 
 import { memo, useState } from "react";
 import clsx from "clsx";
+import Image from "next/image";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { phoneNumberSchema } from "@/lib/validation/auth-schemas";
+import { phoneNumberSchema, type PhoneNumberValues } from "@/lib/validation/auth-schemas";
+import type { PhoneStepProps } from "../../auth-types";
 
-const PhoneNumberStepMobile = memo(({ setShowVerificationStep, setUserPhoneNumber, usersDataBase, setUserRegister }) => {
+const PhoneNumberStepMobile = memo(function PhoneNumberStepMobile({ setShowVerificationStep, setUserPhoneNumber, usersDataBase, setUserRegister }: PhoneStepProps) {
 
-      const {register,handleSubmit,formState: { errors } } = useForm({
+      const {register,handleSubmit,formState: { errors } } = useForm<PhoneNumberValues>({
         resolver: zodResolver(phoneNumberSchema),
         mode:"onChange",
         defaultValues: {
@@ -18,7 +20,7 @@ const PhoneNumberStepMobile = memo(({ setShowVerificationStep, setUserPhoneNumbe
     const [isAccept, setIsAccept] = useState(false); // State to handle terms acceptance ✅
 
     // 📌 Handle form submission
-    const onSubmit = (data) => {
+    const onSubmit = (data: PhoneNumberValues) => {
       const alreadyExists = usersDataBase
         ? usersDataBase.some((user) => user.mobile === data.mobileNumber)
         : false;
@@ -75,15 +77,12 @@ const PhoneNumberStepMobile = memo(({ setShowVerificationStep, setUserPhoneNumbe
               onChange={() => setIsAccept((prev) => !prev)}
               className="hidden"
             />
-            <img
+            <Image
+            unoptimized
               width={16}
               height={16}
-              src={
-                isAccept
-                  ? "../svgs/icons/checked.svg"
-                  : "../svgs/icons/checkBox.svg"
-              }
-              loading="lazy"
+              src={isAccept ? "/svgs/icons/checked.svg" : "/svgs/icons/checkBox.svg"}
+             
               alt="tickSquare"
             />
             <span>

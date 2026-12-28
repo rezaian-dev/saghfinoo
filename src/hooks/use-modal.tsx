@@ -115,7 +115,7 @@ const useModal = (closeMenu: () => void) => {
       return;
     }
     if (!isMobileModalContent) setModalState(prev => ({ ...prev, mobile: false }));
-  }, []);
+  }, [user, closeMenu]);
 
   return {
     handleModalClick,

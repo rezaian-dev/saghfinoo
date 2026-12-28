@@ -2,12 +2,13 @@
 
 import { CircleX } from "lucide-react";
 import { memo } from "react";
+import type { RegistrationStepProps } from "../../auth-types";
 import clsx from "clsx";
 import { useUserRegistration } from "../../../../../hooks/use-user-registration";
 import FormField from "../../../../ui/form-field/form-field";
 
 // UserRegistrationStep component for user sign-up form 📋
-const UserRegistrationStep = memo(({ onToastSuccess, onToastError }: { onToastSuccess: (message: string) => void; onToastError: (message: string) => void }) => {
+const UserRegistrationStep = memo(function UserRegistrationStep({ onToastSuccess, onToastError }: RegistrationStepProps) {
   // Destructure hooks for form state and validation ✅
   const { isSubmitting, errors, register, handleSubmit, onSubmit,fields } = useUserRegistration(onToastSuccess, onToastError);
 

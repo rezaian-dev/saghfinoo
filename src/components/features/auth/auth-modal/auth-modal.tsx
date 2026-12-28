@@ -2,6 +2,7 @@
 
 import { memo, useEffect, type Dispatch, type SetStateAction } from "react";
 import clsx from "clsx";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -31,7 +32,7 @@ const AuthModal = memo(({ modalState, setIsOpenModal }: AuthModalProps) => {
     showVerificationStep, setShowVerificationStep,
     userPhoneNumber, setUserPhoneNumber,
     userRegister, setUserRegister,
-    usersDataBase, setUsersDataBase,
+    usersDataBase,
     setUser, protectedRedirect, setProtectedRedirect,
   } = useAppStore();
 
@@ -44,14 +45,14 @@ const AuthModal = memo(({ modalState, setIsOpenModal }: AuthModalProps) => {
     setShowVerificationStep(false);
     setUserPhoneNumber("");
     setUserRegister(false);
-  }, [isOpen, pathname]);
+  }, [isOpen, pathname, setShowVerificationStep, setUserPhoneNumber, setUserRegister]);
 
   // Open the modal for a protected-route redirect, using the layout for this viewport.
   useEffect(() => {
     if (!protectedRedirect) return;
     setIsOpenModal((prev) => ({ ...prev, [modalKey]: true }));
     setProtectedRedirect(false);
-  }, [protectedRedirect, modalKey]);
+  }, [protectedRedirect, modalKey, setIsOpenModal, setProtectedRedirect]);
 
   const authStep = (
     <AuthStep
@@ -63,7 +64,6 @@ const AuthModal = memo(({ modalState, setIsOpenModal }: AuthModalProps) => {
       userRegister={userRegister}
       setUserRegister={setUserRegister}
       usersDataBase={usersDataBase}
-      setUsersDataBase={setUsersDataBase}
       setUser={setUser}
       handleToastSuccess={(message: string) => notifySuccess(message, closeModal)}
       handleToastError={notifyError}
@@ -86,7 +86,7 @@ const AuthModal = memo(({ modalState, setIsOpenModal }: AuthModalProps) => {
         <span className="modal-login__handle" />
         <div className="modal-login__logo">
           <div className="modal-login__logo-wrapper">
-            <img src="/images/logos/Logo.png" width={80} height={40} loading="lazy" alt="Logo" />
+            <Image src="/images/logos/Logo.png" width={131} height={63} className="h-auto w-20" alt="Logo" />
           </div>
         </div>
         {authStep}

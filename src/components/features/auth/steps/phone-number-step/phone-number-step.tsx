@@ -2,22 +2,24 @@
 
 import { memo, useState } from "react";
 import clsx from "clsx";
+import Image from "next/image";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { phoneNumberSchema } from "@/lib/validation/auth-schemas";
+import { phoneNumberSchema, type PhoneNumberValues } from "@/lib/validation/auth-schemas";
+import type { PhoneStepProps } from "../../auth-types";
 
-const PhoneNumberStep = memo(({
+const PhoneNumberStep = memo(function PhoneNumberStep({
   setShowVerificationStep,
   setUserPhoneNumber,
   setUserRegister,
   usersDataBase,
-}) => {
+}: PhoneStepProps) {
   // 📝 Setup form with validation schema (zod + react-hook-form)
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm({
+  } = useForm<PhoneNumberValues>({
     resolver: zodResolver(phoneNumberSchema),
     mode: "onChange",
     defaultValues: {
@@ -29,7 +31,7 @@ const PhoneNumberStep = memo(({
   const [isAccept, setIsAccept] = useState(false);
 
   // 🚀 Form submission logic
-  const onSubmit = (data) => {
+  const onSubmit = (data: PhoneNumberValues) => {
     const alreadyExists = usersDataBase
       ? usersDataBase.some((user) => user.mobile === data.mobileNumber)
       : false;
@@ -85,14 +87,13 @@ const PhoneNumberStep = memo(({
             onChange={() => setIsAccept((prev) => !prev)}
             className="hidden"
           />
-          <img
+          <Image
+            width={16}
+            height={16}
+            unoptimized
             className="modal__form-terms__checkbox"
-            src={
-              isAccept
-                ? "../../svgs/icons/checked.svg"
-                : "../../svgs/icons/tick-square.svg"
-            }
-            loading="lazy"
+            src={isAccept ? "/svgs/icons/checked.svg" : "/svgs/icons/tick-square.svg"}
+           
             alt="tickSquare"
           />
           <span className="modal__form-terms__text">

@@ -5,11 +5,12 @@ import OtpInput from "react-otp-input";
 import { Clock } from "lucide-react";
 import { useForm } from "react-hook-form";
 import clsx from "clsx";
-import { useOtpVerification } from "../../../../../hooks/use-otp-verification";
+import { useOtpVerification } from "@/hooks/use-otp-verification";
+import type { VerificationStepProps } from "../../auth-types";
 
-const VerificationCodeStepMobile = memo(({showVerificationStep,setShowVerificationStep,userPhoneNumber,onToastSuccess,onToastError,usersDataBase,setUser }) => {
+const VerificationCodeStepMobile = memo(function VerificationCodeStepMobile({showVerificationStep,setShowVerificationStep,userPhoneNumber,onToastSuccess,onToastError,usersDataBase,setUser }: VerificationStepProps) {
     const { handleSubmit } = useForm();
-    const submitButtonRef = useRef(null);
+    const submitButtonRef = useRef<HTMLButtonElement>(null);
 
     const { state, formatTime, onSubmitVerification, handleResendCode, handleBack, handleOtpChange } = useOtpVerification(
       showVerificationStep,
@@ -47,9 +48,7 @@ const VerificationCodeStepMobile = memo(({showVerificationStep,setShowVerificati
               value={state.otp}
               onChange={(value) => handleOtpChange(value, submitButtonRef)}
               numInputs={5}
-              isInputNum={true}
               shouldAutoFocus={true}
-              hasErrored={state.otpError}
               renderInput={(props) => (
                 <input
                   {...props}

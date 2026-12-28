@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useCallback } from "react";
+import { useState, useRef, useCallback, type MouseEvent } from "react";
 
 export default function useToggleMenu() {
 // 🔽 Dropdown states
@@ -14,10 +14,11 @@ const [dropdowns, setDropdowns] = useState({
 });
 
 // 📌 Refs for detecting outside clicks
-const btnRef = useRef(null);   // Button that toggles the property dropdown
-const menuRef = useRef(null);  // Property dropdown menu container
+const btnRef = useRef<HTMLButtonElement>(null);   // Button that toggles the property dropdown
+const menuRef = useRef<HTMLDivElement>(null);  // Property dropdown menu container
 
-  const handleClick = useCallback(({ target }) => {
+  const handleClick = useCallback((event: MouseEvent) => {
+    const target = event.target as Element;
     // 🏠 Property Dropdown
     const isClickInsidePropertyMenu = menuRef.current?.contains(target);
     const isClickOnPropertyButton = btnRef.current?.contains(target);

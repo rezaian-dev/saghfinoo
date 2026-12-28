@@ -5,10 +5,11 @@ import OtpInput from "react-otp-input";
 import { Clock } from "lucide-react";
 import { useForm } from "react-hook-form";
 import clsx from "clsx";
-import { useOtpVerification } from "../../../../../hooks/use-otp-verification";
+import { useOtpVerification } from "@/hooks/use-otp-verification";
+import type { VerificationStepProps } from "../../auth-types";
 
 const VerificationCodeStep = memo(
-  ({
+  function VerificationCodeStep({
     showVerificationStep,
     setShowVerificationStep,
     userPhoneNumber,
@@ -16,9 +17,9 @@ const VerificationCodeStep = memo(
     onToastError,
     usersDataBase,
     setUser,
-  }) => {
+  }: VerificationStepProps) {
     const { handleSubmit } = useForm();
-    const submitModal = useRef(null);
+    const submitModal = useRef<HTMLButtonElement>(null);
 
     // 🔄 OTP verification hook
     const {
@@ -40,7 +41,7 @@ const VerificationCodeStep = memo(
 
     // ⌨️ Handle Enter key submission
     useEffect(() => {
-      const handleKeyDown = (e) => {
+      const handleKeyDown = (e: KeyboardEvent) => {
         if (
           e.key === "Enter" &&
           state.otp.length === 5 &&
@@ -48,7 +49,7 @@ const VerificationCodeStep = memo(
           !state.isOtpCorrect
         ) {
           e.preventDefault();
-          submitModal.current.click();
+          submitModal.current?.click();
         }
       };
 
@@ -59,7 +60,7 @@ const VerificationCodeStep = memo(
     // 🔍 Auto-focus submit button when OTP is complete
     useEffect(() => {
       if (state.otp.length === 5 && !state.otpError && !state.isOtpCorrect) {
-        submitModal.current.focus();
+        submitModal.current?.focus();
       }
     }, [state.otp, state.otpError, state.isOtpCorrect]);
 
@@ -89,9 +90,7 @@ const VerificationCodeStep = memo(
               value={state.otp}
               onChange={(value) => handleOtpChange(value, submitModal)}
               numInputs={5}
-              isInputNum={true}
               shouldAutoFocus={true}
-              hasErrored={state.otpError}
               renderInput={(props) => (
                 <input
                   {...props}
@@ -129,7 +128,7 @@ const VerificationCodeStep = memo(
               <>
                 {/* ⏳ Countdown timer */}
                 <div className="flex-center">
-                  <Clock size="16" color="#868686" />
+                  <Clock size={16} color="#868686" />
                   <span className="verification-timer__time">
                     {formatTime(state.timeLeft)}
                   </span>
