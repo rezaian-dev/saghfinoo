@@ -15,7 +15,7 @@ import { menuItemsDesktop,menuItemsMobile } from "../../../data/real-estate-data
 
 const Header = memo(() => {
   // 🎮 State management hooks
-  const { dropdowns, navToggleRef, menuRef, btnCloseRef, handleClick, closeMenu } = useToggleMenu();
+  const { dropdowns, menuRef, handleClick, closeMenu } = useToggleMenu();
   const { handleModalClick, modalState, setModalState } = useModal(closeMenu);
   const { user, setUser } = useAppStore();
   const pathname = usePathname();
@@ -32,7 +32,7 @@ const Header = memo(() => {
   };
 
   // 📤 Logout handler
-  const handleLogout = (e) => {
+  const handleLogout = (e: React.MouseEvent) => {
     e.preventDefault();
     Swal.fire({
       title: "خروج از حساب کاربری",
@@ -77,10 +77,7 @@ const Header = memo(() => {
   return (
     <>
       {/* 🖥️ Desktop header */}
-      <div className={clsx("menu-desktop", {
-        "md:bg-gray-2": pathname !== "/" || pathname !== "/home-pro-user",
-        "bg-gray-2": needsGrayBg
-      })}>
+      <div className={clsx("menu-desktop", "md:bg-gray-2", { "bg-gray-2": needsGrayBg })}>
         <div className="child:md:flex child:hidden">
           <nav className="flex">
             {/* 🏠 Logo */}
@@ -102,7 +99,7 @@ const Header = memo(() => {
 
         {/* 📱 Mobile menu trigger */}
         <div className="menu-desktop__mobile-trigger">
-          <span ref={navToggleRef} className="menu-desktop__hamburger">
+          <span className="menu-desktop__hamburger">
             <Menu size="24" color="#353535" />
           </span>
           <Link href={"/"}>
@@ -139,7 +136,7 @@ const Header = memo(() => {
       <div ref={menuRef} className={clsx("menu-mobile", { "menu-mobile--open": dropdowns.menuMobile })}>
         {/* ❌ Close button */}
         <div className="menu-mobile__close-button">
-          <span ref={btnCloseRef} className="menu-mobile__close-icon">
+          <span className="menu-mobile__close-icon">
             <CircleX size="24" color="#505050" />
           </span>
         </div>

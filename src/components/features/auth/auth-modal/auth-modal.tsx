@@ -1,6 +1,7 @@
 "use client";
 
-import { memo, useEffect } from "react";
+import { memo, useEffect, type Dispatch, type SetStateAction } from "react";
+import type { ModalStates } from "@/hooks/use-modal";
 import clsx from "clsx";
 import { usePathname } from "next/navigation";
 import { ToastContainer } from "react-toastify";
@@ -12,10 +13,9 @@ import { useAppStore } from "@/stores/app-store";
 
 const DESKTOP_QUERY = "(min-width: 768px)";
 
-type ModalState = { main: boolean; mobile: boolean };
 type AuthModalProps = {
-  modalState: ModalState;
-  setIsOpenModal: (updater: (prev: ModalState) => ModalState) => void;
+  modalState: ModalStates;
+  setIsOpenModal: Dispatch<SetStateAction<ModalStates>>;
 };
 
 // Login modal: one instance for both layouts. The layout follows the viewport (768px breakpoint).
@@ -64,7 +64,7 @@ const AuthModal = memo(({ modalState, setIsOpenModal }: AuthModalProps) => {
       usersDataBase={usersDataBase}
       setUsersDataBase={setUsersDataBase}
       setUser={setUser}
-      handleToastSuccess={(message) => notifySuccess(message, closeModal)}
+      handleToastSuccess={(message: string) => notifySuccess(message, closeModal)}
       handleToastError={notifyError}
     />
   );

@@ -5,6 +5,9 @@ import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
 import { TypeAnimation } from 'react-type-animation';
 import { cities } from "../../../../data/real-estate-data";
+
+type City = { id: number; name: string; slug: string };
+type ListingType = "buy" | "rent";
 import clsx from "clsx";
 import { notifyError } from "@/lib/toast";
 import { ToastContainer } from "react-toastify";
@@ -12,10 +15,10 @@ import { ToastContainer } from "react-toastify";
 // 🏠 Header component with animated title and city search functionality
 const HeaderContent = () => {
   // 📊 States
-  const [citiesFounded, setCitiesFounded] = useState([]);
+  const [citiesFounded, setCitiesFounded] = useState<City[]>([]);
   const [searchInput, setSearchInput] = useState("");
-  const [selectedCity, setSelectedCity] = useState(null);
-  const [listingType, setListingType] = useState("buy");
+  const [selectedCity, setSelectedCity] = useState<City | null>(null);
+  const [listingType, setListingType] = useState<ListingType>("buy");
   const [isInputDisabled, setIsInputDisabled] = useState(false);
   const router = useRouter();
 
@@ -28,7 +31,7 @@ const HeaderContent = () => {
   }, [isInputDisabled]);
 
   // 🔍 Filter cities based on search input
-  const searchHandler = useCallback(({ target: { value } }) => {
+  const searchHandler = useCallback(({ target: { value } }: React.ChangeEvent<HTMLInputElement>) => {
     setSearchInput(value);
     
     if (!value.trim()) {
@@ -44,14 +47,14 @@ const HeaderContent = () => {
   }, []);
 
   // 🧭 Navigate to property page
-  const navigateToPropertyPage = useCallback((slug) => {
+  const navigateToPropertyPage = useCallback((slug: string) => {
     const url = new URL(window.location.href);
     url.searchParams.set("city", slug);
     router.push(`/${listingType === "rent" ? "rent" : "buy"}${url.search}`);
   }, [listingType, router]);
 
   // 🏙️ Select city from suggestions
-  const selectCityHandler = useCallback((city) => {
+  const selectCityHandler = useCallback((city: City) => {
     setSelectedCity(city);
     setSearchInput(city.name);
     setCitiesFounded([]);
@@ -59,7 +62,7 @@ const HeaderContent = () => {
   }, [navigateToPropertyPage]);
 
   // ⌨️ Handle Enter key press
-  const handleCitySearchEnter = useCallback(({ key }) => {
+  const handleCitySearchEnter = useCallback(({ key }: React.KeyboardEvent<HTMLInputElement>) => {
     if (key !== "Enter") return;
     
     if (selectedCity?.slug) {
@@ -83,7 +86,7 @@ const HeaderContent = () => {
   }, [searchInput, selectedCity, navigateToPropertyPage]);
 
   // 🔄 Switch between rent and buy options
-  const toggleListingType = useCallback((type) => setListingType(type), []);
+  const toggleListingType = useCallback((type: ListingType) => setListingType(type), []);
 
   return (
     <>

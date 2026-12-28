@@ -4,7 +4,16 @@ import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
 // Client records. Fields not yet typed stay loose until their consumers are migrated.
-export type User = { mobile: string; firstName?: string; lastName?: string; [key: string]: unknown };
+// Sample user record. Fields match the registration form and the profile header.
+export type User = {
+  id?: string;
+  mobile: string;
+  password?: string;
+  firstName?: string;
+  lastName?: string;
+  fullName?: string;
+  image?: string;
+};
 export type Ad = Record<string, unknown>;
 
 type Updater<T> = T | ((prev: T) => T);

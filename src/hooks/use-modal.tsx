@@ -4,12 +4,24 @@ import { useState, useCallback } from "react";
 import { useAppStore } from "@/stores/app-store";
 
 // 🪝 Custom hook for managing multiple modals
-const useModal = (closeMenu) => {
+// All modal flags. Other pages (not ported yet) use the extra keys.
+export type ModalStates = {
+  main: boolean;
+  mobile: boolean;
+  premier: boolean;
+  filter: boolean;
+  agentCard: boolean;
+  reportAd: boolean;
+  share: boolean;
+  rating: boolean;
+};
+
+const useModal = (closeMenu: () => void) => {
 
   const user = useAppStore((s) => s.user);
 
   // 🏗️ Initial modal states
-  const [modalState, setModalState] = useState({
+  const [modalState, setModalState] = useState<ModalStates>({
     main: false,
     mobile: false,
     premier: false,
@@ -21,7 +33,8 @@ const useModal = (closeMenu) => {
   });
 
   // 🖱️ Handle all modal clicks
-  const handleModalClick = useCallback(({ target }) => {
+  const handleModalClick = useCallback((event: MouseEvent) => {
+    const target = event.target as Element;
     
     // 🔍 DOM element checkers
     const isReportButton = target.closest(".report-button");
