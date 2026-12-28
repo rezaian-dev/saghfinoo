@@ -5,7 +5,8 @@ import { ChevronDown } from "lucide-react";
 import clsx from "clsx";
 import Link from "next/link";
 
-type CategoryItem = { id: number | string; content: string; link: string };
+// Items without a destination render as a plain anchor, as in the legacy app.
+type CategoryItem = { id: number | string; content: string; link?: string };
 
 type CategoryBoxesProps = {
   title: string;
@@ -22,9 +23,15 @@ const CategoryBoxes = memo(({ title, items }: CategoryBoxesProps) => {
         <span className="category-boxes__title">{title}</span>
         <ul className="category-boxes__list">
           {items.map(({ id, content, link }) => (
-            <Link href={link} key={id} className="category-boxes__list-item">
-              {content}
-            </Link>
+            link ? (
+              <Link href={link} key={id} className="category-boxes__list-item">
+                {content}
+              </Link>
+            ) : (
+              <a key={id} className="category-boxes__list-item">
+                {content}
+              </a>
+            )
           ))}
         </ul>
       </div>

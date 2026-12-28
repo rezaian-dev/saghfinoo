@@ -1,0 +1,72 @@
+/* Global styles: Tailwind v4 entry and the project theme (tokens from the former tailwind.config.js). */
+@import "tailwindcss";
+
+@custom-variant child (& > *);
+@custom-variant child-hover (& *:hover);
+
+@theme {
+  /* 📱 Breakpoints */
+  --breakpoint-custom: 430px;
+
+  /* 🎨 Brand and neutral palettes */
+  --color-gray-1: #fafafa;
+  --color-gray-2: #f9f9f9;
+  --color-gray-3: #ededed;
+  --color-gray-4: #e1e1e1;
+  --color-gray-5: #d9d9d9;
+  --color-gray-6: #cbcbcb;
+  --color-gray-7: #adadad;
+  --color-gray-8: #909090;
+  --color-gray-9: #717171;
+  --color-gray-10: #505050;
+  --color-gray-11: #353535;
+  --color-gray-12: #212121;
+  --color-gray-13: #121212;
+
+  --color-shade-1: #b41818;
+  --color-shade-2: #9e1515;
+  --color-shade-3: #871212;
+  --color-shade-4: #700f0f;
+  --color-shade-5: #5a0c0c;
+  --color-shade-6: #430909;
+
+  --color-tint-1: #fdf1f1;
+  --color-tint-2: #fce8e8;
+  --color-tint-3: #f9d2d2;
+  --color-tint-4: #f6bbbb;
+  --color-tint-5: #fca197;
+  --color-tint-6: #f66262;
+  --color-tint-7: #e43434;
+  --color-tint-8: #e91717;
+
+  --color-elight-1: #ed2e2e;
+  --color-elight-2: #fff2f2;
+  --color-slight-1: #00966d;
+  --color-slight-2: #f3fdfa;
+  --color-wlight-1: #f4b740;
+  --color-wlight-2: #fff8e1;
+
+  --color-black: #0c0c0c;
+  --color-primary: #cb1b1b;
+  --color-error: #c30000;
+  --color-success: #00966d;
+  --color-warning: #a9791c;
+  --color-info: #2f80ed;
+
+  /* 🔤 Font */
+  --font-shabnam: "shabnam", sans-serif;
+
+  /* 🖼️ Background images */
+  --background-image-home-desktop: url("/images/backgrounds/background.webp");
+  --background-image-realestate-banner: url("/images/backgrounds/banner.webp");
+  --background-image-city-map: url("/images/backgrounds/map.png");
+  --background-image-news-banner: url("/images/news/housing-news-1.webp");
+  --background-image-register: url("/images/register/register-banner.webp");
+
+  /* 🌑 Shadows */
+  --shadow-info: 0 0 4px 0 rgba(47, 128, 23, 0.19);
+  --shadow-border: 0 0 5px 0 rgba(0, 0, 0, 0.25);
+  --shadow-1: 0 2px 8px 0 rgba(0, 0, 0, 0.3);
+  --shadow-slider: 0 3px 10px 0 rgba(0, 0, 0, 0.2);
+  --shadow-inner: 0 -4px 14px 0 rgba(0, 0, 0, 0.25);
+}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Providers from "./providers";
+import "@/styles/globals.css";
 import "@/styles/final.css";
 
 export const metadata: Metadata = {

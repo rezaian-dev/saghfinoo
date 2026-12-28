@@ -48,7 +48,7 @@ const HeaderContent = () => {
     const url = new URL(window.location.href);
     url.searchParams.set("city", slug);
     router.push(`/${listingType === "rent" ? "rent" : "buy"}${url.search}`);
-  }, [listingType, navigate]);
+  }, [listingType, router]);
 
   // 🏙️ Select city from suggestions
   const selectCityHandler = useCallback((city) => {

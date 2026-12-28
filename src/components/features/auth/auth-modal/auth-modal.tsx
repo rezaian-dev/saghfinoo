@@ -21,7 +21,8 @@ type AuthModalProps = {
 // Login modal: one instance for both layouts. The layout follows the viewport (768px breakpoint).
 const AuthModal = memo(({ modalState, setIsOpenModal }: AuthModalProps) => {
   const pathname = usePathname();
-  const isDesktop = useMediaQuery(DESKTOP_QUERY);
+  // First render matches the server (false); the real value applies after mount.
+  const isDesktop = useMediaQuery(DESKTOP_QUERY, { initializeWithValue: false });
   const isOpen = isDesktop ? modalState.main : modalState.mobile;
   const modalKey = isDesktop ? "main" : "mobile";
 

@@ -20,7 +20,7 @@ export const useUserRegistration = (
   const [showPassword, setShowPassword] = useState(false);
   // ⏳ Show loading during submit
   const [isSubmitting, setIsSubmitting] = useState(false);
-  // 🚀 Hook to navigate between pages using React Router
+  // 🚀 Hook to navigate between pages with the Next.js router
   const router = useRouter();
 
   // 📋 Setup form with validation
