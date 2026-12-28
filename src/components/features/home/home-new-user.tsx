@@ -1,6 +1,6 @@
 
 import Header from "@/components/layout/header/header";
-import Footer from "@/components/layout/footer/footer";
+import SiteFooter from "@/components/layout/footer/site-footer";
 import HeaderContent from "@/components/layout/header/header-content/header-content";
 import HousingPlanner from "@/components/features/home/housing-planner/housing-planner";
 import HousingScout from "@/components/features/home/housing-scout/housing-scout";
@@ -50,10 +50,7 @@ export default function HomeNewUser() {
       </main>
 
       {/* 🦶 Footer with copyright */}
-      <div className="bg-gray-2">
-        <Footer />
-        <p className="footer-copyright-shared">حقوق این سایت متعلق به سقفینو است</p>
-      </div>
+      <SiteFooter />
     </>
   );
 }
