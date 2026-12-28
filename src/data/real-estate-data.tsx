@@ -1,8 +1,9 @@
 
 import { FaInstagram } from "react-icons/fa6";
-import { User, Phone, Mail, KeyRound, Home, Image, MapPin, FileText, Ruler, Settings, CirclePlus, LogOut, ReceiptText, Pencil, House, Users, Receipt } from "lucide-react";
+import { User, Phone, Mail, KeyRound, Home, Image as ImageIcon, MapPin, FileText, Ruler, Settings, CirclePlus, LogOut, ReceiptText, Pencil, House, Users, Receipt } from "lucide-react";
+import NextImage from "next/image";
 
-export let userAdlist = [
+export const userAdlist = [
   {
     id: 1,
     area: "منطقه ۸",
@@ -368,7 +369,7 @@ export const stepperStages = [
   {
     label: "رسانه",
     id: 6,
-    icon: <Image className="!w-4 !h-4 xl:!w-6 xl:!h-6" color="#FFFFFF" />,
+    icon: <ImageIcon className="!w-4 !h-4 xl:!w-6 xl:!h-6" color="#FFFFFF" />,
   },
 ];
 export const filterOptions = {
@@ -453,7 +454,7 @@ export const contactOptions = [
     id: 3,
     text: "تلگرام",
     icon: (
-      <img src="../../svgs/icons/telegram.svg" loading="lazy" alt="telegram" />
+      <NextImage src="/svgs/icons/telegram.svg" width={16} height={16} alt="telegram" />
     ),
     link: "https://telegram.org/",
   },
@@ -587,11 +588,7 @@ export const profileMenuItems = [
     title: "آگهی‌های ذخیره‌شده",
     label: "savedAds",
     icon: (
-      <img
-        src="../../svgs/icons/archive-minus.svg"
-        alt="archiveMenu"
-        loading="lazy"
-      />
+      <NextImage src="/svgs/icons/archive-minus.svg" width={20} height={20} alt="archiveMenu" />
     ),
     link: "/profile/saved-ads",
   },
@@ -628,7 +625,7 @@ export const menuItemsMobile = [
     label: "آگهی های ذخیره شده",
     path: "/profile/saved-ads",
     icon: (
-      <img src="../../svgs/icons/archive-minus(bg-gray-11).svg" width={20} />
+      <NextImage src="/svgs/icons/archive-minus(bg-gray-11).svg" width={20} height={20} alt="archiveMenu" />
     ),
   },
   { id: 4, label: "اجاره خانه", path: "/rent", icon: <House size="20" /> },

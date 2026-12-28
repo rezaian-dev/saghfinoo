@@ -1,6 +1,7 @@
 
 import { Phone } from "lucide-react";
 import { FaInstagram } from "react-icons/fa6";
+import NextImage from "next/image";
 
 // 📦 Footer-only data stays out of agent and property dataset chunks.
 export const footerCategories = [
@@ -100,12 +101,7 @@ export const mobileFooterSections = [
         content: "تلگرام",
         link: "https://t.me/saqfino",
         icon: (
-          <img
-            src="../../svgs/icons/telegram.svg"
-            width={16}
-            loading="lazy"
-            alt="telegram"
-          />
+          <NextImage src="/svgs/icons/telegram.svg" width={16} height={16} alt="telegram" />
         ),
       },
     ],
