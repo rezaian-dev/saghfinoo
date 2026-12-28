@@ -1,13 +1,13 @@
 "use client";
 
-import { memo } from "react";
+import { memo, useRef, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
+import type { Swiper as SwiperInstance } from "swiper";
 import "swiper/css";
 import "swiper/css/navigation";
 import { Navigation } from "swiper/modules";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import HousingNewsBox from "@/components/features/home/housing-news-box/housing-news-box";
-import useSwiperSlider from "@/hooks/use-swiper-slider";
 import { useCatalog } from "@/lib/api/catalog";
 
 type NewsArticle = { id: number; caption: string; img: string; alt: string; link: string };
@@ -15,7 +15,12 @@ type NewsArticle = { id: number; caption: string; img: string; alt: string; link
 // Home section: a carousel of housing news with prev/next buttons.
 const HousingNews = memo(() => {
   const articles = useCatalog<NewsArticle>("news?category=housing&limit=100");
-  const { isBeginning, setIsBeginning, isEnd, setIsEnd, handleNext, handlePrev, setSwiper } = useSwiperSlider();
+  // Swiper instance and edge flags drive the prev/next buttons.
+  const swiperRef = useRef<SwiperInstance | null>(null);
+  const [isBeginning, setIsBeginning] = useState(true);
+  const [isEnd, setIsEnd] = useState(false);
+  const handlePrev = () => swiperRef.current?.slidePrev();
+  const handleNext = () => swiperRef.current?.slideNext();
 
   return (
     <>
@@ -27,7 +32,7 @@ const HousingNews = memo(() => {
           slidesPerView={4}
           loop={false}
           modules={[Navigation]}
-          onSwiper={setSwiper}
+          onSwiper={(swiper) => (swiperRef.current = swiper)}
           onSlideChange={(swiper) => {
             setIsBeginning(swiper.isBeginning);
             setIsEnd(swiper.isEnd);
