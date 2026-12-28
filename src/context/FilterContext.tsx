@@ -1,134 +1,93 @@
-import React, { createContext, useEffect, useState } from "react";
+"use client";
+
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 
-// 🌐 Global Context for Real Estate Application
-export const FilterContext = createContext();
+// Shapes of the client-side records. Fields not yet typed stay unknown until their consumers are migrated.
+export type User = { mobile: string; firstName?: string; lastName?: string; [key: string]: unknown };
+export type Ad = Record<string, unknown>;
 
-/**
- * 🏗️ FilterProvider Component
- * Central state management for the real estate application
- * Manages user data, filters, and global application state
- */
-const FilterProvider = ({ children }) => {
+// Global client state: session user, auth flow, ad drafts and filter option lists.
+function useFilterState() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  // 👥 USER MANAGEMENT
-  const [usersDataBase, setUsersDataBase] = useState([]);
-  const [user, setUser] = useState(null);
+
+  const [usersDataBase, setUsersDataBase] = useState<User[]>([]);
+  const [user, setUser] = useState<User | null>(null);
   const [userRegister, setUserRegister] = useState(false);
   const [userPhoneNumber, setUserPhoneNumber] = useState("");
   const [showVerificationStep, setShowVerificationStep] = useState(false);
   const [protectedRedirect, setProtectedRedirect] = useState(false);
-  
-  // 📦 AD MANAGEMENT
-  const [adDraft, setAdDraft] = useState({});
-  const [userAdlists, setUserAdLists] = useState([]);
-  const [userAdSaveLists, setUserAdSaveLists] = useState([]);
-  
-  // 🏷️ FILTER OPTIONS DATA
-  const [listPropertyType, setListPropertyType] = useState([]);
-  const [listArea, setListArea] = useState([]);
-  const [listCoolSystem, setListCoolSystem] = useState([]);
-  const [listHotSystem, setListHotSystem] = useState([]);
-  const [listFloorMaterial, setListFloorMaterial] = useState([]);
-  const [listCities, setListCities] = useState([]);
-  
-  // 🔢 FILTER COUNTERS
+
+  const [adDraft, setAdDraft] = useState<Ad>({});
+  const [userAdlists, setUserAdLists] = useState<Ad[]>([]);
+  const [userAdSaveLists, setUserAdSaveLists] = useState<Ad[]>([]);
+
+  const [listPropertyType, setListPropertyType] = useState<string[]>([]);
+  const [listArea, setListArea] = useState<string[]>([]);
+  const [listCoolSystem, setListCoolSystem] = useState<string[]>([]);
+  const [listHotSystem, setListHotSystem] = useState<string[]>([]);
+  const [listFloorMaterial, setListFloorMaterial] = useState<string[]>([]);
+  const [listCities, setListCities] = useState<string[]>([]);
+
+  const [filterCount, setFilterCount] = useState(0);
   const [filtersCountDesktop, setFiltersCountDesktop] = useState(0);
   const [filtersCountMobile, setFiltersCountMobile] = useState(0);
-  const [filterCount, setFilterCount] = useState(0);
-  
-  // 📥 INITIAL DATA LOADING
+
+  // Load filter counts from localStorage when the query string changes.
   useEffect(() => {
-    // Load filter counts from localStorage
-    setFiltersCountDesktop(+localStorage.getItem("filtersDesktopCount") || 0);
-    setFiltersCountMobile(+localStorage.getItem("filtersMobileCount") || 0);
-    setFilterCount(+localStorage.getItem("filterCount") || 0);
+    setFiltersCountDesktop(Number(localStorage.getItem("filtersDesktopCount")) || 0);
+    setFiltersCountMobile(Number(localStorage.getItem("filtersMobileCount")) || 0);
+    setFilterCount(Number(localStorage.getItem("filterCount")) || 0);
   }, [searchParams]);
-  
-  // 🧹 RESET FILTERS WHEN NAVIGATING TO NEW PAGE
+
+  // Reset filter counters on every route change.
   useEffect(() => {
-    // Reset filter counts in localStorage when pathname changes
     localStorage.setItem("filtersDesktopCount", "0");
     localStorage.setItem("filtersMobileCount", "0");
     localStorage.setItem("filterCount", "0");
-    
-    // Also update state values
     setFiltersCountDesktop(0);
     setFiltersCountMobile(0);
     setFilterCount(0);
   }, [pathname]);
 
+  // Restore the persisted user list and session user.
   useEffect(() => {
-    // 🗄️ Load persisted data
-    const loadPersistedData = () => {
-      const storedUsers = localStorage.getItem("usersDataBase");
-      const storedUser = localStorage.getItem("user");
-      
-      setUsersDataBase(storedUsers ? JSON.parse(storedUsers) : []);
-      
-      if (storedUser) {
-        const parsedUser = JSON.parse(storedUser);
-        setUser(parsedUser);
-        setUserAdSaveLists(parsedUser.userAdSaveLists || []);
-      }
-    };
-    
-    loadPersistedData();
+    const storedUsers = localStorage.getItem("usersDataBase");
+    const storedUser = localStorage.getItem("user");
+    setUsersDataBase(storedUsers ? (JSON.parse(storedUsers) as User[]) : []);
+    if (storedUser) {
+      const parsedUser = JSON.parse(storedUser) as User & { userAdSaveLists?: Ad[] };
+      setUser(parsedUser);
+      setUserAdSaveLists(parsedUser.userAdSaveLists ?? []);
+    }
   }, [pathname]);
-  
-  // 📦 Context value object
-  const contextValue = {
-    // 👤 User related states
-    user,
-    setUser,
-    userRegister,
-    setUserRegister,
-    userPhoneNumber,
-    setUserPhoneNumber,
-    showVerificationStep,
-    setShowVerificationStep,
-    protectedRedirect,
-    setProtectedRedirect,
-    usersDataBase,
-    setUsersDataBase,
-    
-    // 🏠 Ad related states
-    adDraft,
-    setAdDraft,
-    userAdlists,
-    setUserAdLists,
-    userAdSaveLists,
-    setUserAdSaveLists,
-    
-    // 🏷️ Filter option lists
-    listPropertyType,
-    setListPropertyType,
-    listArea,
-    setListArea,
-    listCoolSystem,
-    setListCoolSystem,
-    listHotSystem,
-    setListHotSystem,
-    listFloorMaterial,
-    setListFloorMaterial,
-    listCities,
-    setListCities,
-    
-    // 🔢 Filter counters
-    filterCount,
-    setFilterCount,
-    filtersCountDesktop,
-    setFiltersCountDesktop,
-    filtersCountMobile,
-    setFiltersCountMobile,
-  };
-  
-  return (
-    <FilterContext.Provider value={contextValue}>
-      {children}
-    </FilterContext.Provider>
-  );
-};
 
-export default FilterProvider;
+  return {
+    user, setUser, userRegister, setUserRegister, userPhoneNumber, setUserPhoneNumber,
+    showVerificationStep, setShowVerificationStep, protectedRedirect, setProtectedRedirect,
+    usersDataBase, setUsersDataBase,
+    adDraft, setAdDraft, userAdlists, setUserAdLists, userAdSaveLists, setUserAdSaveLists,
+    listPropertyType, setListPropertyType, listArea, setListArea, listCoolSystem, setListCoolSystem,
+    listHotSystem, setListHotSystem, listFloorMaterial, setListFloorMaterial, listCities, setListCities,
+    filterCount, setFilterCount, filtersCountDesktop, setFiltersCountDesktop,
+    filtersCountMobile, setFiltersCountMobile,
+  };
+}
+
+export type FilterContextValue = ReturnType<typeof useFilterState>;
+
+const FilterContext = createContext<FilterContextValue | null>(null);
+
+// Provides the global client state to the whole app.
+export default function FilterProvider({ children }: { children: ReactNode }) {
+  const value = useFilterState();
+  return <FilterContext.Provider value={value}>{children}</FilterContext.Provider>;
+}
+
+// Reads the global state. Throws when used outside FilterProvider.
+export function useFilterContext(): FilterContextValue {
+  const value = useContext(FilterContext);
+  if (!value) throw new Error("useFilterContext must be used inside FilterProvider");
+  return value;
+}

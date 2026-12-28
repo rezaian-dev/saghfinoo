@@ -1,4 +1,4 @@
-import React from "react";
+
 import { Phone } from "lucide-react";
 import { FaInstagram } from "react-icons/fa6";
 

@@ -1,4 +1,4 @@
-import React, { memo } from "react";
+import { memo } from "react";
 import VerificationCodeStep from "../VerificationCodeStep/VerificationCodeStep";
 import VerificationCodeStepMobile from "../VerificationCodeStepMobile/VerificationCodeStepMobile";
 import UserRegistrationStepMobile from "../UserRegistrationStepMobile/UserRegistrationStepMobile";

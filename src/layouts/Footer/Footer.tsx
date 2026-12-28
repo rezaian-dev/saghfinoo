@@ -1,4 +1,4 @@
-import React, { memo } from "react";
+import { memo } from "react";
 import FooterDesktop from "../../components/LayoutComponents/Footer/FooterDesktop/FooterDesktop";
 import FooterMobile from "../../components/LayoutComponents/Footer/FooterMobile/FooterMobile";
 

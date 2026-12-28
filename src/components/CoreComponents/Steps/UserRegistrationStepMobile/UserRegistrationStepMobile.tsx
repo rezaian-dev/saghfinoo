@@ -1,4 +1,4 @@
-import React, { memo } from "react";
+import { memo } from "react";
 import clsx from "classnames";
 import FormFieldMobile from "../../Form/FormFieldMobile/FormFieldMobile";
 import { useUserRegistration } from "../../../../hooks/useUserRegistration";

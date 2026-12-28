@@ -1,8 +1,7 @@
-import React from "react";
+
 import { FaInstagram } from "react-icons/fa6";
 import { User, Phone, Mail, KeyRound, Home, Image, MapPin, FileText, Ruler, Settings, CirclePlus, LogOut, ReceiptText, Pencil, House, Users, Receipt } from "lucide-react";
 
-import { propertyType } from "./realEstateDataOptions";
 export let userAdlist = [
   {
     id: 1,

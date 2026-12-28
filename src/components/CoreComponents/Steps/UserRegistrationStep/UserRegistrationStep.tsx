@@ -1,5 +1,5 @@
 import { CircleX } from "lucide-react";
-import React, { memo } from "react";
+import { memo } from "react";
 import clsx from "clsx";
 import { useUserRegistration } from "../../../../hooks/useUserRegistration";
 import FormField from "../../Form/FormField/FormField";

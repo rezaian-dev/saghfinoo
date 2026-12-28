@@ -1,4 +1,4 @@
-import React ,{memo} from "react";
+
 import CategoryBoxes from "../../../InteractiveComponents/Filters/CategoryBoxes/CategoryBoxes";
 import ContactInfoBox from "../../Boxes/ContactInfoBox/ContactInfoBox";
 import ServicesSection from "../../Sections/ServicesSection/ServicesSection";

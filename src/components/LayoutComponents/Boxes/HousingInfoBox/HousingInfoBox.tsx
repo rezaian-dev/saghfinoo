@@ -1,9 +1,9 @@
 "use client";
 
-import { memo, useContext } from "react";
+import { memo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { FilterContext } from "@/context/FilterContext";
+import { useFilterContext } from "@/context/FilterContext";
 import useToast from "@/hooks/useToast";
 
 type HousingInfoBoxProps = {
@@ -21,7 +21,7 @@ const REGISTER_LINK = "/register/1";
 // The register button requires a logged-in user.
 const HousingInfoBox = memo(({ title, caption, img, alt, btnContent, link }: HousingInfoBoxProps) => {
   const router = useRouter();
-  const { user } = useContext(FilterContext);
+  const { user } = useFilterContext();
   const { handleToastError } = useToast();
 
   const handleClick = () => {

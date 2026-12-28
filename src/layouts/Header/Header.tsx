@@ -1,13 +1,11 @@
-import React, { memo, useContext, useEffect } from "react";
+import { memo, useContext, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import clsx from "classnames";
 import { ChevronLeft, CircleX, Pencil, Menu, CircleUser } from "lucide-react";
 import useToggleMenu from "../../hooks/useToggleMenu";
 import useModal from "../../hooks/useModal";
-import ModalLogin from "../../components/CoreComponents/Modals/ModalLogin/ModalLogin";
-import ModalLoginMobile from "../../components/CoreComponents/Modals/ModalLoginMobile/ModalLoginMobile";
-import { FilterContext } from "../../context/FilterContext";
+import AuthModal from "@/components/CoreComponents/Modals/AuthModal/AuthModal";
 import useToast from "../../hooks/useToast";
 import Swal from "sweetalert2"; // 🚨 Make sure Swal is imported
 import { menuItemsDesktop,menuItemsMobile } from "../../data/realEstateData";
@@ -16,7 +14,7 @@ const Header = memo(() => {
   // 🎮 State management hooks
   const { dropdowns, navToggleRef, menuRef, btnCloseRef, handleClick, closeMenu } = useToggleMenu();
   const { handleModalClick, modalState, setModalState } = useModal(closeMenu);
-  const { user, setUser } = useContext(FilterContext);
+  const { user, setUser } = useFilterContext();
   const { handleToastError } = useToast();
   const pathname = usePathname();
   const router = useRouter();
@@ -208,13 +206,8 @@ const Header = memo(() => {
       {/* 🌫️ Background overlay */}
       <div className={clsx("overlay", dropdowns.menuMobile && "overlay--active")} />
 
-      {/* 🔐 Login modals */}
-      <div className="hidden md:block">
-        <ModalLogin isOpenModal={modalState.main} setIsOpenModal={setModalState} />
-      </div>
-      <div className="block md:hidden">
-        <ModalLoginMobile isOpenModal={modalState.mobile} setIsOpenModal={setModalState} />
-      </div>
+      {/* 🔐 Login modal (layout follows the viewport) */}
+      <AuthModal modalState={modalState} setIsOpenModal={setModalState} />
     </>
   );
 });
