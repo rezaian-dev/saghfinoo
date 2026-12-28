@@ -22,6 +22,8 @@ export type ContactOption = { id: number; text: string; icon: SiteIconKey; link:
 export type FooterItem = { id: number; content: string; link?: string; icon?: SiteIconKey };
 export type FooterGroup = { id: number; title: string; items: FooterItem[] };
 
+export type RelatedLink = { id: number; label: string; path: string };
+
 // Document key -> item type. Each key is one document in `site_content`.
 export type SiteContentMap = {
   cities: City[];
@@ -32,5 +34,6 @@ export type SiteContentMap = {
   footer_categories_mobile: FooterGroup[];
   footer_sections_desktop: FooterGroup[];
   footer_sections_mobile: FooterGroup[];
+  buy_related_links: RelatedLink[];
 };
 export type SiteContentKey = keyof SiteContentMap;

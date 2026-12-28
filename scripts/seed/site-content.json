@@ -474,5 +474,37 @@
       ],
       "mobile": true
     }
+  ],
+  "buy_related_links": [
+    {
+      "id": 1,
+      "label": "املاک در نارمک",
+      "path": "/buy?city=tehran"
+    },
+    {
+      "id": 2,
+      "label": "املاک در پونک",
+      "path": "/buy?city=tehran"
+    },
+    {
+      "id": 3,
+      "label": "املاک در ولنجک",
+      "path": "/buy?city=tehran"
+    },
+    {
+      "id": 4,
+      "label": "املاک در فرمانیه",
+      "path": "/buy?city=tehran"
+    },
+    {
+      "id": 5,
+      "label": "املاک در نیاوران",
+      "path": "/buy?city=tehran"
+    },
+    {
+      "id": 6,
+      "label": "املاک در امانیه",
+      "path": "/buy?city=tehran"
+    }
   ]
 }
