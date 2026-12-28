@@ -9,6 +9,8 @@ import { cities } from "../../../../data/real-estate-data";
 type City = { id: number; name: string; slug: string };
 type ListingType = "buy" | "rent";
 import clsx from "clsx";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Input } from "@/components/ui/input";
 import { notifyError } from "@/lib/toast";
 import { ToastContainer } from "react-toastify";
 
@@ -92,7 +94,7 @@ const HeaderContent = () => {
     <>
       {/* 📝 Animated header title */}
       <div className="header-content">
-        <h1 className="header-content__title">
+        <h1 className="header-content__title text-[54px] leading-[65px] font-bold text-white">
           <TypeAnimation
             sequence={[
               'سقفینو؛ سقفی برای همه', 2000,
@@ -108,82 +110,68 @@ const HeaderContent = () => {
             cursor={true}
           />
         </h1>
-        <h3 className="header-content__subtitle">
+        <h3 className="header-content__subtitle text-[32px] leading-[45px] font-medium text-white">
           آسانی و سرعت در پیدا کردن یک سقف تازه را در سقفینو تجربه کنید
         </h3>
       </div>
 
-      {/* 🔍 Search functionality */}
-      <div className="search-box">
-        {/* 🔘 Toggle buttons for listing type */}
-        <div className="search-box__toggle-buttons">
-          <button
+      {/* 🔍 Search card: listing type tabs and city search */}
+      <div className="mx-auto w-full max-w-[816px] overflow-hidden rounded-xl border border-gray-7 bg-white shadow-border">
+        <Tabs value={listingType} onValueChange={(v) => toggleListingType(v as ListingType)}>
+          <TabsList className="grid h-auto w-full grid-cols-2 rounded-none bg-transparent p-0">
+            {/* Rent first: it sits on the right in RTL, as in the design */}
+            <TabsTrigger
+              value="rent"
+              className="h-12 rounded-none border-0 border-b-2 border-transparent text-base text-gray-11 shadow-none data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-gray-11 data-[state=active]:shadow-none"
+            >
+              اجاره
+            </TabsTrigger>
+            <TabsTrigger
+              value="buy"
+              className="h-12 rounded-none border-0 border-b-2 border-transparent text-base text-gray-11 shadow-none data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-gray-11 data-[state=active]:shadow-none"
+            >
+              خرید
+            </TabsTrigger>
+          </TabsList>
+        </Tabs>
+
+        <div className="relative">
+          <Search className="pointer-events-none absolute end-4 top-1/2 size-5 -translate-y-1/2 text-gray-11" aria-hidden />
+          <Input
             className={clsx(
-              "search-box__toggle-button",
-              listingType === "rent" && "search-box__toggle-button--active"
+              "h-14 rounded-none border-x-0 border-b-0 border-t border-gray-4 ps-4 pe-12 text-base shadow-none focus-visible:ring-0",
+              isInputDisabled && "opacity-60"
             )}
-            onClick={() => toggleListingType("rent")}
-          >
-            اجاره
-          </button>
-          <button
-            className={clsx(
-              "search-box__toggle-button",
-              listingType === "buy" && "search-box__toggle-button--active"
-            )}
-            onClick={() => toggleListingType("buy")}
-          >
-            خرید
-          </button>
+            onChange={searchHandler}
+            onKeyDown={handleCitySearchEnter}
+            type="text"
+            placeholder="شهر مورد نظر را جست‌وجو کنید"
+            aria-label="جستجوی شهر"
+            value={selectedCity?.name || searchInput}
+            disabled={isInputDisabled}
+          />
         </div>
 
-        {/* 📝 Search input with suggestions */}
-        <div className="search-box__input-container">
-          <div className="search-box__input-wrapper">
-            <Search
-              className="search-box__icon"
-              color="#353535"
-            />
-            <input
-              className={clsx(
-                "search-box__input",
-                isInputDisabled && "search-box__input--disabled"
-              )}
-              onChange={searchHandler}
-              onKeyDown={handleCitySearchEnter}
-              type="text"
-              placeholder="شهر مورد نظر را جست‌وجو کنید"
-              aria-label="City search"
-              value={selectedCity?.name || searchInput}
-              disabled={isInputDisabled}
-            />
-          </div>
+        {/* 📋 City suggestions */}
+        {citiesFounded.length > 0 && !isInputDisabled && (
+          <ul className="border-t border-gray-4">
+            {citiesFounded.map((city) => (
+              <li
+                className="cursor-pointer px-12 py-2 text-gray-8 hover:bg-gray-2"
+                key={city.id}
+                onClick={() => selectCityHandler(city)}
+              >
+                <span className="text-gray-11">{city.name.substring(0, searchInput.length)}</span>
+                {city.name.substring(searchInput.length)}
+              </li>
+            ))}
+          </ul>
+        )}
 
-          {/* 📋 City suggestions dropdown */}
-          {citiesFounded.length > 0 && !isInputDisabled && (
-            <ul className="search-box__suggestions">
-              {citiesFounded.map((city) => (
-                <li
-                  className="text-gray-8 cursor-pointer search-box__suggestion-item"
-                  key={city.id}
-                  onClick={() => selectCityHandler(city)}
-                >
-                  <span className="text-gray-11">
-                    {city.name.substring(0, searchInput.length)}
-                  </span>
-                  {city.name.substring(searchInput.length)}
-                </li>
-              ))}
-            </ul>
-          )}
-
-          {/* ⚠️ Temporary disable message */}
-          {isInputDisabled && (
-            <span className="text-primary">
-              جستجو موقتاً غیرفعال شده است. لطفاً چند ثانیه صبر کنید.
-            </span>
-          )}
-        </div>
+        {/* ⚠️ Temporary disable message */}
+        {isInputDisabled && (
+          <p className="px-4 py-2 text-primary">جستجو موقتاً غیرفعال شده است. لطفاً چند ثانیه صبر کنید.</p>
+        )}
       </div>
       <ToastContainer />
     </>
