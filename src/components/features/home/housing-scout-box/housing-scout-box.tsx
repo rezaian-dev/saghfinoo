@@ -1,6 +1,8 @@
 "use client";
 
-import { memo, useEffect, useRef } from "react";
+import Image from "next/image";
+import CountUp from "react-countup";
+import { Card, CardContent } from "@/components/ui/card";
 
 type HousingScoutBoxProps = {
   img: string;
@@ -9,51 +11,27 @@ type HousingScoutBoxProps = {
   caption: string;
 };
 
+// Persian digits and grouping for the count-up value.
 const formatNumber = (num: number) => num.toLocaleString("fa-IR").replace(/٬/g, ".");
 
-// Card whose price counts up once it scrolls into view.
-const HousingScoutBox = memo(({ img, alt, price, caption }: HousingScoutBoxProps) => {
-  const counterRef = useRef<HTMLHeadingElement>(null);
-  const countRef = useRef(0);
-
-  useEffect(() => {
-    const animateCounter = () => {
-      const increment = Math.max(1, Math.floor(price / 400));
-
-      const timer = setInterval(() => {
-        countRef.current += increment;
-        if (countRef.current >= price) {
-          countRef.current = price;
-          clearInterval(timer);
-        }
-        if (counterRef.current) counterRef.current.innerText = formatNumber(countRef.current);
-      }, 80);
-    };
-
-    const scrollHandler = () => {
-      const top = counterRef.current?.getBoundingClientRect().top ?? Infinity;
-      if (countRef.current === 0 && top < window.innerHeight) animateCounter();
-    };
-
-    window.addEventListener("scroll", scrollHandler);
-    scrollHandler();
-
-    return () => window.removeEventListener("scroll", scrollHandler);
-  }, [price]);
-
+// Card whose count runs up once it scrolls into view.
+export default function HousingScoutBox({ img, alt, price, caption }: HousingScoutBoxProps) {
   return (
-    <div className="housing-scout-box">
-      <img className="housing-scout-box__image" src={img} alt={alt} loading="lazy" width={288} height={239} />
-      <div className="housing-scout-box__content">
-        <h5 className="housing-scout-box__price" ref={counterRef}>
-          {formatNumber(0)}
-        </h5>
-        <span className="housing-scout-box__caption">{caption}</span>
+    <Card className="gap-0 overflow-hidden rounded-xl border-gray-4 py-0 shadow-border">
+      <div className="relative h-[239px] w-full">
+        <Image src={img} alt={alt} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover" />
       </div>
-    </div>
+      <CardContent className="flex flex-col items-center gap-1 px-4 py-4 text-center">
+        <CountUp
+          end={price}
+          duration={2}
+          enableScrollSpy
+          scrollSpyOnce
+          formattingFn={formatNumber}
+          className="text-xl font-bold text-gray-12"
+        />
+        <span className="text-sm text-gray-11">{caption}</span>
+      </CardContent>
+    </Card>
   );
-});
-
-HousingScoutBox.displayName = "HousingScoutBox";
-
-export default HousingScoutBox;
+}
