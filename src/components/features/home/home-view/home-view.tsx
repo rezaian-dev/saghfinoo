@@ -1,5 +1,6 @@
 
 import Header from "@/components/layout/header/header";
+import { getSiteContent } from "@/lib/db/site-content";
 import SiteFooter from "@/components/layout/footer/site-footer";
 import Hero from "@/components/features/home/hero/hero";
 import Planner from "@/components/features/home/planner/planner";
@@ -7,14 +8,19 @@ import PropertyTypes from "@/components/features/home/property-types/property-ty
 import Advisors from "@/components/features/home/advisors/advisors";
 import News from "@/components/features/home/news/news";
 
-export default function HomeView() {
+export default async function HomeView() {
+  const [desktopMenu, mobileMenu, cities] = await Promise.all([
+    getSiteContent("menu_desktop"),
+    getSiteContent("menu_mobile"),
+    getSiteContent("cities"),
+  ]);
   return (
     <>
       {/* 🏗️ Header section with navigation and hero content */}
       <header className="home-new-user__header">
         <div className="container">
-          <Header />
-          <Hero />
+          <Header desktopMenu={desktopMenu} mobileMenu={mobileMenu} />
+          <Hero cities={cities} />
         </div>
       </header>
 

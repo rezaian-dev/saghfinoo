@@ -4,18 +4,17 @@ import { useState, useCallback, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
 import { TypeAnimation } from 'react-type-animation';
-import { cities } from "../../../../data/real-estate-data";
 
-type City = { id: number; name: string; slug: string };
 type ListingType = "buy" | "rent";
 import clsx from "clsx";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { notifyError } from "@/lib/toast";
+import type { City } from "@/lib/site/site-content-types";
 import { ToastContainer } from "react-toastify";
 
 // 🏠 Header component with animated title and city search functionality
-const Hero = () => {
+const Hero = ({ cities }: { cities: City[] }) => {
   // 📊 States
   const [citiesFounded, setCitiesFounded] = useState<City[]>([]);
   const [searchInput, setSearchInput] = useState("");
@@ -46,7 +45,7 @@ const Hero = () => {
       .slice(0, 4);
       
     setCitiesFounded(filteredCities);
-  }, []);
+  }, [cities]);
 
   // 🧭 Navigate to property page
   const navigateToPropertyPage = useCallback((slug: string) => {
@@ -85,7 +84,7 @@ const Hero = () => {
         setIsInputDisabled(true);
       }
     }
-  }, [searchInput, selectedCity, navigateToPropertyPage]);
+  }, [searchInput, selectedCity, navigateToPropertyPage, cities]);
 
   // 🔄 Switch between rent and buy options
   const toggleListingType = useCallback((type: ListingType) => setListingType(type), []);

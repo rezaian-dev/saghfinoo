@@ -4,8 +4,9 @@
 import { readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { connectDB, dbName } from "../db";
-import { Listing, Agent, RealestateCard, NewsArticle, type CatalogDoc } from "../models";
+import { connectDB } from "../../src/lib/db/mongo";
+import { siteContent } from "./site-content";
+import { Listing, Agent, RealestateCard, NewsArticle, type CatalogDoc } from "../../src/lib/db/models";
 import type { Model } from "mongoose";
 import mongoose from "mongoose";
 
@@ -16,7 +17,7 @@ const SECTIONS: { file: string; model: Model<CatalogDoc>; prefix: string }[] = [
   { file: "news-articles.json", model: NewsArticle, prefix: "news" },
 ];
 
-// 🖼️ Source records used paths relative to the old src/data folder; the API serves public/ at "/".
+// 🖼️ Source records used paths relative to the old src/data folder; the app serves public/ at "/".
 function normalizeAssets<T>(value: T): T {
   return JSON.parse(
     JSON.stringify(value).replace(/(\.\.\/)+images\//g, "/images/"),
@@ -36,7 +37,13 @@ async function seed() {
     total += records.length;
     console.log(`[seed] ${model.collection.collectionName}: ${records.length} samples`);
   }
-  console.log(`[seed] done: ${total} samples in ${dbName()}`);
+  // Site content: one document per key (replaces the whole list, so re-runs stay identical).
+  const siteCollection = mongoose.connection.db!.collection("site_content");
+  for (const [key, items] of Object.entries(siteContent)) {
+    await siteCollection.updateOne({ _id: key as never }, { $set: { items } }, { upsert: true });
+  }
+  console.log(`[seed] site_content: ${Object.keys(siteContent).length} documents`);
+  console.log(`[seed] done: ${total} samples in ${mongoose.connection.name}`);
 }
 
 async function remove() {

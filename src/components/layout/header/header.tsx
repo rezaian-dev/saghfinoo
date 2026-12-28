@@ -31,7 +31,8 @@ import AuthModal from "@/components/features/auth/auth-modal/auth-modal";
 import { useAppStore } from "@/stores/app-store";
 import { notifyError } from "@/lib/toast";
 import { cn } from "@/lib/utils";
-import { menuItemsDesktop, menuItemsMobile } from "@/data/real-estate-data";
+import { SiteIcon } from "@/lib/site/site-icon";
+import type { MenuItem } from "@/lib/site/site-content-types";
 import { authClient } from "@/lib/auth/auth-client";
 
 // Items hidden from the mobile menu outside the profile pages (ids from the menu data).
@@ -39,7 +40,7 @@ const HIDDEN_OUTSIDE_PROFILE = new Set([2, 3, 9]);
 const DESKTOP_QUERY = "(min-width: 768px)";
 
 // Top bar for every visitor. One component for both layouts; the breakpoint is the 768px `md` variant.
-export default function Header() {
+export default function Header({ desktopMenu, mobileMenu }: { desktopMenu: MenuItem[]; mobileMenu: MenuItem[] }) {
   const pathname = usePathname();
   const router = useRouter();
   const user = useAppStore((s) => s.user);
@@ -50,9 +51,7 @@ export default function Header() {
 
   const userName = user?.fullName?.split(" ")[0] ?? user?.firstName?.split(" ")[0];
   const isProfilePage = pathname.startsWith("/profile");
-  const mobileItems = isProfilePage
-    ? menuItemsMobile
-    : menuItemsMobile.filter((item) => !HIDDEN_OUTSIDE_PROFILE.has(item.id));
+  const mobileItems = isProfilePage ? mobileMenu : mobileMenu.filter((item) => !HIDDEN_OUTSIDE_PROFILE.has(item.id));
 
   // Register an ad only when logged in.
   const handleRegister = () => {
@@ -83,7 +82,7 @@ export default function Header() {
             <Image src="/images/logos/Logo.png" alt="Logo" width={131} height={63} className="h-auto w-[131px]" priority />
           </Link>
           <ul className="flex items-center gap-7 whitespace-nowrap">
-            {menuItemsDesktop.map(({ id, name, path }) => (
+            {desktopMenu.map(({ id, name, path }) => (
               <li key={id}>
                 <Link
                   href={path}
@@ -169,7 +168,7 @@ export default function Header() {
                   return (
                     <li key={item.id}>
                       <button type="button" className={row} onClick={handleRegister}>
-                        {item.icon}
+                        {item.icon && <SiteIcon name={item.icon} />}
                         <span>{item.label}</span>
                         <ChevronLeft className="ms-auto size-5" />
                       </button>
@@ -181,7 +180,7 @@ export default function Header() {
                     <li key={item.id}>
                       <AlertDialog>
                         <AlertDialogTrigger className={row}>
-                          {item.icon}
+                          {item.icon && <SiteIcon name={item.icon} />}
                           <span>{item.label}</span>
                           <ChevronLeft className="ms-auto size-5" />
                         </AlertDialogTrigger>
@@ -208,7 +207,7 @@ export default function Header() {
                         href={item.path}
                         className={cn(row, pathname.includes(item.path) && "text-primary")}
                       >
-                        {item.icon}
+                        {item.icon && <SiteIcon name={item.icon} />}
                         <span>{item.label}</span>
                         <ChevronLeft className="ms-auto size-5" />
                       </Link>

@@ -2,13 +2,9 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Separator } from "@/components/ui/separator";
-import { contactOptions } from "@/data/real-estate-data";
-import {
-  desktopFooterSections,
-  footerCategories,
-  mobileFooterCategories,
-  mobileFooterSections,
-} from "@/data/real-estate-data-footer";
+import { getSiteContent } from "@/lib/db/site-content";
+import { SiteIcon } from "@/lib/site/site-icon";
+import type { FooterGroup as StoredFooterGroup } from "@/lib/site/site-content-types";
 
 type FooterItem = { id: number | string; content: string; link?: string; icon?: ReactNode };
 type FooterGroup = { id: number | string; title: string; items: FooterItem[] };
@@ -53,9 +49,27 @@ function BrandBlock() {
   );
 }
 
-// Site footer: one structure, two column counts (desktop 4 columns, mobile 2).
-// Sections come from the data modules until the database migration replaces them.
-export default function Footer() {
+// Turns stored icon keys in footer items into icons (16px in the footer).
+const withIcons = (groups: StoredFooterGroup[]): FooterGroup[] =>
+  groups.map((g) => ({
+    ...g,
+    items: g.items.map((i) => ({ ...i, icon: i.icon ? <SiteIcon name={i.icon} size={16} /> : undefined })),
+  }));
+
+// Site footer: one structure, two column counts (desktop 4 columns, mobile 2). Content comes from MongoDB.
+export default async function Footer() {
+  const [contactOptions, categories, mobileCategories, desktopSections, mobileSections] = await Promise.all([
+    getSiteContent("contact_options"),
+    getSiteContent("footer_categories"),
+    getSiteContent("footer_categories_mobile"),
+    getSiteContent("footer_sections_desktop"),
+    getSiteContent("footer_sections_mobile"),
+  ]);
+  const footerCategories = withIcons(categories);
+  const mobileFooterCategories = withIcons(mobileCategories);
+  const desktopFooterSections = withIcons(desktopSections);
+  const mobileFooterSections = withIcons(mobileSections);
+
   return (
     <footer className="mx-auto w-full max-w-[1224px] px-4 pb-10 pt-12 md:px-8 xl:px-0">
       <h3 className="mb-10 text-center text-2xl font-bold text-gray-12 md:text-[32px]">
@@ -71,7 +85,7 @@ export default function Footer() {
           <FooterColumn
             id="contact"
             title="با ما در ارتباط باشید"
-            items={contactOptions.map((o) => ({ id: o.id, content: o.text, link: o.link, icon: o.icon }))}
+            items={contactOptions.map((o) => ({ id: o.id, content: o.text, link: o.link, icon: <SiteIcon name={o.icon} /> }))}
           />
         </div>
 
