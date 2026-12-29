@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch, type Control } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "react-toastify";
 import { createCatalogRow, updateCatalogRow } from "@/lib/admin/actions";
 import type { Resource, ResourceField } from "@/lib/admin/resources";
 import { rowSchema } from "@/lib/admin/row-schema";
+import ArticleBody from "@/components/features/news/article-body";
 
 type Values = Record<string, string | number | boolean | undefined>;
 type Props = { resource: Resource; mode: "create" } | { resource: Resource; mode: "edit"; id: number };
@@ -15,12 +16,28 @@ type Ctx = Props & { cities: { slug: string; name: string; province?: string }[]
 
 const inputClass = "h-11 w-full rounded-lg border border-gray-5 bg-white px-3 text-sm text-gray-12 outline-none transition-colors focus:border-primary aria-[invalid=true]:border-shade-1";
 
+// Reads one field through useWatch (safe with React Compiler) and shows its preview.
+function MarkdownField({ control, name }: { control: Control<Values>; name: string }) {
+  const value = useWatch({ control, name });
+  return <MarkdownPreview source={String(value ?? "")} />;
+}
+
+// Live preview of a Markdown field, rendered with the same component as the public article page.
+function MarkdownPreview({ source }: { source: string }) {
+  return (
+    <details className="rounded-lg border border-gray-4 bg-gray-1 p-4" open>
+      <summary className="cursor-pointer text-sm font-medium text-gray-12">پیش‌نمایش</summary>
+      <div className="mt-4">{source.trim() ? <ArticleBody markdown={source} /> : <p className="text-sm text-gray-8">متنی برای پیش‌نمایش وجود ندارد.</p>}</div>
+    </details>
+  );
+}
+
 // One form for create and edit: react-hook-form with the same zod schema the server uses.
 export default function AdminForm(props: Ctx) {
   const { resource, mode, cities, defaults } = props;
   const router = useRouter();
   const form = useForm<Values>({ resolver: zodResolver(rowSchema(resource)) as never, defaultValues: defaults });
-  const { register, handleSubmit, setError, formState: { errors, isSubmitting } } = form;
+  const { register, handleSubmit, setError, control: formControl, formState: { errors, isSubmitting } } = form;
 
   const onSubmit = handleSubmit(async (values) => {
     const res = mode === "create" ? await createCatalogRow(resource.table, values) : await updateCatalogRow(resource.table, props.id, values);
@@ -62,6 +79,8 @@ export default function AdminForm(props: Ctx) {
           ))}
         </select>
       );
+    } else if (field.type === "textarea") {
+      control = <textarea {...common} rows={field.markdown ? 14 : 4} className={`${inputClass} h-auto py-2.5 leading-7`} {...register(field.key)} />;
     } else {
       control = <input {...common} type={field.type === "number" ? "number" : "text"} inputMode={field.type === "number" ? "numeric" : undefined} className={inputClass} {...register(field.key)} />;
     }
@@ -72,6 +91,7 @@ export default function AdminForm(props: Ctx) {
           {field.required && <span className="text-shade-1"> *</span>}
         </label>
         {control}
+        {field.markdown && <MarkdownField control={formControl} name={field.key} />}
         {error ? (
           <p id={`${field.key}-error`} className="text-xs text-shade-1">{error}</p>
         ) : field.hint ? (

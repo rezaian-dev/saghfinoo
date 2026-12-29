@@ -25,7 +25,7 @@ export default function News() {
         <CarouselContent className="-ms-4">
           {articles.map((item) => (
             <CarouselItem key={item.id} className="ps-4 basis-full sm:basis-1/2 lg:basis-1/3 xl:basis-1/4">
-              <NewsCard caption={item.title} img={item.image} alt={item.alt} link="/news" />
+              <NewsCard caption={item.title} img={item.image} alt={item.alt} link={`/news/${item.id}`} />
             </CarouselItem>
           ))}
         </CarouselContent>

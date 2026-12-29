@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import ComingSoonPage from "@/components/layout/coming-soon-page/coming-soon-page";
+import ListingsView from "@/components/features/listing/listings-view";
 
-export const metadata: Metadata = { title: "املاک اجاره‌ای | سقفینو" };
+export const metadata: Metadata = { title: "اجاره ملک | سقفینو" };
 
-export default function Page() {
-  return <ComingSoonPage title="املاک اجاره‌ای" />;
+// Rent page: rental listings, same layout and filters as the buy page.
+export default function RentPage({ searchParams }: { searchParams: Promise<{ city?: string; propertyType?: string; page?: string }> }) {
+  return <ListingsView basePath="/rent" transactionType="rent" heading="املاک اجاره‌ای" searchParams={searchParams} />;
 }

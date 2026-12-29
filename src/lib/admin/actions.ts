@@ -27,6 +27,12 @@ async function validate(table: Table, input: unknown): Promise<{ ok: true; data:
   return { ok: true, data: parsed.data as Values };
 }
 
+// News gets its publish date the first time it is published; later edits keep it.
+function withPublishDate(table: Table, data: Values, existing: { publishedAt?: unknown } | null): Values {
+  if (table !== "news" || data.status !== "published" || existing?.publishedAt) return data;
+  return { ...data, publishedAt: new Date() };
+}
+
 // Creates a row with the next id; sample flags are never set from the form.
 export async function createCatalogRow(table: unknown, input: unknown): Promise<AdminResult> {
   await requireAdmin();
@@ -36,7 +42,7 @@ export async function createCatalogRow(table: unknown, input: unknown): Promise<
 
   await connectDB();
   const id = await nextId(ADMIN_MODELS[table]);
-  await ADMIN_MODELS[table].create({ ...valid.data, id, isSample: false });
+  await ADMIN_MODELS[table].create({ ...withPublishDate(table, valid.data, null), id, isSample: false });
   revalidatePath(`/admin/${table}`);
   return { ok: true, id };
 }
@@ -50,7 +56,8 @@ export async function updateCatalogRow(table: unknown, id: number, input: unknow
   if (!valid.ok) return valid;
 
   await connectDB();
-  const res = await ADMIN_MODELS[table].updateOne({ id }, { $set: valid.data });
+  const existing = table === "news" ? await ADMIN_MODELS.news.findOne({ id }, { publishedAt: 1 }).lean() : null;
+  const res = await ADMIN_MODELS[table].updateOne({ id }, { $set: withPublishDate(table, valid.data, existing) });
   if (res.matchedCount === 0) return { ok: false, error: "ردیفی با این شناسه پیدا نشد" };
 
   revalidatePath(`/admin/${table}`);

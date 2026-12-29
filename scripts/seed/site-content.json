@@ -8943,7 +8943,7 @@
     {
       "id": 1,
       "label": "ثبت آگهی",
-      "path": "/register/1",
+      "path": "/register",
       "icon": "CirclePlus"
     },
     {
@@ -9114,7 +9114,7 @@
         {
           "id": 3,
           "content": "ثبت رایگان آگهی ملک",
-          "link": "/register/1"
+          "link": "/register"
         },
         {
           "id": 4,
@@ -9219,7 +9219,7 @@
         {
           "id": 3,
           "content": "ثبت رایگان آگهی ملک",
-          "link": "/register/1"
+          "link": "/register"
         },
         {
           "id": 4,

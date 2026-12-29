@@ -3,8 +3,8 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { toPersianDigits } from "@/lib/format";
 
 // Page navigation for the buy listings; keeps the current filters in the query string.
-export default function BuyPagination({ page, pages, query }: { page: number; pages: number; query: string }) {
-  const href = (p: number) => `/buy?${query}${query ? "&" : ""}page=${p}`;
+export default function BuyPagination({ basePath = "/buy", page, pages, query }: { basePath?: string; page: number; pages: number; query: string }) {
+  const href = (p: number) => `${basePath}?${query}${query ? "&" : ""}page=${p}`;
   const btn = "flex size-8 items-center justify-center rounded border border-gray-4 text-gray-12";
   return (
     <nav aria-label="صفحه‌بندی" className="flex items-center justify-center gap-2">

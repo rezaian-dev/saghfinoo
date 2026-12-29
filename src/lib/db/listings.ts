@@ -16,6 +16,8 @@ export type ListingItem = {
   propertyType: string;
   size: number;
   price?: number;
+  rent?: number;
+  transactionType?: "buy" | "rent";
   releaseTime?: string;
   images: { id: number; img: string; alt: string }[];
 };

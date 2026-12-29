@@ -1,6 +1,7 @@
+import { NEWS_CATEGORIES } from "@/lib/db/news";
 // Admin resources: collections, editable fields (create and edit), list columns and sort keys. Client-safe.
 export type Table = "listings" | "agents" | "realestate-cards" | "news";
-export type FieldType = "text" | "number" | "select" | "boolean" | "city";
+export type FieldType = "text" | "textarea" | "number" | "select" | "boolean" | "city";
 export type ResourceField = {
   key: string;
   label: string;
@@ -10,6 +11,7 @@ export type ResourceField = {
   options?: readonly { value: string; label: string }[];
   defaultValue?: string | number | boolean;
   hint?: string;
+  markdown?: boolean; // textarea with a live Markdown preview
 };
 export type Resource = {
   table: Table;
@@ -115,20 +117,36 @@ export const RESOURCES: Resource[] = [
     fields: [
       { key: "title", label: "عنوان خبر", type: "text", required: true, max: 200 },
       {
+        key: "status",
+        label: "وضعیت انتشار",
+        type: "select",
+        required: true,
+        defaultValue: "draft",
+        options: [
+          { value: "draft", label: "پیش‌نویس (منتشر نشده)" },
+          { value: "published", label: "منتشر شده" },
+        ],
+      },
+      {
         key: "category",
         label: "دسته",
         type: "select",
         required: true,
         defaultValue: "housing",
-        options: [
-          { value: "housing", label: "مسکن" },
-          { value: "construction", label: "ساخت‌وساز" },
-          { value: "rental", label: "اجاره" },
-        ],
+        options: NEWS_CATEGORIES,
       },
       { key: "image", label: "مسیر تصویر", type: "text", required: true, max: 200, hint: "مثال: images/news/housing-news-4.webp" },
       { key: "alt", label: "متن جایگزین تصویر", type: "text", max: 120 },
       { key: "readingTime", label: "زمان مطالعه", type: "text", max: 60, hint: "مثال: زمان مطالعه: ۲ دقیقه" },
+      { key: "description", label: "خلاصه", type: "textarea", max: 300, hint: "نمایش در فهرست اخبار" },
+      {
+        key: "body",
+        label: "متن مقاله",
+        type: "textarea",
+        markdown: true,
+        max: 20000,
+        hint: "Markdown: # تیتر، ## زیرتیتر، **متن پررنگ**، - فهرست، [پیوند](https://...)",
+      },
     ],
   },
 ];

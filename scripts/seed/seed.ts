@@ -32,6 +32,8 @@ async function seed() {
     for (const record of records) {
       const sampleKey = `${prefix}-${record.id}`;
       const doc = normalizeAssets({ ...record, isSample: true, sampleKey });
+      // Dates in the JSON are strings; store them as Date so sorting works across seeded and admin records.
+      if (typeof doc.publishedAt === "string") doc.publishedAt = new Date(doc.publishedAt);
       // Replace, not merge: old fields from earlier seeds must not survive.
       await model.replaceOne({ sampleKey }, doc, { upsert: true });
     }

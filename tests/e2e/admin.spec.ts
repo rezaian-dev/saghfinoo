@@ -1,6 +1,6 @@
 // Admin flows through the real UI: sign in as a temporary admin, then edit, search, create and delete news.
 // Each test creates and deletes its own account; edited and created records are restored or removed in `finally`.
-import { test, expect, type BrowserContext } from "@playwright/test";
+import { test, expect, type APIRequestContext, type BrowserContext } from "@playwright/test";
 import mongoose from "mongoose";
 
 const PASSWORD = "Admin12345";
@@ -21,19 +21,22 @@ async function withDb<T>(fn: (db: mongoose.mongo.Db) => Promise<T>): Promise<T> 
   }
 }
 
+// Auth endpoints are rate-limited per IP; retry a 429 after a short back-off.
+async function postWithRetry(request: APIRequestContext, url: string, data: unknown, headers: Record<string, string>) {
+  for (let attempt = 0; ; attempt++) {
+    const res = await request.post(url, { headers, data });
+    if (res.status() !== 429 || attempt >= 8) return res;
+    await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
+  }
+}
+
 // Creates an account, promotes it to admin and signs in on the shared context.
 async function signInAdmin(context: BrowserContext, baseURL: string) {
   const phone = newPhone();
-  const signUp = await context.request.post(`${baseURL}/api/auth/sign-up/email`, {
-    headers: { origin: baseURL, "content-type": "application/json" },
-    data: { email: `${phone}@users.saghfinoo.invalid`, password: PASSWORD, name: "مدیر تست", username: phone, securityQuestion: "q", securityAnswer: "a" },
-  });
+  const signUp = await postWithRetry(context.request, `${baseURL}/api/auth/sign-up/email`, { email: `${phone}@users.saghfinoo.invalid`, password: PASSWORD, name: "مدیر تست", username: phone, securityQuestion: "q", securityAnswer: "a" }, { origin: baseURL, "content-type": "application/json" });
   expect(signUp.status()).toBe(200);
   await withDb((db) => db.collection("users").updateOne({ username: phone }, { $set: { role: "admin" } }));
-  const signIn = await context.request.post(`${baseURL}/api/auth/sign-in/username`, {
-    headers: { origin: baseURL, "content-type": "application/json" },
-    data: { username: phone, password: PASSWORD },
-  });
+  const signIn = await postWithRetry(context.request, `${baseURL}/api/auth/sign-in/username`, { username: phone, password: PASSWORD }, { origin: baseURL, "content-type": "application/json" });
   expect(signIn.status()).toBe(200);
 }
 
@@ -92,6 +95,38 @@ test("admin creates a news item and deletes it", async ({ page, context, baseURL
     await page.locator('button[aria-label^="حذف"]').filter({ visible: true }).first().click();
     await page.getByRole("alertdialog").getByRole("button", { name: "حذف", exact: true }).click();
     await expect(page.getByText(marker)).toHaveCount(0);
+  } finally {
+    await withDb((db) => db.collection("news_articles").deleteMany({ title: marker }));
+  }
+});
+
+test("admin publishes an article with a Markdown body and sees it on the public page", async ({ page, context, baseURL }) => {
+  await signInAdmin(context, baseURL!);
+  const marker = `مقاله تست ${Date.now()}`;
+
+  try {
+    await page.goto("/admin/news/new", { waitUntil: "load" });
+    await page.getByLabel(/عنوان خبر/).fill(marker);
+    await page.getByLabel(/وضعیت انتشار/).selectOption("published");
+    await page.locator("select[name=category]").selectOption("housing");
+    await page.getByLabel(/مسیر تصویر/).fill("images/news/housing-news-4.webp");
+    await page.getByLabel(/خلاصه/).fill("خلاصه مقاله تست");
+    await page.getByLabel(/متن مقاله/).fill("## بخش یک\n\nمتن **پررنگ** مقاله.\n\n- مورد اول\n- مورد دوم");
+    await expect(page.getByRole("heading", { name: "بخش یک", level: 3 })).toBeVisible();
+    await page.getByRole("button", { name: "ثبت", exact: true }).click();
+    await expect(page).toHaveURL(/\/admin\/news$/);
+
+    const saved = await withDb((db) => db.collection("news_articles").findOne({ title: marker }, { projection: { id: 1, status: 1, publishedAt: 1 } }));
+    expect(saved?.status).toBe("published");
+    expect(saved?.publishedAt).toBeTruthy();
+
+    await page.goto(`/news/${saved!.id}`, { waitUntil: "load" });
+    await expect(page.getByRole("heading", { name: marker, level: 1 })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "بخش یک", level: 3 })).toBeVisible();
+    await expect(page.locator("strong", { hasText: "پررنگ" })).toBeVisible();
+
+    await page.goto("/news", { waitUntil: "load" });
+    await expect(page.getByText(marker).first()).toBeVisible();
   } finally {
     await withDb((db) => db.collection("news_articles").deleteMany({ title: marker }));
   }
