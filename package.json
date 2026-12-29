@@ -10,7 +10,9 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "seed": "tsx scripts/seed/seed.ts",
-    "test:unit": "node --env-file=.env.local --import tsx --test tests/unit/*.test.ts"
+    "test:unit": "node --env-file=.env.local --import tsx --test tests/unit/*.test.ts",
+    "test:api": "node --env-file=.env.local --import tsx --test tests/api/*.test.ts",
+    "admin:promote": "node --env-file=.env.local --import tsx scripts/admin/promote-admin.ts"
   },
   "dependencies": {
     "@better-auth/mongo-adapter": "^1.7.32",

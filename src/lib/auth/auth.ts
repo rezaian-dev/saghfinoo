@@ -31,6 +31,8 @@ export const auth = betterAuth({
   user: {
     modelName: "users",
     additionalFields: {
+      // "user" by default; "admin" is set only by scripts/admin/promote-admin.ts.
+      role: { type: "string", required: false, input: false, defaultValue: "user" },
       securityQuestion: { type: "string", required: true, input: true },
       // Plain answer arrives on sign-up only; the hook below stores a hash and drops it.
       securityAnswer: { type: "string", required: true, input: true, returned: false },
