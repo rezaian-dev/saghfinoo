@@ -7,7 +7,7 @@ import { toast } from "react-toastify";
 import { createUserListing } from "@/lib/user/listing-actions";
 import { listingSchema, type ListingInput } from "@/lib/user/listing-schema";
 
-const inputClass = "h-11 w-full rounded-lg border border-gray-5 bg-white px-3 text-sm text-gray-12 outline-none focus:border-primary aria-[invalid=true]:border-shade-1";
+const inputClass = "h-11 w-full rounded-lg border border-gray-5 bg-white px-3 text-sm text-gray-12 outline-none focus:border-primary aria-invalid:border-shade-1";
 const PROPERTY = [{ value: "farm", label: "آپارتمان" }, { value: "villa", label: "ویلا" }, { value: "office", label: "دفتر کار" }, { value: "store", label: "مغازه" }];
 
 // Ad registration form with the same rules as the server action.

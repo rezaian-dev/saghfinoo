@@ -15,7 +15,7 @@ export default async function RealestatesPage() {
   await connectDB();
   const offices = (await RealestateCard.find({}, { _id: 0, __v: 0 }).sort({ id: 1 }).lean()) as unknown as Office[];
   return (
-    <main className="container flex flex-col gap-8 pb-16 pt-[93px]">
+    <main className="container flex flex-col gap-8 pb-16 pt-23.25">
       <div>
         <h1 className="text-2xl font-bold text-gray-12 md:text-[32px]">دفاتر املاک</h1>
         <p className="mt-1 text-sm text-primary">{toPersianDigits(offices.length)} دفتر</p>

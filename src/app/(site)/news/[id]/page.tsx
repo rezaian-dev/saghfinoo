@@ -44,7 +44,7 @@ export default async function NewsArticlePage({ params }: { params: Params }) {
   const src = article.image.startsWith("/") || article.image.startsWith("http") ? article.image : `/${article.image}`;
 
   return (
-    <main className="container pb-16 pt-[93px]">
+    <main className="container pb-16 pt-23.25">
       <article className="mx-auto flex max-w-3xl flex-col gap-6">
         <nav aria-label="مسیر صفحه" className="flex flex-wrap items-center gap-2 text-sm text-gray-8">
           <Link href="/news" className="hover:text-primary">اخبار</Link>

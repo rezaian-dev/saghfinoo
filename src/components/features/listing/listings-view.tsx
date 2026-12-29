@@ -37,7 +37,7 @@ export default async function ListingsView({ basePath, transactionType, heading,
   const query = `city=${encodeURIComponent(city)}${propertyType ? `&propertyType=${encodeURIComponent(propertyType)}` : ""}`;
 
   return (
-    <div className="container flex flex-col gap-6 pb-10 pt-[93px]">
+    <div className="container flex flex-col gap-6 pb-10 pt-23.25">
       <div className="flex flex-col gap-3 md:flex-row md:items-center">
         <div className="flex flex-wrap gap-2">
           {FILTER_CHIPS.map((chip) => (
@@ -53,10 +53,10 @@ export default async function ListingsView({ basePath, transactionType, heading,
         </div>
       </div>
 
-      <div className="mt-[57px]"><BuyMap /></div>
+      <div className="mt-14.25"><BuyMap /></div>
 
-      <section className="mt-[66px]">
-        <div className="mb-[16px] flex items-start justify-between gap-4">
+      <section className="mt-16.5">
+        <div className="mb-4 flex items-start justify-between gap-4">
           <div>
             <h1 className="text-2xl font-bold text-gray-12 md:text-[32px]">{heading}</h1>
             <p className="mt-1 text-sm text-primary">{toPersianDigits(total)} مورد یافت شد</p>
@@ -74,9 +74,9 @@ export default async function ListingsView({ basePath, transactionType, heading,
         )}
       </section>
 
-      <div className="mt-[49px]"><BuyOffices offices={offices} /></div>
-      <div className="mt-[91px]"><BuyRelatedLinks links={relatedLinks} /></div>
-      <div className="mt-[61px]"><BuyPagination basePath={basePath} page={pageNumber} pages={pages} query={query} /></div>
+      <div className="mt-12.25"><BuyOffices offices={offices} /></div>
+      <div className="mt-22.75"><BuyRelatedLinks links={relatedLinks} /></div>
+      <div className="mt-15.25"><BuyPagination basePath={basePath} page={pageNumber} pages={pages} query={query} /></div>
     </div>
   );
 }

@@ -9,7 +9,7 @@ export default async function ProfilePage() {
   const user = await getCurrentUser();
   if (!user) {
     return (
-      <main className="container flex max-w-xl flex-col gap-4 pb-16 pt-[93px]">
+      <main className="container flex max-w-xl flex-col gap-4 pb-16 pt-23.25">
         <h1 className="text-2xl font-bold text-gray-12">حساب کاربری</h1>
         <p className="text-gray-8">برای دیدن حساب کاربری ابتدا وارد سقفینو شوید.</p>
         <Link href="/" className="inline-flex h-11 w-fit items-center rounded-lg bg-primary px-6 text-sm text-white">بازگشت به صفحه اصلی</Link>
@@ -17,7 +17,7 @@ export default async function ProfilePage() {
     );
   }
   return (
-    <main className="container flex max-w-xl flex-col gap-6 pb-16 pt-[93px]">
+    <main className="container flex max-w-xl flex-col gap-6 pb-16 pt-23.25">
       <h1 className="text-2xl font-bold text-gray-12">حساب کاربری</h1>
       <dl className="rounded-xl border border-gray-4 bg-white p-5 shadow-border">
         <div className="flex justify-between border-b border-gray-4 py-3 text-sm"><dt className="text-gray-8">نام</dt><dd className="text-gray-12">{user.name}</dd></div>

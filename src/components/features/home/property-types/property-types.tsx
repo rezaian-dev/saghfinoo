@@ -11,7 +11,7 @@ const CARDS = [
 // Home section: property types with counters that animate on scroll.
 const PropertyTypes = memo(() => (
   <>
-    <h3 className="title leading-[45px]">در سقفینو دنبال چه نوع ملکی هستید</h3>
+    <h3 className="title leading-11.25">در سقفینو دنبال چه نوع ملکی هستید</h3>
     <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
       {CARDS.map((item) => (
         <PropertyTypeCard key={item.id} {...item} />

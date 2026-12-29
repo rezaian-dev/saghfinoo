@@ -8,7 +8,7 @@ import { sendContactMessage } from "@/lib/contact/actions";
 import { contactSchema } from "@/lib/contact/schema";
 
 type Values = { name: string; phone: string; message: string };
-const inputClass = "h-11 w-full rounded-lg border border-gray-5 bg-white px-3 text-sm text-gray-12 outline-none focus:border-primary aria-[invalid=true]:border-shade-1";
+const inputClass = "h-11 w-full rounded-lg border border-gray-5 bg-white px-3 text-sm text-gray-12 outline-none focus:border-primary aria-invalid:border-shade-1";
 
 // Contact form with the same rules as the server action.
 export default function ContactForm() {
@@ -38,7 +38,7 @@ export default function ContactForm() {
         {errors.phone && <span className="text-xs text-shade-1">{errors.phone.message}</span>}
       </label>
       <label className="grid gap-1.5 text-sm text-gray-12">پیام
-        <textarea rows={5} className="w-full rounded-lg border border-gray-5 bg-white px-3 py-2 text-sm text-gray-12 outline-none focus:border-primary aria-[invalid=true]:border-shade-1" aria-invalid={Boolean(errors.message)} {...register("message")} />
+        <textarea rows={5} className="w-full rounded-lg border border-gray-5 bg-white px-3 py-2 text-sm text-gray-12 outline-none focus:border-primary aria-invalid:border-shade-1" aria-invalid={Boolean(errors.message)} {...register("message")} />
         {errors.message && <span className="text-xs text-shade-1">{errors.message.message}</span>}
       </label>
       {errors.root?.message && <p role="alert" className="rounded-lg bg-tint-1 px-4 py-3 text-sm text-shade-1">{errors.root.message}</p>}

@@ -18,7 +18,7 @@ const formatNumber = (num: number) => num.toLocaleString("fa-IR").replace(/٬/g,
 export default function PropertyTypeCard({ img, alt, price, caption }: HousingScoutBoxProps) {
   return (
     <Card className="gap-0 overflow-hidden rounded-xl border-gray-4 py-0 shadow-border">
-      <div className="relative h-[239px] w-full">
+      <div className="relative h-59.75 w-full">
         <Image src={img} alt={alt} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover" />
       </div>
       <CardContent className="flex flex-col items-center gap-1 px-4 py-6 text-center">

@@ -12,14 +12,14 @@ export const metadata: Metadata = { title: "آگهی‌های ذخیره‌شد�
 // Listings the signed-in user saved, most recently saved first.
 export default async function SavedAdsPage() {
   const user = await getCurrentUser();
-  if (!user) return <main className="container pb-16 pt-[93px] text-gray-8">برای دیدن آگهی‌های ذخیره‌شده ابتدا وارد شوید.</main>;
+  if (!user) return <main className="container pb-16 pt-23.25 text-gray-8">برای دیدن آگهی‌های ذخیره‌شده ابتدا وارد شوید.</main>;
   const ids = await savedListingIds(user.id);
   await connectDB();
   const docs = ids.length ? await Listing.find({ id: { $in: ids } }, { _id: 0, __v: 0 }).lean() : [];
   const items = JSON.parse(JSON.stringify(docs)) as ListingItem[];
   const ordered = ids.map((id) => items.find((i) => i.id === id)).filter((i): i is ListingItem => Boolean(i));
   return (
-    <main className="container flex flex-col gap-6 pb-16 pt-[93px]">
+    <main className="container flex flex-col gap-6 pb-16 pt-23.25">
       <div>
         <h1 className="text-2xl font-bold text-gray-12 md:text-[32px]">آگهی‌های ذخیره‌شده</h1>
         <p className="mt-1 text-sm text-primary">{toPersianDigits(ordered.length)} آگهی</p>

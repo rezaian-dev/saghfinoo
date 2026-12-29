@@ -55,7 +55,7 @@ export default function AdminTable({ resource, rows, page, pages, query, sort, d
             {rows.map((row) => (
               <tr key={String(row._id ?? row.id)} className="border-t border-gray-4 text-gray-12 transition-colors hover:bg-gray-2">
                 <td className="px-4 py-3 text-gray-9">{toPersianDigits(row.id)}</td>
-                <td className="max-w-[360px] px-4 py-3 font-medium"><span className="line-clamp-1">{label(row)}</span></td>
+                <td className="max-w-90 px-4 py-3 font-medium"><span className="line-clamp-1">{label(row)}</span></td>
                 <td className="px-4 py-3 text-gray-9">{text(row[resource.secondaryKey])}</td>
                 <td className="px-4 py-3">
                   <span className={row.isSample ? "rounded-md bg-gray-3 px-2 py-1 text-xs text-gray-9" : "rounded-md bg-tint-1 px-2 py-1 text-xs text-primary"}>

@@ -59,7 +59,7 @@ export default async function ListingDetailPage({ params }: { params: Params }) 
   const title = `${PROPERTY_LABELS[item.propertyType] ?? "ملک"} ${TRANSACTION_LABELS[item.transactionType ?? "buy"]} در ${item.labelCity}`;
 
   return (
-    <main className="container flex flex-col gap-8 pb-16 pt-[93px]">
+    <main className="container flex flex-col gap-8 pb-16 pt-23.25">
       <nav aria-label="مسیر صفحه" className="flex flex-wrap items-center gap-2 text-sm text-gray-8">
         <Link href={isRent ? "/rent" : "/buy"} className="hover:text-primary">{isRent ? "اجاره" : "خرید"} ملک</Link>
         <span aria-hidden>/</span>
@@ -79,7 +79,7 @@ export default async function ListingDetailPage({ params }: { params: Params }) 
 
       <section aria-label="تصاویر آگهی" className="grid grid-cols-1 gap-3 md:grid-cols-3">
         {item.images.slice(0, 6).map((img, i) => (
-          <div key={img.id} className={`relative h-[220px] overflow-hidden rounded-xl bg-gray-2 ${i === 0 ? "md:col-span-2 md:h-[360px]" : ""}`}>
+          <div key={img.id} className={`relative h-55 overflow-hidden rounded-xl bg-gray-2 ${i === 0 ? "md:col-span-2 md:h-90" : ""}`}>
             <Image src={imageSrc(img.img)} alt={img.alt || title} fill priority={i === 0} sizes="(min-width: 768px) 66vw, 100vw" className="object-cover" />
           </div>
         ))}

@@ -14,7 +14,7 @@ type Values = Record<string, string | number | boolean | undefined>;
 type Props = { resource: Resource; mode: "create" } | { resource: Resource; mode: "edit"; id: number };
 type Ctx = Props & { cities: { slug: string; name: string; province?: string }[]; defaults: Values };
 
-const inputClass = "h-11 w-full rounded-lg border border-gray-5 bg-white px-3 text-sm text-gray-12 outline-none transition-colors focus:border-primary aria-[invalid=true]:border-shade-1";
+const inputClass = "h-11 w-full rounded-lg border border-gray-5 bg-white px-3 text-sm text-gray-12 outline-none transition-colors focus:border-primary aria-invalid:border-shade-1";
 
 // Reads one field through useWatch (safe with React Compiler) and shows its preview.
 function MarkdownField({ control, name }: { control: Control<Values>; name: string }) {

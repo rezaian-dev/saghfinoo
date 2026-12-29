@@ -93,7 +93,7 @@ const Hero = ({ cities }: { cities: City[] }) => {
     <>
       {/* 📝 Animated header title */}
       <div className="header-content">
-        <h1 className="header-content__title text-[32px] leading-[44px] font-bold text-white md:text-[54px] md:leading-[65px]">
+        <h1 className="header-content__title text-[32px] leading-11 font-bold text-white md:text-[54px] md:leading-16.25">
           <TypeAnimation
             sequence={[
               'سقفینو؛ سقفی برای همه', 2000,
@@ -109,13 +109,13 @@ const Hero = ({ cities }: { cities: City[] }) => {
             cursor={true}
           />
         </h1>
-        <h3 className="header-content__subtitle text-lg leading-8 font-medium text-white md:text-[32px] md:leading-[45px]">
+        <h3 className="header-content__subtitle text-lg leading-8 font-medium text-white md:text-[32px] md:leading-11.25">
           آسانی و سرعت در پیدا کردن یک سقف تازه را در سقفینو تجربه کنید
         </h3>
       </div>
 
       {/* 🔍 Search card: listing type tabs and city search */}
-      <div className="mx-auto mt-[72px] w-full max-w-[816px] overflow-hidden rounded-xl border border-gray-7 bg-white shadow-border">
+      <div className="mx-auto mt-18 w-full max-w-204 overflow-hidden rounded-xl border border-gray-7 bg-white shadow-border">
         <Tabs value={listingType} onValueChange={(v) => toggleListingType(v as ListingType)}>
           <TabsList className="grid h-auto w-full grid-cols-2 rounded-none bg-transparent p-0">
             {/* Rent first: it sits on the right in RTL, as in the design */}

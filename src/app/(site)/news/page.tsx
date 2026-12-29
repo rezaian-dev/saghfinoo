@@ -34,7 +34,7 @@ export default async function NewsPage({ searchParams }: { searchParams: SearchP
   };
 
   return (
-    <main className="container flex flex-col gap-8 pb-16 pt-[93px]">
+    <main className="container flex flex-col gap-8 pb-16 pt-23.25">
       <div>
         <h1 className="text-2xl font-bold text-gray-12 md:text-[32px]">اخبار</h1>
         <p className="mt-1 text-sm text-primary">{toPersianDigits(total)} خبر</p>

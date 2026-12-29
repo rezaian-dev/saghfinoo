@@ -14,7 +14,7 @@ export default function ListingCard({ item }: { item: ListingItem }) {
   return (
     <Card className="gap-0 overflow-hidden rounded-xl border-gray-4 py-0 shadow-border">
       <Link href={`/realestate/${item.id}`} className="block">
-        <div className="relative h-[180px] w-full bg-gray-2">
+        <div className="relative h-45 w-full bg-gray-2">
           {cover && <Image src={imageSrc(cover.img)} alt={cover.alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />}
           {item.releaseTime && (
             <span className="absolute start-3 top-3 rounded-md bg-gray-11/70 px-2 py-1 text-xs text-white">{item.releaseTime}</span>

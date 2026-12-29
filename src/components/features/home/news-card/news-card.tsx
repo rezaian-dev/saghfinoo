@@ -17,7 +17,7 @@ export default function NewsCard({ caption, img, alt, link }: HousingNewsBoxProp
   return (
     <Card className="gap-0 overflow-hidden rounded-xl border-gray-4 py-0 shadow-border">
       <Link href={link} className="block">
-        <div className="relative h-[270px] w-full">
+        <div className="relative h-67.5 w-full">
           <Image src={toSrc(img)} alt={alt} fill sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
         </div>
         <CardContent className="p-4">

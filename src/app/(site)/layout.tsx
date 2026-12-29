@@ -8,7 +8,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
   const [desktopMenu, mobileMenu] = await Promise.all([getSiteContent("menu_desktop"), getSiteContent("menu_mobile")]);
   return (
     <>
-      <div className="container mt-[58px] pt-7 md:mt-0 md:pt-10">
+      <div className="container mt-14.5 pt-7 md:mt-0 md:pt-10">
         <Header desktopMenu={desktopMenu} mobileMenu={mobileMenu} />
       </div>
       <main className="pb-16">{children}</main>

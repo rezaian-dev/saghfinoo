@@ -12,12 +12,12 @@ const imageSrc = (path: string) => `/${path.slice(path.indexOf("images/"))}`;
 // Real-estate office cards from the database (first four Tehran offices).
 export default function BuyOffices({ offices }: { offices: OfficeCard[] }) {
   return (
-    <section className="relative rounded-xl bg-gray-2 px-4 py-8 md:px-10 md:py-[50px]">
+    <section className="relative rounded-xl bg-gray-2 px-4 py-8 md:px-10 md:py-12.5">
       <h2 className="mb-6 text-right text-xl font-bold text-gray-12 md:text-[28px]">دفاتر املاک مرتبط</h2>
       <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-4">
         {offices.slice(0, 4).map((office) => (
           <Card key={String(office.id)} className="gap-3 rounded-xl border-gray-4 p-5 text-center shadow-border">
-            <div className="relative mx-auto h-[70px] w-[100px]">
+            <div className="relative mx-auto h-17.5 w-25">
               {office.image ? (
                 <Image src={imageSrc(office.image)} alt={office.alt ?? office.title} fill sizes="100px" className="object-contain" />
               ) : (
@@ -26,7 +26,7 @@ export default function BuyOffices({ offices }: { offices: OfficeCard[] }) {
             </div>
             <p className="flex items-center justify-center gap-1 font-bold text-gray-12">
               {office.title}
-              {office.tikBlue && <BadgeCheck className="size-4 text-blue-9" aria-label="تأیید شده" />}
+              {office.tikBlue && <BadgeCheck className="size-4 text-info" aria-label="تأیید شده" />}
             </p>
             <p className="text-sm text-gray-12">{office.location}</p>
             <p className="flex items-center justify-center gap-1 text-xs text-gray-8">

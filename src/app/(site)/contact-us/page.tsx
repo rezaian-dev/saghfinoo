@@ -10,7 +10,7 @@ export default async function ContactPage() {
   const options = await getSiteContent("contact_options");
   const icon = (text: string) => (text.includes("تلفن") ? Phone : Send);
   return (
-    <main className="container grid gap-10 pb-16 pt-[93px] lg:grid-cols-[1fr_1.2fr]">
+    <main className="container grid gap-10 pb-16 pt-23.25 lg:grid-cols-[1fr_1.2fr]">
       <section className="flex flex-col gap-6">
         <h1 className="text-2xl font-bold text-gray-12 md:text-[32px]">تماس با ما</h1>
         <p className="leading-8 text-gray-8">برای پرسش درباره آگهی، ثبت دفتر یا مشاوره، از راه‌های زیر یا فرم کنار صفحه با تیم سقفینو در ارتباط باشید.</p>

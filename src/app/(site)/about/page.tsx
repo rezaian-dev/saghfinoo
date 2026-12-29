@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "درباره ما | سقفینو" };
 // About page: what Saghfinoo offers and where to go next.
 export default function AboutPage() {
   return (
-    <main className="container flex max-w-3xl flex-col gap-6 pb-16 pt-[93px]">
+    <main className="container flex max-w-3xl flex-col gap-6 pb-16 pt-23.25">
       <h1 className="text-2xl font-bold text-gray-12 md:text-[32px]">درباره سقفینو</h1>
       <p className="leading-8 text-gray-11">سقفینو یک پلتفرم املاک است که خریداران، مستأجران، مالکان و مشاوران را کنار هم می‌گذارد. آگهی‌های خرید و اجاره را جست‌وجو کنید، با مشاوران و دفاتر معتبر آشنا شوید و آخرین اخبار بازار مسکن را دنبال کنید.</p>
       <p className="leading-8 text-gray-11">برای آگهی جدید یا پرسش، از <Link href="/contact-us" className="text-primary underline underline-offset-4">صفحه تماس</Link> با ما در ارتباط باشید.</p>

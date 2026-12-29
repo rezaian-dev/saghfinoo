@@ -12,11 +12,11 @@ export const metadata: Metadata = { title: "آگهی‌های من | سقفین�
 // Listings registered by the signed-in user, newest first.
 export default async function MyAdsPage() {
   const user = await getCurrentUser();
-  if (!user) return <main className="container pb-16 pt-[93px] text-gray-8">برای دیدن آگهی‌های خود ابتدا وارد شوید.</main>;
+  if (!user) return <main className="container pb-16 pt-23.25 text-gray-8">برای دیدن آگهی‌های خود ابتدا وارد شوید.</main>;
   await connectDB();
   const items = JSON.parse(JSON.stringify(await Listing.find({ ownerId: user.id }, { _id: 0, __v: 0, ownerId: 0 }).sort({ id: -1 }).lean())) as ListingItem[];
   return (
-    <main className="container flex flex-col gap-6 pb-16 pt-[93px]">
+    <main className="container flex flex-col gap-6 pb-16 pt-23.25">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-12 md:text-[32px]">آگهی‌های من</h1>

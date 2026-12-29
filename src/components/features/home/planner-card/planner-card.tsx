@@ -33,7 +33,7 @@ export default function PlannerCard({ title, caption, img, alt, btnContent, link
 
   return (
     <Card className="gap-6 rounded-xl border-gray-4 py-0 shadow-border">
-      <div className="relative h-[258px] w-full overflow-hidden rounded-t-xl">
+      <div className="relative h-64.5 w-full overflow-hidden rounded-t-xl">
         <Image src={img} alt={alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
       </div>
 

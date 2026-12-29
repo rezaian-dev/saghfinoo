@@ -76,10 +76,10 @@ export default function Header({ desktopMenu, mobileMenu }: { desktopMenu: MenuI
   return (
     <>
       {/* 🖥️ Desktop bar */}
-      <div className="hidden h-[115px] items-center justify-between rounded-2xl bg-white px-9 shadow-md md:flex">
+      <div className="hidden h-28.75 items-center justify-between rounded-2xl bg-white px-9 shadow-md md:flex">
         <nav className="flex min-w-0 items-center gap-12">
           <Link href="/" aria-label="صفحه اصلی">
-            <Image src="/images/logos/Logo.png" alt="سقفینو" width={131} height={63} className="h-auto w-[131px]" priority />
+            <Image src="/images/logos/Logo.png" alt="سقفینو" width={131} height={63} className="h-auto w-32.75" priority />
           </Link>
           <ul className="flex items-center gap-7 whitespace-nowrap">
             {desktopMenu.map(({ id, name, path }) => (
@@ -120,14 +120,14 @@ export default function Header({ desktopMenu, mobileMenu }: { desktopMenu: MenuI
       </div>
 
       {/* 📱 Mobile bar */}
-      <div className="flex h-[58px] items-center justify-between rounded-2xl bg-white px-4 shadow-md md:hidden">
+      <div className="flex h-14.5 items-center justify-between rounded-2xl bg-white px-4 shadow-md md:hidden">
         <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
           <SheetTrigger asChild>
             <Button variant="ghost" size="icon" aria-label="باز کردن منو">
               <Menu className="size-6 text-gray-11" />
             </Button>
           </SheetTrigger>
-          <SheetContent side="right" className="w-[280px] gap-0 p-0">
+          <SheetContent side="right" className="w-70 gap-0 p-0">
             <SheetHeader className="p-4">
               <SheetTitle className="sr-only">منوی سقفینو</SheetTitle>
               <SheetDescription className="sr-only">دسترسی به بخش‌های سایت</SheetDescription>
@@ -220,7 +220,7 @@ export default function Header({ desktopMenu, mobileMenu }: { desktopMenu: MenuI
         </Sheet>
 
         <Link href="/" aria-label="صفحه اصلی">
-          <Image src="/images/logos/Logo.png" alt="سقفینو" width={73} height={35} className="h-auto w-[73px]" priority />
+          <Image src="/images/logos/Logo.png" alt="سقفینو" width={73} height={35} className="h-auto w-18.25" priority />
         </Link>
 
         <Button size="sm" className="rounded-lg bg-primary text-white hover:bg-shade-3" onClick={handleRegister}>

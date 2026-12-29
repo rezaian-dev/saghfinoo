@@ -19,7 +19,7 @@ export default function News() {
 
   return (
     <>
-      <h3 className="mb-8 text-2xl font-bold leading-[45px] text-gray-12 md:text-[32px]">آخرین اخبار املاک را از سقفینو دنبال کنید</h3>
+      <h3 className="mb-8 text-2xl font-bold leading-11.25 text-gray-12 md:text-[32px]">آخرین اخبار املاک را از سقفینو دنبال کنید</h3>
 
       <Carousel opts={{ align: "start", direction: "rtl" }} className="relative">
         <CarouselContent className="-ms-4">
