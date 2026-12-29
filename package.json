@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "seed": "tsx scripts/seed/seed.ts"
+    "seed": "tsx scripts/seed/seed.ts",
+    "test:unit": "node --env-file=.env.local --import tsx --test tests/unit/*.test.ts"
   },
   "dependencies": {
     "@better-auth/mongo-adapter": "^1.7.32",
