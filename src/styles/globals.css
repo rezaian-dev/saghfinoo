@@ -5,6 +5,12 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+@font-face { font-family: shabnam; src: url("../assets/fonts/shabnam/shabnam-thin.woff2") format("woff2"); font-weight: 100; font-style: normal; font-display: swap; }
+@font-face { font-family: shabnam; src: url("../assets/fonts/shabnam/shabnam-light.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: shabnam; src: url("../assets/fonts/shabnam/shabnam-regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: shabnam; src: url("../assets/fonts/shabnam/shabnam-medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: shabnam; src: url("../assets/fonts/shabnam/shabnam-bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
 @custom-variant child (& > *);
 @custom-variant child-hover (& *:hover);
 

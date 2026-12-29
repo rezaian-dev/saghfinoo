@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import dynamic from "next/dynamic";
+import { lazy, Suspense, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
@@ -28,8 +27,8 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-// Login modal and its form code load only when opened.
-const AuthModal = dynamic(() => import("@/components/features/auth/auth-modal/auth-modal"), { ssr: false });
+// Login modal and its form code load only when opened (React.lazy avoids Next.js preloading them on every page).
+const AuthModal = lazy(() => import("@/components/features/auth/auth-modal/auth-modal"));
 import { useAppStore } from "@/stores/app-store";
 import { notifyError } from "@/lib/toast";
 import { cn } from "@/lib/utils";
@@ -230,7 +229,11 @@ export default function Header({ desktopMenu, mobileMenu }: { desktopMenu: MenuI
         </Button>
       </div>
 
-      {(authOpen.main || authOpen.mobile) && <AuthModal modalState={authOpen} setIsOpenModal={setAuthOpen} />}
+      {(authOpen.main || authOpen.mobile) && (
+        <Suspense fallback={null}>
+          <AuthModal modalState={authOpen} setIsOpenModal={setAuthOpen} />
+        </Suspense>
+      )}
     </>
   );
 }

@@ -12,24 +12,35 @@ export default function BuyMap() {
   useEffect(() => {
     let map: { remove: () => void } | undefined;
     let cancelled = false;
-    // Load Leaflet only in the browser.
-    import("leaflet").then((L) => {
-      if (cancelled || !ref.current) return;
-      const instance = L.map(ref.current, { zoomControl: true }).setView(TEHRAN, 12);
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-      }).addTo(instance);
-      const pin = L.divIcon({
-        className: "",
-        html: '<span style="display:block;width:28px;height:28px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#d32f2f;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)"></span>',
-        iconSize: [28, 28],
-        iconAnchor: [14, 28],
-      });
-      L.marker(TEHRAN, { icon: pin }).addTo(instance);
-      map = instance;
-    });
+    const el = ref.current;
+    if (!el) return;
+    // Load Leaflet only when the map is about to scroll into view.
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0].isIntersecting) return;
+        observer.disconnect();
+        void import("leaflet").then((L) => {
+          if (cancelled || !ref.current) return;
+          const instance = L.map(ref.current, { zoomControl: true }).setView(TEHRAN, 12);
+          L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+          }).addTo(instance);
+          const pin = L.divIcon({
+            className: "",
+            html: '<span style="display:block;width:28px;height:28px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#d32f2f;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)"></span>',
+            iconSize: [28, 28],
+            iconAnchor: [14, 28],
+          });
+          L.marker(TEHRAN, { icon: pin }).addTo(instance);
+          map = instance;
+        });
+      },
+      { rootMargin: "400px" },
+    );
+    observer.observe(el);
     return () => {
       cancelled = true;
+      observer.disconnect();
       map?.remove();
     };
   }, []);
