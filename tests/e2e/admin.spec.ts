@@ -63,7 +63,7 @@ test.afterAll(async () => {
 
 test("admin edits a news title and finds it by search", async ({ page, context, baseURL }) => {
   await signInAdmin(context, baseURL!);
-  const original = await withDb((db) => db.collection("news_articles").findOne({ id: 1 }, { projection: { title: 1 } }));
+  const original = await withDb((db) => db.collection("news_articles").findOne({ id: 8 }, { projection: { title: 1 } }));
   expect(original).not.toBeNull();
   const marker = `تست ویرایش ${Date.now()}`;
 
@@ -71,7 +71,7 @@ test("admin edits a news title and finds it by search", async ({ page, context, 
     await page.goto("/admin", { waitUntil: "load" });
     await expect(page.getByRole("heading", { name: "داشبورد" })).toBeVisible();
 
-    await page.goto("/admin/news/1", { waitUntil: "load" });
+    await page.goto("/admin/news/8", { waitUntil: "load" });
     await page.getByLabel(/عنوان خبر/).fill(marker);
     await page.getByRole("button", { name: "ذخیره تغییرات" }).click();
     await expect(page).toHaveURL(/\/admin\/news$/);
@@ -81,7 +81,7 @@ test("admin edits a news title and finds it by search", async ({ page, context, 
     await expect(page.getByRole("link", { name: /ویرایش/ }).first()).toBeVisible();
     await expect(page.getByText(marker).first()).toBeVisible();
   } finally {
-    await withDb((db) => db.collection("news_articles").updateOne({ id: 1 }, { $set: { title: original!.title } }));
+    await withDb((db) => db.collection("news_articles").updateOne({ id: 8 }, { $set: { title: original!.title } }));
   }
 });
 

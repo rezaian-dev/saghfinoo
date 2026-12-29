@@ -85,20 +85,21 @@ test("pages past the end return no items", async () => {
 for (const [path, sample] of [
   ["/api/listings/1", "listing"],
   ["/api/agents/1", "agent"],
-  ["/api/news/1", "news"],
+  ["/api/news/8", "news"],
   ["/api/realestate-cards/1", "card"],
 ] as const) {
+  const id = Number(path.split("/").pop());
   test(`${path} returns one item with its numeric id`, async () => {
     const { status, body } = await getJson(path);
     assert.equal(status, 200, sample);
-    assert.equal((body as { item: { id: number } }).item.id, 1);
+    assert.equal((body as { item: { id: number } }).item.id, id);
   });
 
   test(`${path} returns 400 for a non-integer id and 404 for a missing one`, async () => {
-    assert.equal((await getJson(path.replace(/\/1$/, "/1.5"))).status, 400);
-    assert.equal((await getJson(path.replace(/\/1$/, "/abc"))).status, 400);
-    assert.equal((await getJson(path.replace(/\/1$/, "/999999"))).status, 404);
-    assert.equal((await getJson(path.replace(/\/1$/, "/0"))).status, 404);
+    assert.equal((await getJson(path.replace(/\/\d+$/, "/1.5"))).status, 400);
+    assert.equal((await getJson(path.replace(/\/\d+$/, "/abc"))).status, 400);
+    assert.equal((await getJson(path.replace(/\/\d+$/, "/999999"))).status, 404);
+    assert.equal((await getJson(path.replace(/\/\d+$/, "/0"))).status, 404);
   });
 }
 

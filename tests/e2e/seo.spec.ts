@@ -1,12 +1,12 @@
 // SEO contract: canonical URLs and redirects, one h1 per page, metadata, structured data, robots and sitemap.
 import { test, expect } from "@playwright/test";
 
-const PUBLIC_ROUTES = ["/", "/buy", "/buy/tehran", "/rent", "/rent/tehran", "/news", "/news/1-damavand-illegal-construction", "/realestates", "/realators", "/about", "/contact-us"];
+const PUBLIC_ROUTES = ["/", "/buy", "/buy/tehran", "/rent", "/rent/tehran", "/news", "/news/8-rental-inflation-small-cities", "/realestates", "/realators", "/about", "/contact-us"];
 
 test("old numeric and query URLs permanently redirect to canonical URLs", async ({ request, baseURL }) => {
-  const news = await request.get(`${baseURL}/news/1`, { maxRedirects: 0 });
+  const news = await request.get(`${baseURL}/news/8`, { maxRedirects: 0 });
   expect(news.status()).toBe(308);
-  expect(news.headers()["location"]).toMatch(/\/news\/1-damavand-illegal-construction$/);
+  expect(news.headers()["location"]).toMatch(/\/news\/8-rental-inflation-small-cities$/);
 
   const city = await request.get(`${baseURL}/buy?city=tehran&page=2`, { maxRedirects: 0 });
   expect(city.status()).toBe(308);
@@ -58,7 +58,7 @@ test("private account pages are noindex", async ({ page }) => {
 });
 
 test("news article exposes NewsArticle and breadcrumb structured data", async ({ page }) => {
-  await page.goto("/news/1-damavand-illegal-construction", { waitUntil: "load" });
+  await page.goto("/news/8-rental-inflation-small-cities", { waitUntil: "load" });
   const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
   const types = blocks.map((b) => JSON.parse(b)["@type"]);
   expect(types).toEqual(expect.arrayContaining(["NewsArticle", "BreadcrumbList"]));
@@ -73,7 +73,7 @@ test("robots.txt blocks private areas and points to the sitemap; sitemap lists c
   const sitemap = await request.get(`${baseURL}/sitemap.xml`);
   expect(sitemap.status()).toBe(200);
   const body = await sitemap.text();
-  expect(body).toContain("/news/1-damavand-illegal-construction");
+  expect(body).toContain("/news/8-rental-inflation-small-cities");
   expect(body).toContain("/buy/tehran");
   expect(body).not.toMatch(/\/news\/\d+<\/loc>/);
 });
