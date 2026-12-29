@@ -1,14 +1,29 @@
-// Admin resources: which collections exist and which fields an admin may edit. Client-safe.
-export type FieldType = "text" | "number";
-export type ResourceField = { key: string; label: string; type: FieldType; required?: boolean; max?: number };
+// Admin resources: collections, editable fields (create and edit), list columns and sort keys. Client-safe.
+export type Table = "listings" | "agents" | "realestate-cards" | "news";
+export type FieldType = "text" | "number" | "select" | "boolean" | "city";
+export type ResourceField = {
+  key: string;
+  label: string;
+  type: FieldType;
+  required?: boolean;
+  max?: number;
+  options?: readonly { value: string; label: string }[];
+  defaultValue?: string | number | boolean;
+  hint?: string;
+};
 export type Resource = {
-  table: "listings" | "agents" | "realestate-cards" | "news";
+  table: Table;
   title: string;
   singular: string;
-  titleKey: string; // main label shown in lists
+  titleKey: string;
+  secondaryKey: string;
+  secondaryLabel: string;
   searchKeys: string[];
+  hasCity: boolean;
   fields: ResourceField[];
 };
+
+const CITY: ResourceField = { key: "city", label: "شهر", type: "city", required: true };
 
 export const RESOURCES: Resource[] = [
   {
@@ -16,11 +31,40 @@ export const RESOURCES: Resource[] = [
     title: "آگهی‌ها",
     singular: "آگهی",
     titleKey: "address",
-    searchKeys: ["address", "city", "neighborhood"],
+    secondaryKey: "city",
+    secondaryLabel: "شهر",
+    searchKeys: ["address", "city", "neighborhood", "shortLocation"],
+    hasCity: true,
     fields: [
       { key: "address", label: "نشانی", type: "text", required: true, max: 200 },
-      { key: "city", label: "شهر (کد)", type: "text", required: true, max: 40 },
+      { key: "shortLocation", label: "موقعیت کوتاه", type: "text", max: 200, hint: "مثال: ۴۰۵ متر، محدوده ولیعصر" },
+      CITY,
+      { key: "size", label: "متراژ (متر)", type: "number", required: true },
       { key: "price", label: "قیمت (تومان)", type: "number" },
+      {
+        key: "propertyType",
+        label: "نوع ملک",
+        type: "select",
+        required: true,
+        defaultValue: "farm",
+        options: [
+          { value: "farm", label: "آپارتمان" },
+          { value: "villa", label: "ویلا" },
+          { value: "office", label: "دفتر کار" },
+          { value: "store", label: "مغازه" },
+        ],
+      },
+      {
+        key: "transactionType",
+        label: "نوع معامله",
+        type: "select",
+        required: true,
+        defaultValue: "buy",
+        options: [
+          { value: "buy", label: "خرید" },
+          { value: "rent", label: "اجاره" },
+        ],
+      },
     ],
   },
   {
@@ -28,11 +72,16 @@ export const RESOURCES: Resource[] = [
     title: "مشاوران",
     singular: "مشاور",
     titleKey: "name",
+    secondaryKey: "agency",
+    secondaryLabel: "دفتر",
     searchKeys: ["name", "agency", "city"],
+    hasCity: true,
     fields: [
       { key: "name", label: "نام", type: "text", required: true, max: 80 },
       { key: "agency", label: "نام دفتر", type: "text", max: 120 },
-      { key: "ratingText", label: "امتیاز (متن)", type: "text", max: 60 },
+      CITY,
+      { key: "ratingText", label: "امتیاز (متن)", type: "text", max: 60, hint: "مثال: امتیاز ۴ از ۵" },
+      { key: "isFemale", label: "مشاور خانم", type: "boolean", defaultValue: false },
     ],
   },
   {
@@ -40,12 +89,18 @@ export const RESOURCES: Resource[] = [
     title: "دفاتر املاک",
     singular: "دفتر املاک",
     titleKey: "title",
+    secondaryKey: "location",
+    secondaryLabel: "نشانی",
     searchKeys: ["title", "location", "city"],
+    hasCity: true,
     fields: [
       { key: "title", label: "عنوان", type: "text", required: true, max: 120 },
       { key: "location", label: "نشانی", type: "text", max: 200 },
+      CITY,
+      { key: "popularity", label: "میزان رضایتمندی (متن)", type: "text", max: 60, hint: "مثال: ۴ از ۵" },
       { key: "activeAd", label: "آگهی‌های فعال (متن)", type: "text", max: 60 },
       { key: "comment", label: "نظرات (متن)", type: "text", max: 60 },
+      { key: "tikBlue", label: "نشان تأیید", type: "boolean", defaultValue: false },
     ],
   },
   {
@@ -53,13 +108,30 @@ export const RESOURCES: Resource[] = [
     title: "اخبار",
     singular: "خبر",
     titleKey: "title",
+    secondaryKey: "category",
+    secondaryLabel: "دسته",
     searchKeys: ["title", "category"],
+    hasCity: false,
     fields: [
       { key: "title", label: "عنوان خبر", type: "text", required: true, max: 200 },
-      { key: "category", label: "دسته", type: "text", max: 60 },
-      { key: "readingTime", label: "زمان مطالعه", type: "text", max: 40 },
+      {
+        key: "category",
+        label: "دسته",
+        type: "select",
+        required: true,
+        defaultValue: "housing",
+        options: [
+          { value: "housing", label: "مسکن" },
+          { value: "construction", label: "ساخت‌وساز" },
+          { value: "rental", label: "اجاره" },
+        ],
+      },
+      { key: "image", label: "مسیر تصویر", type: "text", required: true, max: 200, hint: "مثال: images/news/housing-news-4.webp" },
+      { key: "alt", label: "متن جایگزین تصویر", type: "text", max: 120 },
+      { key: "readingTime", label: "زمان مطالعه", type: "text", max: 60, hint: "مثال: زمان مطالعه: ۲ دقیقه" },
     ],
   },
 ];
 
-export const RESOURCE_BY_TABLE = Object.fromEntries(RESOURCES.map((r) => [r.table, r])) as Record<Resource["table"], Resource>;
+export const RESOURCE_BY_TABLE = Object.fromEntries(RESOURCES.map((r) => [r.table, r])) as Record<Table, Resource>;
+export const TABLES = RESOURCES.map((r) => r.table) as Table[];

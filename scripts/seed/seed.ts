@@ -32,7 +32,8 @@ async function seed() {
     for (const record of records) {
       const sampleKey = `${prefix}-${record.id}`;
       const doc = normalizeAssets({ ...record, isSample: true, sampleKey });
-      await model.updateOne({ sampleKey }, { $set: doc }, { upsert: true });
+      // Replace, not merge: old fields from earlier seeds must not survive.
+      await model.replaceOne({ sampleKey }, doc, { upsert: true });
     }
     total += records.length;
     console.log(`[seed] ${model.collection.collectionName}: ${records.length} samples`);

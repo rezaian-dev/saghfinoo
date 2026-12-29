@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/carousel";
 import { useCatalog } from "@/lib/api/catalog";
 
-type NewsArticle = { id: number; caption: string; img: string; alt: string; link: string };
+type NewsArticle = { id: number; title: string; image: string; alt: string };
 
 // Home section: a carousel of housing news. Embla runs right-to-left for the Persian layout.
 export default function News() {
@@ -25,7 +25,7 @@ export default function News() {
         <CarouselContent className="-ms-4">
           {articles.map((item) => (
             <CarouselItem key={item.id} className="ps-4 basis-full sm:basis-1/2 lg:basis-1/3 xl:basis-1/4">
-              <NewsCard caption={item.caption} img={item.img} alt={item.alt} link={item.link} />
+              <NewsCard caption={item.title} img={item.image} alt={item.alt} link="/news" />
             </CarouselItem>
           ))}
         </CarouselContent>

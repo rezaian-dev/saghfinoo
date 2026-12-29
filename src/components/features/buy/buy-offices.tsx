@@ -18,7 +18,11 @@ export default function BuyOffices({ offices }: { offices: OfficeCard[] }) {
         {offices.slice(0, 4).map((office) => (
           <Card key={String(office.id)} className="gap-3 rounded-xl border-gray-4 p-5 text-center shadow-border">
             <div className="relative mx-auto h-[70px] w-[100px]">
-              <Image src={imageSrc(office.image)} alt={office.alt ?? office.title} fill sizes="100px" className="object-contain" />
+              {office.image ? (
+                <Image src={imageSrc(office.image)} alt={office.alt ?? office.title} fill sizes="100px" className="object-contain" />
+              ) : (
+                <span className="flex size-full items-center justify-center rounded-lg bg-gray-3 text-lg font-bold text-gray-9" aria-hidden>{office.title.slice(0, 1)}</span>
+              )}
             </div>
             <p className="flex items-center justify-center gap-1 font-bold text-gray-12">
               {office.title}

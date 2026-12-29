@@ -1,84 +1,85 @@
 [
   {
     "id": 1,
-    "readingTime": "زمان مطالعه: ۲ دقیقه",
-    "image": "images/news/housing-news-4.webp",
+    "category": "construction",
     "title": "دادستان دماوند: تخریب ساخت‌وسازهای غیرمجاز مدیران د...",
+    "image": "images/news/housing-news-4.webp",
     "alt": "housing-news-4",
-    "category": "construction"
+    "readingTime": "زمان مطالعه: ۲ دقیقه"
   },
   {
     "id": 2,
-    "readingTime": "زمان مطالعه: ۵ دقیقه",
-    "image": "images/news/housing-news-5.webp",
+    "category": "construction",
     "title": "نظارت بر روند ساخت و سازها در دستور کار مدیران شهری همه شه...",
+    "image": "images/news/housing-news-5.webp",
     "alt": "housing-news-5",
-    "category": "construction"
+    "readingTime": "زمان مطالعه: ۵ دقیقه"
   },
   {
     "id": 3,
-    "readingTime": "زمان مطالعه: ۷ دقیقه",
-    "image": "images/news/housing-news-6.webp",
+    "category": "construction",
     "title": "استفاده از تاسیسات جدید ساختمانی برای صرفه جویی در م...",
+    "image": "images/news/housing-news-6.webp",
     "alt": "housing-news-6",
-    "category": "construction"
+    "readingTime": "زمان مطالعه: ۷ دقیقه"
   },
   {
     "id": 4,
-    "readingTime": "زمان مطالعه: ۵ دقیقه",
-    "image": "images/news/housing-news-7.webp",
+    "category": "construction",
     "title": "ضرورت استفاده مصالح ساختمانی استاندارد در نهضت م...",
+    "image": "images/news/housing-news-7.webp",
     "alt": "housing-news-7",
-    "category": "construction"
+    "readingTime": "زمان مطالعه: ۵ دقیقه"
   },
   {
     "id": 5,
-    "caption": "رکود بازار مسکن؛فروشندگان در انتظار خریداران و خریداران در انتظار شکست نرخ فروشندگان",
-    "img": "images/landing/home-newuser/rokod_bazaar_maskan.webp",
+    "category": "housing",
+    "title": "رکود بازار مسکن؛فروشندگان در انتظار خریداران و خریداران در انتظار شکست نرخ فروشندگان",
+    "image": "images/landing/home-newuser/rokod_bazaar_maskan.webp",
     "alt": "rokodBazaar",
-    "link": "/news/news-details",
-    "category": "housing"
+    "readingTime": ""
   },
   {
     "id": 6,
-    "caption": "خطر ویرانی زلزله در آسمان‌خراش‌ها بیشتر است یا در آپارتمان‌های کم‌ارتفاع و یا خانه‌های ویلایی ؟",
-    "img": "images/landing/home-newuser/khatar_zelze_asemankharash.webp",
+    "category": "housing",
+    "title": "خطر ویرانی زلزله در آسمان‌خراش‌ها بیشتر است یا در آپارتمان‌های کم‌ارتفاع و یا خانه‌های ویلایی ؟",
+    "image": "images/landing/home-newuser/khatar_zelze_asemankharash.webp",
     "alt": "khatarZelzeAsemankharash",
-    "link": "/news/news-details",
-    "category": "housing"
+    "readingTime": ""
   },
   {
     "id": 7,
-    "caption": "بازار کساد کسب و کار معماران داخلی در پی بالا رفتن قیمت مواد و متریال اولیه و مصالح خارجی",
-    "img": "images/landing/home-newuser/kasad_bazaar_memaran.webp",
+    "category": "housing",
+    "title": "بازار کساد کسب و کار معماران داخلی در پی بالا رفتن قیمت مواد و متریال اولیه و مصالح خارجی",
+    "image": "images/landing/home-newuser/kasad_bazaar_memaran.webp",
     "alt": "kasadBazaar",
-    "link": "/news/news-details",
-    "category": "housing"
+    "readingTime": ""
   },
   {
     "id": 8,
-    "image": "images/news/housing-news-9.webp",
-    "readTime": "۵ دقیقه",
+    "category": "rental",
     "title": "چرا سرعت اجاره بهای مسکن در شهرهای کم جمعیت بیشتر از شهرهای پر جمعیت است؟ تورم اجاره مسکن در شهرهای کوچک به شکل محسوس بیشتر از شهرهای بزرگ است؛ این فاصله یا بیش‌فعالی روند هزینه اجاره‌نشینی در شهرهای کم‌جمعیت مختص یکی دو سال اخیر نیست، اما در عصر جهش قیمت، چشمگیرتر شده است.",
-    "description": "تورم اجاره مسکن در شهرهای کوچک به شکل محسوس بیشتر از شهرهای بزرگ است؛ این فاصله یا بیش‌فعالی روند هزینه اجاره‌نشینی در شهرهای کم‌جمعیت مختص یکی دو سال اخیر نیست، اما در عصر جهش قیمت، چشمگیرتر شده است. ",
-    "category": "rental"
+    "image": "images/news/housing-news-9.webp",
+    "alt": "",
+    "readingTime": "۵ دقیقه",
+    "description": "تورم اجاره مسکن در شهرهای کوچک به شکل محسوس بیشتر از شهرهای بزرگ است؛ این فاصله یا بیش‌فعالی روند هزینه اجاره‌نشینی در شهرهای کم‌جمعیت مختص یکی دو سال اخیر نیست، اما در عصر جهش قیمت، چشمگیرتر شده است. "
   },
   {
     "id": 9,
-    "image": "images/news/housing-news-10.webp",
-    "readTime": "۶ دقیقه",
+    "category": "rental",
     "title": "قیمت رهن یک واحد آپارتمان در منطقه ۴ تهران چقدر است؟",
-    "description": "منطقه ۴ تهران یکی از مناطق پرطرفدار برای سکونت است که به دلیل دسترسی مناسب، امکانات رفاهی متنوع و محله‌های مطلوب، تقاضای بالایی برای اجاره و رهن دارد. قیمت رهن آپارتمان در این منطقه به عواملی مانند متراژ، سن بنا، موقعیت مکانی، دسترسی به مترو و اتوبوس، و امکانات ساختمان (مانند آسانسور، پارکینگ و انباری) بستگی دارد.",
+    "image": "images/news/housing-news-10.webp",
     "alt": "housingNews-10",
-    "category": "rental"
+    "readingTime": "۶ دقیقه",
+    "description": "منطقه ۴ تهران یکی از مناطق پرطرفدار برای سکونت است که به دلیل دسترسی مناسب، امکانات رفاهی متنوع و محله‌های مطلوب، تقاضای بالایی برای اجاره و رهن دارد. قیمت رهن آپارتمان در این منطقه به عواملی مانند متراژ، سن بنا، موقعیت مکانی، دسترسی به مترو و اتوبوس، و امکانات ساختمان (مانند آسانسور، پارکینگ و انباری) بستگی دارد."
   },
   {
     "id": 10,
-    "image": "images/news/housing-news-11.webp",
-    "readTime": "۵ دقیقه",
+    "category": "rental",
     "title": "بررسی تأثیر افزایش میزان وام ودیعه مسکن در کاهش هزینه‌های مستأجران",
-    "description": "افزایش میزان وام ودیعه مسکن می‌تواند نقش مهمی در کاهش فشار مالی بر مستأجران ایفا کند. با رشد تورم و افزایش قیمت اجاره‌بها، بسیاری از خانوارها برای تأمین مبلغ ودیعه دچار مشکل می‌شوند و مجبور به پرداخت اجاره‌های بالاتر یا جابه‌جایی مکرر هستند. افزایش سقف این وام به مستأجران کمک می‌کند تا با تأمین ودیعه مناسب، هزینه‌های ماهانه اجاره را کاهش داده و فشار اقتصادی کمتری را تجربه کنند. ",
+    "image": "images/news/housing-news-11.webp",
     "alt": "housingNews-11",
-    "category": "rental"
+    "readingTime": "۵ دقیقه",
+    "description": "افزایش میزان وام ودیعه مسکن می‌تواند نقش مهمی در کاهش فشار مالی بر مستأجران ایفا کند. با رشد تورم و افزایش قیمت اجاره‌بها، بسیاری از خانوارها برای تأمین مبلغ ودیعه دچار مشکل می‌شوند و مجبور به پرداخت اجاره‌های بالاتر یا جابه‌جایی مکرر هستند. افزایش سقف این وام به مستأجران کمک می‌کند تا با تأمین ودیعه مناسب، هزینه‌های ماهانه اجاره را کاهش داده و فشار اقتصادی کمتری را تجربه کنند. "
   }
 ]

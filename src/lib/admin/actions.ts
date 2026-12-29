@@ -1,15 +1,62 @@
 "use server";
 
-// Admin mutations. Each action checks the admin role first, then validates its input.
+// Admin mutations. Each action checks the admin role first, then validates its input against the resource.
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/admin/guard";
 import { deleteRowSchema } from "@/lib/admin/delete-row";
-import { RESOURCE_BY_TABLE, type Resource } from "@/lib/admin/resources";
+import { RESOURCE_BY_TABLE, TABLES, type Table } from "@/lib/admin/resources";
 import { rowSchema } from "@/lib/admin/row-schema";
+import { ADMIN_MODELS, nextId } from "@/lib/db/admin-queries";
 import { connectDB } from "@/lib/db/mongo";
-import { ADMIN_MODELS } from "@/lib/db/admin-queries";
+import { getSiteContent } from "@/lib/db/site-content";
 
-export type AdminResult = { ok: true } | { ok: false; error: string };
+export type AdminResult = { ok: true; id?: number } | { ok: false; error: string };
+type Values = Record<string, unknown>;
+
+const isTable = (value: unknown): value is Table => TABLES.includes(value as Table);
+
+// Shared validation: known table, schema rules, and city slugs that exist in site content.
+async function validate(table: Table, input: unknown): Promise<{ ok: true; data: Values } | { ok: false; error: string }> {
+  const resource = RESOURCE_BY_TABLE[table];
+  const parsed = rowSchema(resource).safeParse(input);
+  if (!parsed.success) return { ok: false, error: parsed.error.issues[0].message };
+  if (resource.hasCity && typeof parsed.data.city === "string" && parsed.data.city) {
+    const cities = await getSiteContent("cities");
+    if (!cities.some((c) => c.slug === parsed.data.city)) return { ok: false, error: "شهر انتخاب‌شده معتبر نیست" };
+  }
+  return { ok: true, data: parsed.data as Values };
+}
+
+// Creates a row with the next id; sample flags are never set from the form.
+export async function createCatalogRow(table: unknown, input: unknown): Promise<AdminResult> {
+  await requireAdmin();
+  if (!isTable(table)) return { ok: false, error: "جدول نامعتبر است" };
+  const valid = await validate(table, input);
+  if (!valid.ok) return valid;
+
+  await connectDB();
+  const id = await nextId(ADMIN_MODELS[table]);
+  await ADMIN_MODELS[table].create({ ...valid.data, id, isSample: false });
+  revalidatePath(`/admin/${table}`);
+  return { ok: true, id };
+}
+
+// Updates the editable fields of one row.
+export async function updateCatalogRow(table: unknown, id: number, input: unknown): Promise<AdminResult> {
+  await requireAdmin();
+  if (!isTable(table)) return { ok: false, error: "جدول نامعتبر است" };
+  if (!Number.isInteger(id) || id <= 0) return { ok: false, error: "شناسه نامعتبر است" };
+  const valid = await validate(table, input);
+  if (!valid.ok) return valid;
+
+  await connectDB();
+  const res = await ADMIN_MODELS[table].updateOne({ id }, { $set: valid.data });
+  if (res.matchedCount === 0) return { ok: false, error: "ردیفی با این شناسه پیدا نشد" };
+
+  revalidatePath(`/admin/${table}`);
+  revalidatePath(`/admin/${table}/${id}`);
+  return { ok: true, id };
+}
 
 // Deletes one row by its numeric id from the chosen collection.
 export async function deleteCatalogRow(input: unknown): Promise<AdminResult> {
@@ -22,24 +69,5 @@ export async function deleteCatalogRow(input: unknown): Promise<AdminResult> {
   if (res.deletedCount === 0) return { ok: false, error: "ردیفی با این شناسه پیدا نشد" };
 
   revalidatePath(`/admin/${parsed.data.table}`);
-  return { ok: true };
-}
-
-// Updates the editable fields of one row. Only fields declared in the resource are accepted.
-export async function updateCatalogRow(table: Resource["table"], id: number, input: unknown): Promise<AdminResult> {
-  await requireAdmin();
-  const resource = RESOURCE_BY_TABLE[table];
-  if (!resource) return { ok: false, error: "جدول نامعتبر است" };
-  if (!Number.isInteger(id) || id <= 0) return { ok: false, error: "شناسه نامعتبر است" };
-
-  const parsed = rowSchema(resource).safeParse(input);
-  if (!parsed.success) return { ok: false, error: parsed.error.issues[0].message };
-
-  await connectDB();
-  const res = await ADMIN_MODELS[table].updateOne({ id }, { $set: parsed.data });
-  if (res.matchedCount === 0) return { ok: false, error: "ردیفی با این شناسه پیدا نشد" };
-
-  revalidatePath(`/admin/${table}`);
-  revalidatePath(`/admin/${table}/${id}`);
   return { ok: true };
 }
