@@ -1,11 +1,13 @@
 "use server";
 
 // Account recovery by security answer (no SMS or email code). Server-only; every input is validated here.
+import { createHash } from "node:crypto";
 import mongoose from "mongoose";
 import { verifyPassword } from "better-auth/crypto";
 import { connectDB } from "@/lib/db/mongo";
 import { auth } from "@/lib/auth/auth";
 import { recoveryPhoneSchema, recoveryResetSchema } from "@/lib/validation/auth-schemas";
+import { SECURITY_QUESTIONS } from "@/lib/auth/security-questions";
 
 const MAX_FAILURES = 5;
 const LOCK_MINUTES = 15;
@@ -26,6 +28,11 @@ async function findUserByPhone(phone: string) {
   return db.collection<UserDoc>("users").findOne({ username: phone });
 }
 
+// Unknown numbers get a stable question (same one every time), so answers cannot reveal which numbers exist.
+const fakeQuestionFor = (phone: string) => SECURITY_QUESTIONS[createHash("sha256").update(phone).digest()[0] % SECURITY_QUESTIONS.length];
+
+const WRONG_ANSWER = "پاسخ امنیتی اشتباه است";
+
 export type ActionResult<T = object> = ({ ok: true } & T) | { ok: false; error: string };
 
 // Step 1: returns the security question for the account.
@@ -34,8 +41,7 @@ export async function getSecurityQuestion(input: unknown): Promise<ActionResult<
   if (!parsed.success) return { ok: false, error: parsed.error.issues[0].message };
 
   const user = await findUserByPhone(parsed.data.phone);
-  if (!user?.securityQuestion) return { ok: false, error: "حسابی با این شماره پیدا نشد" };
-  return { ok: true, question: user.securityQuestion };
+  return { ok: true, question: user?.securityQuestion ?? fakeQuestionFor(parsed.data.phone) };
 }
 
 // Step 2: checks the answer, then sets the new password through Better Auth's reset flow.
@@ -45,7 +51,8 @@ export async function resetPasswordWithAnswer(input: unknown): Promise<ActionRes
   const { phone, answer, newPassword } = parsed.data;
 
   const user = await findUserByPhone(phone);
-  if (!user?.securityAnswerHash) return { ok: false, error: "حسابی با این شماره پیدا نشد" };
+  // Same answer as a wrong answer, so unknown numbers look like real accounts.
+  if (!user?.securityAnswerHash) return { ok: false, error: WRONG_ANSWER };
 
   // Temporary lock after repeated wrong answers.
   if (user.recoveryLockedUntil && user.recoveryLockedUntil > new Date()) {
@@ -59,7 +66,7 @@ export async function resetPasswordWithAnswer(input: unknown): Promise<ActionRes
     const failures = (user.recoveryFailures ?? 0) + 1;
     const lock = failures >= MAX_FAILURES ? new Date(Date.now() + LOCK_MINUTES * 60_000) : undefined;
     await users.updateOne({ _id: user._id as never }, { $set: { recoveryFailures: lock ? 0 : failures, recoveryLockedUntil: lock } });
-    return { ok: false, error: "پاسخ امنیتی اشتباه است" };
+    return { ok: false, error: WRONG_ANSWER };
   }
   await users.updateOne({ _id: user._id as never }, { $set: { recoveryFailures: 0 }, $unset: { recoveryLockedUntil: "" } });
 

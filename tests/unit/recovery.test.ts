@@ -78,3 +78,14 @@ test("lock expiry allows recovery with the right answer; answer is trimmed and c
   assert.equal(user?.recoveryFailures, 0, "failure counter reset");
   assert.equal(user?.recoveryLockedUntil, undefined, "lock cleared");
 });
+
+test("unknown numbers get a stable question and the same error as a wrong answer", async () => {
+  const unknown = "09129990009";
+  const first = await getSecurityQuestion({ phone: unknown });
+  const second = await getSecurityQuestion({ phone: unknown });
+  assert.equal(first.ok, true);
+  assert.deepEqual(first, second, "same question every time");
+
+  const reset = await resetPasswordWithAnswer({ phone: unknown, answer: "anything", newPassword: NEW_PASSWORD });
+  assert.deepEqual(reset, { ok: false, error: "پاسخ امنیتی اشتباه است" });
+});
