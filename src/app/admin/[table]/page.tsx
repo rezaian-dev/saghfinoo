@@ -23,7 +23,7 @@ export default async function AdminCollectionPage({ params, searchParams }: { pa
   return (
     <section className="space-y-6">
       <h1 className="text-2xl font-bold text-gray-12">{TITLES[table]}</h1>
-      <AdminTable rows={items} base={`/admin/${table}`} page={pageNumber} pages={pages} />
+      <AdminTable rows={items} base={`/admin/${table}`} table={table} page={pageNumber} pages={pages} />
     </section>
   );
 }

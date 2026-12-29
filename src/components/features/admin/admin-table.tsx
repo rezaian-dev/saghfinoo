@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { toPersianDigits } from "@/lib/format";
 import type { CatalogDoc } from "@/lib/db/models";
+import DeleteRowButton from "@/components/features/admin/delete-row-button";
 
 // Readable label for a row: the first text field that exists.
 const labelOf = (doc: CatalogDoc) => {
@@ -9,7 +10,7 @@ const labelOf = (doc: CatalogDoc) => {
 };
 
 // Responsive table: scrolls horizontally on small screens.
-export default function AdminTable({ rows, base, page, pages }: { rows: CatalogDoc[]; base: string; page: number; pages: number }) {
+export default function AdminTable({ rows, base, table, page, pages }: { rows: CatalogDoc[]; base: string; table: string; page: number; pages: number }) {
   return (
     <div className="space-y-4">
       <div className="overflow-x-auto rounded-xl border border-gray-4 bg-white">
@@ -20,6 +21,7 @@ export default function AdminTable({ rows, base, page, pages }: { rows: CatalogD
               <th className="px-4 py-3 font-medium">عنوان</th>
               <th className="px-4 py-3 font-medium">شهر</th>
               <th className="px-4 py-3 font-medium">نمونه</th>
+              <th className="px-4 py-3 font-medium">عملیات</th>
             </tr>
           </thead>
           <tbody>
@@ -29,6 +31,7 @@ export default function AdminTable({ rows, base, page, pages }: { rows: CatalogD
                 <td className="px-4 py-3">{labelOf(row)}</td>
                 <td className="px-4 py-3">{typeof row.city === "string" ? row.city : "—"}</td>
                 <td className="px-4 py-3">{row.isSample ? "بله" : "خیر"}</td>
+                <td className="px-4 py-3"><DeleteRowButton table={table} id={row.id} /></td>
               </tr>
             ))}
           </tbody>
