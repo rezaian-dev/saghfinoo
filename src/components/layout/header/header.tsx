@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
@@ -27,7 +28,8 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import AuthModal from "@/components/features/auth/auth-modal/auth-modal";
+// Login modal and its form code load only when opened.
+const AuthModal = dynamic(() => import("@/components/features/auth/auth-modal/auth-modal"), { ssr: false });
 import { useAppStore } from "@/stores/app-store";
 import { notifyError } from "@/lib/toast";
 import { cn } from "@/lib/utils";
@@ -228,7 +230,7 @@ export default function Header({ desktopMenu, mobileMenu }: { desktopMenu: MenuI
         </Button>
       </div>
 
-      <AuthModal modalState={authOpen} setIsOpenModal={setAuthOpen} />
+      {(authOpen.main || authOpen.mobile) && <AuthModal modalState={authOpen} setIsOpenModal={setAuthOpen} />}
     </>
   );
 }
