@@ -83,7 +83,7 @@ const AuthModal = memo(({ modalState, setIsOpenModal }: AuthModalProps) => {
         <span className="modal-login__handle" />
         <div className="modal-login__logo">
           <div className="modal-login__logo-wrapper">
-            <Image src="/images/logos/Logo.png" width={131} height={63} className="h-auto w-20" alt="Logo" />
+            <Image src="/images/logos/Logo.png" width={131} height={63} className="h-auto w-20" alt="سقفینو" />
           </div>
         </div>
         {authStep}

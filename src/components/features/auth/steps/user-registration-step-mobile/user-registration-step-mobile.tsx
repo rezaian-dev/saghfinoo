@@ -14,7 +14,7 @@ const UserRegistrationStepMobile = memo(function UserRegistrationStepMobile({ ph
   return (
     <div className="user-registration-mobile">
       <div className="user-registration-mobile__logo">
-        <Image src="/images/logos/Logo.png" width={131} height={63} alt="Logo" className="mx-auto h-auto w-20" />
+        <Image src="/images/logos/Logo.png" width={131} height={63} alt="سقفینو" className="mx-auto h-auto w-20" />
       </div>
 
       <h4 className="user-registration-mobile__title">ثبت نام</h4>

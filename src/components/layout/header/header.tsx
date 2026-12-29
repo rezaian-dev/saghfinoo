@@ -79,7 +79,7 @@ export default function Header({ desktopMenu, mobileMenu }: { desktopMenu: MenuI
       <div className="hidden h-[115px] items-center justify-between rounded-2xl bg-white px-9 shadow-md md:flex">
         <nav className="flex min-w-0 items-center gap-12">
           <Link href="/" aria-label="صفحه اصلی">
-            <Image src="/images/logos/Logo.png" alt="Logo" width={131} height={63} className="h-auto w-[131px]" priority />
+            <Image src="/images/logos/Logo.png" alt="سقفینو" width={131} height={63} className="h-auto w-[131px]" priority />
           </Link>
           <ul className="flex items-center gap-7 whitespace-nowrap">
             {desktopMenu.map(({ id, name, path }) => (
@@ -220,7 +220,7 @@ export default function Header({ desktopMenu, mobileMenu }: { desktopMenu: MenuI
         </Sheet>
 
         <Link href="/" aria-label="صفحه اصلی">
-          <Image src="/images/logos/Logo.png" alt="Logo" width={73} height={35} className="h-auto w-[73px]" priority />
+          <Image src="/images/logos/Logo.png" alt="سقفینو" width={73} height={35} className="h-auto w-[73px]" priority />
         </Link>
 
         <Button size="sm" className="rounded-lg bg-primary text-white hover:bg-shade-3" onClick={handleRegister}>
