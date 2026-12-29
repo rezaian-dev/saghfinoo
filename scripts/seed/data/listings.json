@@ -2276,5 +2276,7485 @@
     "transactionType": "rent",
     "mortgage": 132000000,
     "rent": 4000000
+  },
+  {
+    "id": 2001,
+    "city": "tehran",
+    "labelCity": "تهران",
+    "district": 11,
+    "propertyType": "penthouse",
+    "size": 145,
+    "bedrooms": 3,
+    "parking": 2,
+    "floor": 5,
+    "totalFloors": 10,
+    "releaseTime": "۱ هفته پیش",
+    "address": "خیابان شریعتی، منطقه 11",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_9.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_4.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_9.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در تهران - منطقه 11",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20001,
+    "ageBuilding": 15,
+    "securityFeatures": [
+      "دوربین مداربسته"
+    ],
+    "otherAmenities": [
+      "بالکن"
+    ],
+    "visitTime": "روزهای تعطیل",
+    "neighborhood": "پونک",
+    "block": "آفتاب",
+    "shortLocation": "۱۴۵ متر، محدوده جنت‌آباد، شهر تهران",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "shared",
+    "documentTypeLabel": "مشاعی",
+    "elevator": 0,
+    "storage": 0,
+    "viewCount": 7042,
+    "saveCount": 408,
+    "geographicalPosition": "شمالی",
+    "immediate": false,
+    "advisor": {
+      "name": "حبیب فرجی",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 3.1,
+      "activeListings": 31,
+      "mobileNumber": "0914546388",
+      "officeNumber": "02178861031",
+      "office": "مشاور املاک ولیعصر",
+      "logo": "../../../../images/landing/home-prouser/logo-valiasr.png"
+    },
+    "transactionType": "buy",
+    "price": 16636000000
+  },
+  {
+    "id": 2002,
+    "city": "mashhad",
+    "labelCity": "مشهد",
+    "district": 8,
+    "propertyType": "penthouse",
+    "size": 265,
+    "bedrooms": 4,
+    "parking": 1,
+    "floor": 12,
+    "totalFloors": 9,
+    "releaseTime": "۲ ماه پیش",
+    "address": "خیابان نیایش، منطقه 8",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_7.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_4.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_7.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در مشهد - منطقه 8",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20002,
+    "ageBuilding": 20,
+    "securityFeatures": [
+      "دوربین مداربسته"
+    ],
+    "otherAmenities": [
+      "بالکن"
+    ],
+    "visitTime": "روزهای کاری",
+    "neighborhood": "شهرک غرب",
+    "block": "آفتاب",
+    "shortLocation": "۲۶۵ متر، محدوده فرهنگ‌شهر، شهر مشهد",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 1,
+    "storage": 1,
+    "viewCount": 4926,
+    "saveCount": 355,
+    "geographicalPosition": "شرقی",
+    "immediate": false,
+    "advisor": {
+      "name": "حبیب فرجی",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 3.1,
+      "activeListings": 31,
+      "mobileNumber": "0914546388",
+      "officeNumber": "02178861031",
+      "office": "مشاور املاک ولیعصر",
+      "logo": "../../../../images/landing/home-prouser/logo-valiasr.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 307000000,
+    "rent": 15000000
+  },
+  {
+    "id": 2003,
+    "city": "isfahan",
+    "labelCity": "اصفهان",
+    "district": 4,
+    "propertyType": "villa",
+    "size": 353,
+    "bedrooms": 1,
+    "parking": 2,
+    "floor": 2,
+    "totalFloors": 8,
+    "releaseTime": "۲ هفته پیش",
+    "address": "خیابان مطهری، منطقه 4",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_2.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_6.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_1.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در اصفهان - منطقه 4",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20003,
+    "ageBuilding": 13,
+    "securityFeatures": [
+      "سیستم اعلام حریق"
+    ],
+    "otherAmenities": [
+      "لاندری"
+    ],
+    "visitTime": "روزهای تعطیل",
+    "neighborhood": "نیاوران",
+    "block": "سرو",
+    "shortLocation": "۳۵۳ متر، محدوده ظفر، شهر اصفهان",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 1,
+    "storage": 0,
+    "viewCount": 8337,
+    "saveCount": 463,
+    "geographicalPosition": "شمالی",
+    "immediate": true,
+    "advisor": {
+      "name": "بهروز تهرانی",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 2.9,
+      "activeListings": 16,
+      "mobileNumber": "0940937301",
+      "officeNumber": "02180912293",
+      "office": "مشاور املاک توچال",
+      "logo": "../../../../images/landing/home-prouser/logo-tochal.png"
+    },
+    "transactionType": "buy",
+    "price": 32720000000
+  },
+  {
+    "id": 2004,
+    "city": "tabriz",
+    "labelCity": "تبریز",
+    "district": 8,
+    "propertyType": "penthouse",
+    "size": 215,
+    "bedrooms": 2,
+    "parking": 0,
+    "floor": 4,
+    "totalFloors": 11,
+    "releaseTime": "۱ هفته پیش",
+    "address": "خیابان کریمخان، منطقه 8",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_7.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_7.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_9.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در تبریز - منطقه 8",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20004,
+    "ageBuilding": 21,
+    "securityFeatures": [
+      "نگهبان"
+    ],
+    "otherAmenities": [
+      "جکوزی"
+    ],
+    "visitTime": "تمام روزها",
+    "neighborhood": "نیاوران",
+    "block": "گلشهر",
+    "shortLocation": "۲۱۵ متر، محدوده شهرک غرب، شهر تبریز",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "shared",
+    "documentTypeLabel": "مشاعی",
+    "elevator": 1,
+    "storage": 0,
+    "viewCount": 1753,
+    "saveCount": 383,
+    "geographicalPosition": "جنوبی",
+    "immediate": false,
+    "advisor": {
+      "name": "امید بی‌پناه",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 3.4,
+      "activeListings": 13,
+      "mobileNumber": "0970108405",
+      "officeNumber": "02192538609",
+      "office": "مشاور املاک تهران‌ پارس",
+      "logo": "../../../../images/landing/home-prouser/logo-tehran-pars.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 526000000,
+    "rent": 2000000
+  },
+  {
+    "id": 2005,
+    "city": "shiraz",
+    "labelCity": "شیراز",
+    "district": 5,
+    "propertyType": "apartment",
+    "size": 176,
+    "bedrooms": 4,
+    "parking": 2,
+    "floor": 8,
+    "totalFloors": 13,
+    "releaseTime": "۲ روز پیش",
+    "address": "خیابان آرژانتین، منطقه 5",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_10.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_8.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_8.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در شیراز - منطقه 5",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20005,
+    "ageBuilding": 8,
+    "securityFeatures": [
+      "نگهبان"
+    ],
+    "otherAmenities": [
+      "جکوزی"
+    ],
+    "visitTime": "روزهای تعطیل",
+    "neighborhood": "یوسف‌آباد",
+    "block": "گلشهر",
+    "shortLocation": "۱۷۶ متر، محدوده ظفر، شهر شیراز",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 1,
+    "storage": 0,
+    "viewCount": 4062,
+    "saveCount": 266,
+    "geographicalPosition": "شمالی",
+    "immediate": true,
+    "advisor": {
+      "name": "امید بی‌پناه",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 3.4,
+      "activeListings": 13,
+      "mobileNumber": "0970108405",
+      "officeNumber": "02192538609",
+      "office": "مشاور املاک تهران‌ پارس",
+      "logo": "../../../../images/landing/home-prouser/logo-tehran-pars.png"
+    },
+    "transactionType": "buy",
+    "price": 12391000000
+  },
+  {
+    "id": 2006,
+    "city": "ahvaz",
+    "labelCity": "اهواز",
+    "district": 5,
+    "propertyType": "land",
+    "size": 810,
+    "bedrooms": 0,
+    "parking": 2,
+    "floor": 5,
+    "totalFloors": 3,
+    "releaseTime": "امروز",
+    "address": "خیابان قائم، منطقه 5",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_3.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_9.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_2.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در اهواز - منطقه 5",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20006,
+    "ageBuilding": 18,
+    "securityFeatures": [
+      "سیستم دزدگیر"
+    ],
+    "otherAmenities": [
+      "سونا"
+    ],
+    "visitTime": "روزهای تعطیل",
+    "neighborhood": "ظفر",
+    "block": "نسیم",
+    "shortLocation": "۸۱۰ متر، محدوده شهرک غرب، شهر اهواز",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 1,
+    "storage": 0,
+    "viewCount": 169,
+    "saveCount": 400,
+    "geographicalPosition": "دو بر",
+    "immediate": true,
+    "advisor": {
+      "name": "نازی فرهنگی",
+      "profileImage": "../../../../images/landing/home-prouser/roya.png",
+      "rating": 4.1,
+      "activeListings": 12,
+      "mobileNumber": "0941069525",
+      "officeNumber": "02192566005",
+      "office": "مشاور املاک توسی",
+      "logo": "../../../../images/landing/home-prouser/logo-tusi.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 262000000,
+    "rent": 20000000
+  },
+  {
+    "id": 2007,
+    "city": "karaj",
+    "labelCity": "کرج",
+    "district": 9,
+    "propertyType": "penthouse",
+    "size": 133,
+    "bedrooms": 1,
+    "parking": 0,
+    "floor": 12,
+    "totalFloors": 6,
+    "releaseTime": "۲ هفته پیش",
+    "address": "خیابان چمران، منطقه 9",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_7.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_2.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_9.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در کرج - منطقه 9",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20007,
+    "ageBuilding": 36,
+    "securityFeatures": [
+      "دوربین مداربسته"
+    ],
+    "otherAmenities": [
+      "بالکن"
+    ],
+    "visitTime": "روزهای تعطیل",
+    "neighborhood": "ظفر",
+    "block": "کوثر",
+    "shortLocation": "۱۳۳ متر، محدوده شهرک غرب، شهر کرج",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 0,
+    "storage": 0,
+    "viewCount": 7725,
+    "saveCount": 28,
+    "geographicalPosition": "جنوبی",
+    "immediate": true,
+    "advisor": {
+      "name": "حبیب فرجی",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 3.1,
+      "activeListings": 31,
+      "mobileNumber": "0914546388",
+      "officeNumber": "02178861031",
+      "office": "مشاور املاک ولیعصر",
+      "logo": "../../../../images/landing/home-prouser/logo-valiasr.png"
+    },
+    "transactionType": "buy",
+    "price": 3139000000
+  },
+  {
+    "id": 2008,
+    "city": "qom",
+    "labelCity": "قم",
+    "district": 6,
+    "propertyType": "garden_villa",
+    "size": 370,
+    "bedrooms": 4,
+    "parking": 2,
+    "floor": 5,
+    "totalFloors": 4,
+    "releaseTime": "امروز",
+    "address": "خیابان آزادی، منطقه 6",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_6.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_5.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_2.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در قم - منطقه 6",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20008,
+    "ageBuilding": 7,
+    "securityFeatures": [
+      "دوربین مداربسته"
+    ],
+    "otherAmenities": [
+      "بالکن"
+    ],
+    "visitTime": "تمام روزها",
+    "neighborhood": "نیاوران",
+    "block": "آفتاب",
+    "shortLocation": "۳۷۰ متر، محدوده شهرک غرب، شهر قم",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 1,
+    "storage": 1,
+    "viewCount": 2661,
+    "saveCount": 111,
+    "geographicalPosition": "سه بر",
+    "immediate": true,
+    "advisor": {
+      "name": "حبیب فرجی",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 3.1,
+      "activeListings": 31,
+      "mobileNumber": "0914546388",
+      "officeNumber": "02178861031",
+      "office": "مشاور املاک ولیعصر",
+      "logo": "../../../../images/landing/home-prouser/logo-valiasr.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 546000000,
+    "rent": 21000000
+  },
+  {
+    "id": 2009,
+    "city": "urmia",
+    "labelCity": "ارومیه",
+    "district": 3,
+    "propertyType": "apartment",
+    "size": 187,
+    "bedrooms": 2,
+    "parking": 1,
+    "floor": 2,
+    "totalFloors": 5,
+    "releaseTime": "۱ ماه پیش",
+    "address": "خیابان امام خمینی، منطقه 3",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_1.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_7.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_3.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در ارومیه - منطقه 3",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20009,
+    "ageBuilding": 36,
+    "securityFeatures": [
+      "نگهبان"
+    ],
+    "otherAmenities": [
+      "جکوزی"
+    ],
+    "visitTime": "روزهای کاری",
+    "neighborhood": "صادقیه",
+    "block": "گلشهر",
+    "shortLocation": "۱۸۷ متر، محدوده هروی، شهر ارومیه",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "shared",
+    "documentTypeLabel": "مشاعی",
+    "elevator": 1,
+    "storage": 0,
+    "viewCount": 8951,
+    "saveCount": 352,
+    "geographicalPosition": "شرقی",
+    "immediate": false,
+    "advisor": {
+      "name": "امید بی‌پناه",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 3.4,
+      "activeListings": 13,
+      "mobileNumber": "0970108405",
+      "officeNumber": "02192538609",
+      "office": "مشاور املاک تهران‌ پارس",
+      "logo": "../../../../images/landing/home-prouser/logo-tehran-pars.png"
+    },
+    "transactionType": "buy",
+    "price": 2960000000
+  },
+  {
+    "id": 2010,
+    "city": "yazd",
+    "labelCity": "یزد",
+    "district": 5,
+    "propertyType": "farm",
+    "size": 2582,
+    "bedrooms": 2,
+    "parking": 0,
+    "floor": 5,
+    "totalFloors": 6,
+    "releaseTime": "۱ هفته پیش",
+    "address": "خیابان آرژانتین، منطقه 5",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_9.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_8.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_5.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در یزد - منطقه 5",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20010,
+    "ageBuilding": 30,
+    "securityFeatures": [
+      "نگهبان"
+    ],
+    "otherAmenities": [
+      "جکوزی"
+    ],
+    "visitTime": "روزهای کاری",
+    "neighborhood": "یوسف‌آباد",
+    "block": "گلشهر",
+    "shortLocation": "۲۵۸۲ متر، محدوده هروی، شهر یزد",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 0,
+    "storage": 1,
+    "viewCount": 3347,
+    "saveCount": 452,
+    "geographicalPosition": "غربی",
+    "immediate": false,
+    "advisor": {
+      "name": "امید بی‌پناه",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 3.4,
+      "activeListings": 13,
+      "mobileNumber": "0970108405",
+      "officeNumber": "02192538609",
+      "office": "مشاور املاک تهران‌ پارس",
+      "logo": "../../../../images/landing/home-prouser/logo-tehran-pars.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 512000000,
+    "rent": 14000000
+  },
+  {
+    "id": 2011,
+    "city": "shomal",
+    "labelCity": "شمال",
+    "district": 3,
+    "propertyType": "villa",
+    "size": 238,
+    "bedrooms": 3,
+    "parking": 2,
+    "floor": 11,
+    "totalFloors": 3,
+    "releaseTime": "۲ هفته پیش",
+    "address": "خیابان فلسطین، منطقه 3",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_3.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_5.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_6.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در شمال - منطقه 3",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20011,
+    "ageBuilding": 39,
+    "securityFeatures": [
+      "دوربین مداربسته"
+    ],
+    "otherAmenities": [
+      "بالکن"
+    ],
+    "visitTime": "روزهای کاری",
+    "neighborhood": "سعادت‌آباد",
+    "block": "آفتاب",
+    "shortLocation": "۲۳۸ متر، محدوده سعادت‌آباد، شهر شمال",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "shared",
+    "documentTypeLabel": "مشاعی",
+    "elevator": 0,
+    "storage": 1,
+    "viewCount": 8512,
+    "saveCount": 354,
+    "geographicalPosition": "غربی",
+    "immediate": true,
+    "advisor": {
+      "name": "حبیب فرجی",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 3.1,
+      "activeListings": 31,
+      "mobileNumber": "0914546388",
+      "officeNumber": "02178861031",
+      "office": "مشاور املاک ولیعصر",
+      "logo": "../../../../images/landing/home-prouser/logo-valiasr.png"
+    },
+    "transactionType": "buy",
+    "price": 10129000000
+  },
+  {
+    "id": 2012,
+    "city": "tehran",
+    "labelCity": "تهران",
+    "district": 18,
+    "propertyType": "commercial",
+    "size": 167,
+    "bedrooms": 0,
+    "parking": 0,
+    "floor": 7,
+    "totalFloors": 11,
+    "releaseTime": "۲ ماه پیش",
+    "address": "خیابان آرژانتین، منطقه 18",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_3.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_5.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_9.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در تهران - منطقه 18",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20012,
+    "ageBuilding": 30,
+    "securityFeatures": [
+      "درب ضد سرقت"
+    ],
+    "otherAmenities": [
+      "باربیکیو"
+    ],
+    "visitTime": "تمام روزها",
+    "neighborhood": "یوسف‌آباد",
+    "block": "کوثر",
+    "shortLocation": "۱۶۷ متر، محدوده پونک، شهر تهران",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "shared",
+    "documentTypeLabel": "مشاعی",
+    "elevator": 0,
+    "storage": 0,
+    "viewCount": 5151,
+    "saveCount": 215,
+    "geographicalPosition": "شرقی",
+    "immediate": false,
+    "advisor": {
+      "name": "علی پرتو",
+      "profileImage": "../../../../images/landing/home-prouser/hamed-tavakoli.png",
+      "rating": 4.4,
+      "activeListings": 13,
+      "mobileNumber": "0926714064",
+      "officeNumber": "02157442629",
+      "office": "مشاور املاک کریمی",
+      "logo": "../../../../images/landing/home-prouser/logo-dariush.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 97000000,
+    "rent": 21000000
+  },
+  {
+    "id": 2013,
+    "city": "mashhad",
+    "labelCity": "مشهد",
+    "district": 4,
+    "propertyType": "land",
+    "size": 763,
+    "bedrooms": 0,
+    "parking": 0,
+    "floor": 10,
+    "totalFloors": 7,
+    "releaseTime": "۱ هفته پیش",
+    "address": "خیابان فلسطین، منطقه 4",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_5.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_6.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_2.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در مشهد - منطقه 4",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20013,
+    "ageBuilding": 9,
+    "securityFeatures": [
+      "نگهبان"
+    ],
+    "otherAmenities": [
+      "بالکن"
+    ],
+    "visitTime": "عصرها",
+    "neighborhood": "هروی",
+    "block": "کوثر",
+    "shortLocation": "۷۶۳ متر، محدوده یوسف‌آباد، شهر مشهد",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 0,
+    "storage": 0,
+    "viewCount": 5393,
+    "saveCount": 468,
+    "geographicalPosition": "جنوبی",
+    "immediate": true,
+    "advisor": {
+      "name": "حامد توکلی",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 3.7,
+      "activeListings": 13,
+      "mobileNumber": "0920110582",
+      "officeNumber": "02157121827",
+      "office": "مشاور املاک تهران‌ پارس",
+      "logo": "../../../../images/landing/home-prouser/logo-tehran-pars.png"
+    },
+    "transactionType": "buy",
+    "price": 58993000000
+  },
+  {
+    "id": 2014,
+    "city": "isfahan",
+    "labelCity": "اصفهان",
+    "district": 5,
+    "propertyType": "land",
+    "size": 360,
+    "bedrooms": 0,
+    "parking": 0,
+    "floor": 1,
+    "totalFloors": 3,
+    "releaseTime": "۱ ماه پیش",
+    "address": "خیابان امام خمینی، منطقه 5",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_3.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_9.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_2.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در اصفهان - منطقه 5",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20014,
+    "ageBuilding": 6,
+    "securityFeatures": [
+      "سیستم اعلام حریق"
+    ],
+    "otherAmenities": [
+      "اینترنت مرکزی"
+    ],
+    "visitTime": "تمام روزها",
+    "neighborhood": "صادقیه",
+    "block": "کوثر",
+    "shortLocation": "۳۶۰ متر، محدوده یوسف‌آباد، شهر اصفهان",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 1,
+    "storage": 1,
+    "viewCount": 3579,
+    "saveCount": 76,
+    "geographicalPosition": "شرقی",
+    "immediate": true,
+    "advisor": {
+      "name": "حسام فدایی",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 1.2,
+      "activeListings": 5,
+      "mobileNumber": "0912891261",
+      "officeNumber": "02157326865",
+      "office": "مشاور املاک توسی",
+      "logo": "../../../../images/landing/home-prouser/logo-tusi.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 519000000,
+    "rent": 21000000
+  },
+  {
+    "id": 2015,
+    "city": "tabriz",
+    "labelCity": "تبریز",
+    "district": 4,
+    "propertyType": "penthouse",
+    "size": 243,
+    "bedrooms": 1,
+    "parking": 0,
+    "floor": 7,
+    "totalFloors": 12,
+    "releaseTime": "۱ ماه پیش",
+    "address": "خیابان مدرس، منطقه 4",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_5.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_7.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_4.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در تبریز - منطقه 4",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20015,
+    "ageBuilding": 24,
+    "securityFeatures": [
+      "نگهبان"
+    ],
+    "otherAmenities": [
+      "جکوزی"
+    ],
+    "visitTime": "عصرها",
+    "neighborhood": "نیاوران",
+    "block": "آفتاب",
+    "shortLocation": "۲۴۳ متر، محدوده ظفر، شهر تبریز",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "shared",
+    "documentTypeLabel": "مشاعی",
+    "elevator": 1,
+    "storage": 1,
+    "viewCount": 7514,
+    "saveCount": 402,
+    "geographicalPosition": "شمالی",
+    "immediate": true,
+    "advisor": {
+      "name": "امید بی‌پناه",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 3.4,
+      "activeListings": 13,
+      "mobileNumber": "0970108405",
+      "officeNumber": "02192538609",
+      "office": "مشاور املاک تهران‌ پارس",
+      "logo": "../../../../images/landing/home-prouser/logo-tehran-pars.png"
+    },
+    "transactionType": "buy",
+    "price": 26083000000
+  },
+  {
+    "id": 2016,
+    "city": "shiraz",
+    "labelCity": "شیراز",
+    "district": 3,
+    "propertyType": "commercial",
+    "size": 260,
+    "bedrooms": 0,
+    "parking": 1,
+    "floor": 0,
+    "totalFloors": 15,
+    "releaseTime": "۲ روز پیش",
+    "address": "خیابان مدرس، منطقه 3",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_3.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_9.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_4.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در شیراز - منطقه 3",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20016,
+    "ageBuilding": 10,
+    "securityFeatures": [
+      "درب ضد سرقت"
+    ],
+    "otherAmenities": [
+      "باربیکیو"
+    ],
+    "visitTime": "روزهای تعطیل",
+    "neighborhood": "شهرک غرب",
+    "block": "سرو",
+    "shortLocation": "۲۶۰ متر، محدوده پونک، شهر شیراز",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 1,
+    "storage": 0,
+    "viewCount": 7768,
+    "saveCount": 30,
+    "geographicalPosition": "شمالی",
+    "immediate": true,
+    "advisor": {
+      "name": "علی پرتو",
+      "profileImage": "../../../../images/landing/home-prouser/hamed-tavakoli.png",
+      "rating": 4.4,
+      "activeListings": 13,
+      "mobileNumber": "0926714064",
+      "officeNumber": "02157442629",
+      "office": "مشاور املاک کریمی",
+      "logo": "../../../../images/landing/home-prouser/logo-dariush.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 446000000,
+    "rent": 6000000
+  },
+  {
+    "id": 2017,
+    "city": "ahvaz",
+    "labelCity": "اهواز",
+    "district": 8,
+    "propertyType": "single_unit",
+    "size": 120,
+    "bedrooms": 3,
+    "parking": 0,
+    "floor": 8,
+    "totalFloors": 12,
+    "releaseTime": "۲ هفته پیش",
+    "address": "خیابان سهروردی، منطقه 8",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_9.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_1.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_6.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در اهواز - منطقه 8",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20017,
+    "ageBuilding": 30,
+    "securityFeatures": [
+      "سیستم اعلام حریق"
+    ],
+    "otherAmenities": [
+      "اینترنت مرکزی"
+    ],
+    "visitTime": "تمام روزها",
+    "neighborhood": "یوسف‌آباد",
+    "block": "سرو",
+    "shortLocation": "۱۲۰ متر، محدوده سعادت‌آباد، شهر اهواز",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 0,
+    "storage": 0,
+    "viewCount": 412,
+    "saveCount": 175,
+    "geographicalPosition": "سه بر",
+    "immediate": true,
+    "advisor": {
+      "name": "حسام فدایی",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 1.2,
+      "activeListings": 5,
+      "mobileNumber": "0912891261",
+      "officeNumber": "02157326865",
+      "office": "مشاور املاک توسی",
+      "logo": "../../../../images/landing/home-prouser/logo-tusi.png"
+    },
+    "transactionType": "buy",
+    "price": 7989000000
+  },
+  {
+    "id": 2018,
+    "city": "karaj",
+    "labelCity": "کرج",
+    "district": 7,
+    "propertyType": "penthouse",
+    "size": 313,
+    "bedrooms": 3,
+    "parking": 2,
+    "floor": 3,
+    "totalFloors": 7,
+    "releaseTime": "۱ هفته پیش",
+    "address": "خیابان قائم، منطقه 7",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_6.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_7.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_2.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در کرج - منطقه 7",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20018,
+    "ageBuilding": 19,
+    "securityFeatures": [
+      "درب ضد سرقت"
+    ],
+    "otherAmenities": [
+      "باربیکیو"
+    ],
+    "visitTime": "عصرها",
+    "neighborhood": "شهرک غرب",
+    "block": "گلشهر",
+    "shortLocation": "۳۱۳ متر، محدوده سعادت‌آباد، شهر کرج",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "shared",
+    "documentTypeLabel": "مشاعی",
+    "elevator": 1,
+    "storage": 0,
+    "viewCount": 1243,
+    "saveCount": 137,
+    "geographicalPosition": "غربی",
+    "immediate": true,
+    "advisor": {
+      "name": "علی پرتو",
+      "profileImage": "../../../../images/landing/home-prouser/hamed-tavakoli.png",
+      "rating": 4.4,
+      "activeListings": 13,
+      "mobileNumber": "0926714064",
+      "officeNumber": "02157442629",
+      "office": "مشاور املاک کریمی",
+      "logo": "../../../../images/landing/home-prouser/logo-dariush.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 559000000,
+    "rent": 13000000
+  },
+  {
+    "id": 2019,
+    "city": "qom",
+    "labelCity": "قم",
+    "district": 9,
+    "propertyType": "commercial",
+    "size": 135,
+    "bedrooms": 0,
+    "parking": 2,
+    "floor": 6,
+    "totalFloors": 8,
+    "releaseTime": "۲ روز پیش",
+    "address": "خیابان مدرس، منطقه 9",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_7.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_7.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_8.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در قم - منطقه 9",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20019,
+    "ageBuilding": 37,
+    "securityFeatures": [
+      "سیستم اعلام حریق"
+    ],
+    "otherAmenities": [
+      "جکوزی"
+    ],
+    "visitTime": "روزهای تعطیل",
+    "neighborhood": "فرهنگ‌شهر",
+    "block": "سرو",
+    "shortLocation": "۱۳۵ متر، محدوده یوسف‌آباد، شهر قم",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "shared",
+    "documentTypeLabel": "مشاعی",
+    "elevator": 1,
+    "storage": 1,
+    "viewCount": 3577,
+    "saveCount": 153,
+    "geographicalPosition": "جنوبی",
+    "immediate": true,
+    "advisor": {
+      "name": "نیما سرلک",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 2.4,
+      "activeListings": 43,
+      "mobileNumber": "0912798086",
+      "officeNumber": "02154878760",
+      "office": "مشاور املاک آزاد",
+      "logo": "../../../../images/landing/home-prouser/logo-mehr.png"
+    },
+    "transactionType": "buy",
+    "price": 5309000000
+  },
+  {
+    "id": 2020,
+    "city": "urmia",
+    "labelCity": "ارومیه",
+    "district": 8,
+    "propertyType": "farm",
+    "size": 972,
+    "bedrooms": 3,
+    "parking": 2,
+    "floor": 3,
+    "totalFloors": 12,
+    "releaseTime": "۱ هفته پیش",
+    "address": "خیابان نیایش، منطقه 8",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_9.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_2.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_1.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در ارومیه - منطقه 8",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20020,
+    "ageBuilding": 26,
+    "securityFeatures": [
+      "دوربین مداربسته"
+    ],
+    "otherAmenities": [
+      "بالکن"
+    ],
+    "visitTime": "روزهای تعطیل",
+    "neighborhood": "شهرک غرب",
+    "block": "آفتاب",
+    "shortLocation": "۹۷۲ متر، محدوده یوسف‌آباد، شهر ارومیه",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 1,
+    "storage": 0,
+    "viewCount": 2262,
+    "saveCount": 479,
+    "geographicalPosition": "شمالی",
+    "immediate": true,
+    "advisor": {
+      "name": "حبیب فرجی",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 3.1,
+      "activeListings": 31,
+      "mobileNumber": "0914546388",
+      "officeNumber": "02178861031",
+      "office": "مشاور املاک ولیعصر",
+      "logo": "../../../../images/landing/home-prouser/logo-valiasr.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 299000000,
+    "rent": 9000000
+  },
+  {
+    "id": 2021,
+    "city": "yazd",
+    "labelCity": "یزد",
+    "district": 4,
+    "propertyType": "office",
+    "size": 165,
+    "bedrooms": 1,
+    "parking": 2,
+    "floor": 3,
+    "totalFloors": 10,
+    "releaseTime": "۱ هفته پیش",
+    "address": "خیابان امام خمینی، منطقه 4",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_7.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_9.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_4.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در یزد - منطقه 4",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20021,
+    "ageBuilding": 20,
+    "securityFeatures": [
+      "سیستم دزدگیر"
+    ],
+    "otherAmenities": [
+      "لاندری"
+    ],
+    "visitTime": "روزهای تعطیل",
+    "neighborhood": "فرهنگ‌شهر",
+    "block": "نسیم",
+    "shortLocation": "۱۶۵ متر، محدوده سعادت‌آباد، شهر یزد",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 1,
+    "storage": 1,
+    "viewCount": 5152,
+    "saveCount": 81,
+    "geographicalPosition": "دو بر",
+    "immediate": true,
+    "advisor": {
+      "name": "محمدرضا ایزدیار",
+      "profileImage": "../../../../images/landing/home-prouser/mohammadreza-izadyar.png",
+      "rating": 3.4,
+      "activeListings": 36,
+      "mobileNumber": "0973780029",
+      "officeNumber": "02176609450",
+      "office": "مشاور املاک کریمی",
+      "logo": "../../../../images/landing/home-prouser/logo-dariush.png"
+    },
+    "transactionType": "buy",
+    "price": 8505000000
+  },
+  {
+    "id": 2022,
+    "city": "shomal",
+    "labelCity": "شمال",
+    "district": 9,
+    "propertyType": "farm",
+    "size": 2703,
+    "bedrooms": 3,
+    "parking": 0,
+    "floor": 2,
+    "totalFloors": 8,
+    "releaseTime": "۱ هفته پیش",
+    "address": "خیابان جمهوری، منطقه 9",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_2.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_3.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_4.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در شمال - منطقه 9",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20022,
+    "ageBuilding": 24,
+    "securityFeatures": [
+      "سیستم اعلام حریق"
+    ],
+    "otherAmenities": [
+      "اینترنت مرکزی"
+    ],
+    "visitTime": "عصرها",
+    "neighborhood": "سعادت‌آباد",
+    "block": "کوثر",
+    "shortLocation": "۲۷۰۳ متر، محدوده ظفر، شهر شمال",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 0,
+    "storage": 1,
+    "viewCount": 1400,
+    "saveCount": 455,
+    "geographicalPosition": "سه بر",
+    "immediate": true,
+    "advisor": {
+      "name": "حسام فدایی",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 1.2,
+      "activeListings": 5,
+      "mobileNumber": "0912891261",
+      "officeNumber": "02157326865",
+      "office": "مشاور املاک توسی",
+      "logo": "../../../../images/landing/home-prouser/logo-tusi.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 377000000,
+    "rent": 11000000
+  },
+  {
+    "id": 2023,
+    "city": "tehran",
+    "labelCity": "تهران",
+    "district": 14,
+    "propertyType": "office",
+    "size": 125,
+    "bedrooms": 4,
+    "parking": 1,
+    "floor": 4,
+    "totalFloors": 10,
+    "releaseTime": "۱ ماه پیش",
+    "address": "خیابان زند، منطقه 14",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_8.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_5.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_2.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در تهران - منطقه 14",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20023,
+    "ageBuilding": 18,
+    "securityFeatures": [
+      "سیستم اعلام حریق"
+    ],
+    "otherAmenities": [
+      "اینترنت مرکزی"
+    ],
+    "visitTime": "تمام روزها",
+    "neighborhood": "هروی",
+    "block": "گلشهر",
+    "shortLocation": "۱۲۵ متر، محدوده پونک، شهر تهران",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "shared",
+    "documentTypeLabel": "مشاعی",
+    "elevator": 1,
+    "storage": 0,
+    "viewCount": 6195,
+    "saveCount": 246,
+    "geographicalPosition": "شمالی",
+    "immediate": true,
+    "advisor": {
+      "name": "حسام فدایی",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 1.2,
+      "activeListings": 5,
+      "mobileNumber": "0912891261",
+      "officeNumber": "02157326865",
+      "office": "مشاور املاک توسی",
+      "logo": "../../../../images/landing/home-prouser/logo-tusi.png"
+    },
+    "transactionType": "buy",
+    "price": 13602000000
+  },
+  {
+    "id": 2024,
+    "city": "mashhad",
+    "labelCity": "مشهد",
+    "district": 1,
+    "propertyType": "penthouse",
+    "size": 281,
+    "bedrooms": 4,
+    "parking": 2,
+    "floor": 3,
+    "totalFloors": 10,
+    "releaseTime": "۲ ماه پیش",
+    "address": "خیابان چمران، منطقه 1",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_8.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_4.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_9.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در مشهد - منطقه 1",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20024,
+    "ageBuilding": 36,
+    "securityFeatures": [
+      "درب ضد سرقت"
+    ],
+    "otherAmenities": [
+      "باربیکیو"
+    ],
+    "visitTime": "روزهای تعطیل",
+    "neighborhood": "سعادت‌آباد",
+    "block": "آفتاب",
+    "shortLocation": "۲۸۱ متر، محدوده هروی، شهر مشهد",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 0,
+    "storage": 1,
+    "viewCount": 5547,
+    "saveCount": 337,
+    "geographicalPosition": "غربی",
+    "immediate": false,
+    "advisor": {
+      "name": "علی پرتو",
+      "profileImage": "../../../../images/landing/home-prouser/hamed-tavakoli.png",
+      "rating": 4.4,
+      "activeListings": 13,
+      "mobileNumber": "0926714064",
+      "officeNumber": "02157442629",
+      "office": "مشاور املاک کریمی",
+      "logo": "../../../../images/landing/home-prouser/logo-dariush.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 524000000,
+    "rent": 3000000
+  },
+  {
+    "id": 2025,
+    "city": "isfahan",
+    "labelCity": "اصفهان",
+    "district": 7,
+    "propertyType": "farm",
+    "size": 3535,
+    "bedrooms": 4,
+    "parking": 2,
+    "floor": 9,
+    "totalFloors": 3,
+    "releaseTime": "۱ ماه پیش",
+    "address": "خیابان کریمخان، منطقه 7",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_6.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_3.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_9.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در اصفهان - منطقه 7",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20025,
+    "ageBuilding": 8,
+    "securityFeatures": [
+      "سیستم دزدگیر"
+    ],
+    "otherAmenities": [
+      "لاندری"
+    ],
+    "visitTime": "روزهای تعطیل",
+    "neighborhood": "صادقیه",
+    "block": "آفتاب",
+    "shortLocation": "۳۵۳۵ متر، محدوده صادقیه، شهر اصفهان",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "shared",
+    "documentTypeLabel": "مشاعی",
+    "elevator": 1,
+    "storage": 1,
+    "viewCount": 2571,
+    "saveCount": 277,
+    "geographicalPosition": "جنوبی",
+    "immediate": false,
+    "advisor": {
+      "name": "محمدرضا ایزدیار",
+      "profileImage": "../../../../images/landing/home-prouser/mohammadreza-izadyar.png",
+      "rating": 3.4,
+      "activeListings": 36,
+      "mobileNumber": "0973780029",
+      "officeNumber": "02176609450",
+      "office": "مشاور املاک کریمی",
+      "logo": "../../../../images/landing/home-prouser/logo-dariush.png"
+    },
+    "transactionType": "buy",
+    "price": 66043000000
+  },
+  {
+    "id": 2026,
+    "city": "tabriz",
+    "labelCity": "تبریز",
+    "district": 5,
+    "propertyType": "villa",
+    "size": 407,
+    "bedrooms": 4,
+    "parking": 2,
+    "floor": 6,
+    "totalFloors": 9,
+    "releaseTime": "۱ ماه پیش",
+    "address": "خیابان سعادت‌آباد، منطقه 5",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_6.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_7.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_4.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در تبریز - منطقه 5",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20026,
+    "ageBuilding": 22,
+    "securityFeatures": [
+      "درب ضد سرقت"
+    ],
+    "otherAmenities": [
+      "باربیکیو"
+    ],
+    "visitTime": "روزهای تعطیل",
+    "neighborhood": "ظفر",
+    "block": "آفتاب",
+    "shortLocation": "۴۰۷ متر، محدوده یوسف‌آباد، شهر تبریز",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 0,
+    "storage": 1,
+    "viewCount": 2328,
+    "saveCount": 166,
+    "geographicalPosition": "سه بر",
+    "immediate": false,
+    "advisor": {
+      "name": "علی پرتو",
+      "profileImage": "../../../../images/landing/home-prouser/hamed-tavakoli.png",
+      "rating": 4.4,
+      "activeListings": 13,
+      "mobileNumber": "0926714064",
+      "officeNumber": "02157442629",
+      "office": "مشاور املاک کریمی",
+      "logo": "../../../../images/landing/home-prouser/logo-dariush.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 120000000,
+    "rent": 8000000
+  },
+  {
+    "id": 2027,
+    "city": "shiraz",
+    "labelCity": "شیراز",
+    "district": 9,
+    "propertyType": "garden_villa",
+    "size": 608,
+    "bedrooms": 2,
+    "parking": 2,
+    "floor": 7,
+    "totalFloors": 8,
+    "releaseTime": "۲ ماه پیش",
+    "address": "خیابان سعادت‌آباد، منطقه 9",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_3.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_3.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_2.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در شیراز - منطقه 9",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20027,
+    "ageBuilding": 36,
+    "securityFeatures": [
+      "درب ضد سرقت"
+    ],
+    "otherAmenities": [
+      "باربیکیو"
+    ],
+    "visitTime": "عصرها",
+    "neighborhood": "جنت‌آباد",
+    "block": "آفتاب",
+    "shortLocation": "۶۰۸ متر، محدوده پونک، شهر شیراز",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 1,
+    "storage": 1,
+    "viewCount": 147,
+    "saveCount": 485,
+    "geographicalPosition": "غربی",
+    "immediate": false,
+    "advisor": {
+      "name": "علی پرتو",
+      "profileImage": "../../../../images/landing/home-prouser/hamed-tavakoli.png",
+      "rating": 4.4,
+      "activeListings": 13,
+      "mobileNumber": "0926714064",
+      "officeNumber": "02157442629",
+      "office": "مشاور املاک کریمی",
+      "logo": "../../../../images/landing/home-prouser/logo-dariush.png"
+    },
+    "transactionType": "buy",
+    "price": 28219000000
+  },
+  {
+    "id": 2028,
+    "city": "ahvaz",
+    "labelCity": "اهواز",
+    "district": 3,
+    "propertyType": "land",
+    "size": 839,
+    "bedrooms": 0,
+    "parking": 2,
+    "floor": 12,
+    "totalFloors": 12,
+    "releaseTime": "۲ هفته پیش",
+    "address": "خیابان آرژانتین، منطقه 3",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_2.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_7.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_1.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در اهواز - منطقه 3",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20028,
+    "ageBuilding": 4,
+    "securityFeatures": [
+      "نگهبان"
+    ],
+    "otherAmenities": [
+      "بالکن"
+    ],
+    "visitTime": "روزهای تعطیل",
+    "neighborhood": "پونک",
+    "block": "سرو",
+    "shortLocation": "۸۳۹ متر، محدوده سعادت‌آباد، شهر اهواز",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 0,
+    "storage": 1,
+    "viewCount": 8232,
+    "saveCount": 377,
+    "geographicalPosition": "غربی",
+    "immediate": false,
+    "advisor": {
+      "name": "حامد توکلی",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 3.7,
+      "activeListings": 13,
+      "mobileNumber": "0920110582",
+      "officeNumber": "02157121827",
+      "office": "مشاور املاک تهران‌ پارس",
+      "logo": "../../../../images/landing/home-prouser/logo-tehran-pars.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 183000000,
+    "rent": 24000000
+  },
+  {
+    "id": 2029,
+    "city": "karaj",
+    "labelCity": "کرج",
+    "district": 5,
+    "propertyType": "office",
+    "size": 190,
+    "bedrooms": 3,
+    "parking": 1,
+    "floor": 5,
+    "totalFloors": 6,
+    "releaseTime": "امروز",
+    "address": "خیابان جمهوری، منطقه 5",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_7.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_8.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_3.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در کرج - منطقه 5",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20029,
+    "ageBuilding": 2,
+    "securityFeatures": [
+      "سیستم دزدگیر"
+    ],
+    "otherAmenities": [
+      "لاندری"
+    ],
+    "visitTime": "روزهای کاری",
+    "neighborhood": "ظفر",
+    "block": "نسیم",
+    "shortLocation": "۱۹۰ متر، محدوده هروی، شهر کرج",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 1,
+    "storage": 0,
+    "viewCount": 2123,
+    "saveCount": 374,
+    "geographicalPosition": "دو بر",
+    "immediate": true,
+    "advisor": {
+      "name": "محمدرضا ایزدیار",
+      "profileImage": "../../../../images/landing/home-prouser/mohammadreza-izadyar.png",
+      "rating": 3.4,
+      "activeListings": 36,
+      "mobileNumber": "0973780029",
+      "officeNumber": "02176609450",
+      "office": "مشاور املاک کریمی",
+      "logo": "../../../../images/landing/home-prouser/logo-dariush.png"
+    },
+    "transactionType": "buy",
+    "price": 14174000000
+  },
+  {
+    "id": 2030,
+    "city": "qom",
+    "labelCity": "قم",
+    "district": 5,
+    "propertyType": "office",
+    "size": 253,
+    "bedrooms": 3,
+    "parking": 2,
+    "floor": 4,
+    "totalFloors": 14,
+    "releaseTime": "۲ هفته پیش",
+    "address": "خیابان جمهوری، منطقه 5",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_7.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_9.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_4.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در قم - منطقه 5",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20030,
+    "ageBuilding": 10,
+    "securityFeatures": [
+      "دوربین مداربسته"
+    ],
+    "otherAmenities": [
+      "روف گاردن"
+    ],
+    "visitTime": "روزهای تعطیل",
+    "neighborhood": "هروی",
+    "block": "کوثر",
+    "shortLocation": "۲۵۳ متر، محدوده پونک، شهر قم",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 0,
+    "storage": 0,
+    "viewCount": 4278,
+    "saveCount": 392,
+    "geographicalPosition": "شمالی",
+    "immediate": true,
+    "advisor": {
+      "name": "پویا موحد",
+      "profileImage": "../../../../images/landing/home-prouser/hamed-tavakoli.png",
+      "rating": 5,
+      "activeListings": 22,
+      "mobileNumber": "0939834025",
+      "officeNumber": "02196345927",
+      "office": "مشاور املاک محمدیان",
+      "logo": "../../../../images/landing/home-prouser/logo-mohammadi.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 130000000,
+    "rent": 23000000
+  },
+  {
+    "id": 2031,
+    "city": "urmia",
+    "labelCity": "ارومیه",
+    "district": 6,
+    "propertyType": "penthouse",
+    "size": 304,
+    "bedrooms": 2,
+    "parking": 1,
+    "floor": 11,
+    "totalFloors": 13,
+    "releaseTime": "۱ ماه پیش",
+    "address": "خیابان آزادی، منطقه 6",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_7.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_5.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_5.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در ارومیه - منطقه 6",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20031,
+    "ageBuilding": 13,
+    "securityFeatures": [
+      "سیستم دزدگیر"
+    ],
+    "otherAmenities": [
+      "لاندری"
+    ],
+    "visitTime": "روزهای تعطیل",
+    "neighborhood": "ظفر",
+    "block": "نسیم",
+    "shortLocation": "۳۰۴ متر، محدوده ظفر، شهر ارومیه",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "shared",
+    "documentTypeLabel": "مشاعی",
+    "elevator": 1,
+    "storage": 1,
+    "viewCount": 5580,
+    "saveCount": 11,
+    "geographicalPosition": "سه بر",
+    "immediate": false,
+    "advisor": {
+      "name": "ماندانا غفاری",
+      "profileImage": "../../../../images/landing/home-prouser/roya.png",
+      "rating": 3.5,
+      "activeListings": 6,
+      "mobileNumber": "0931402241",
+      "officeNumber": "02170430207",
+      "office": "مشاور املاک آزاد",
+      "logo": "../../../../images/landing/home-prouser/logo-mehr.png"
+    },
+    "transactionType": "buy",
+    "price": 26419000000
+  },
+  {
+    "id": 2032,
+    "city": "yazd",
+    "labelCity": "یزد",
+    "district": 9,
+    "propertyType": "apartment",
+    "size": 65,
+    "bedrooms": 4,
+    "parking": 0,
+    "floor": 10,
+    "totalFloors": 14,
+    "releaseTime": "۱ ماه پیش",
+    "address": "خیابان زند، منطقه 9",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_9.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_1.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_7.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در یزد - منطقه 9",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20032,
+    "ageBuilding": 2,
+    "securityFeatures": [
+      "سیستم اعلام حریق"
+    ],
+    "otherAmenities": [
+      "اینترنت مرکزی"
+    ],
+    "visitTime": "روزهای تعطیل",
+    "neighborhood": "فرهنگ‌شهر",
+    "block": "سرو",
+    "shortLocation": "۶۵ متر، محدوده شهرک غرب، شهر یزد",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 0,
+    "storage": 1,
+    "viewCount": 5209,
+    "saveCount": 303,
+    "geographicalPosition": "شرقی",
+    "immediate": true,
+    "advisor": {
+      "name": "حسام فدایی",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 1.2,
+      "activeListings": 5,
+      "mobileNumber": "0912891261",
+      "officeNumber": "02157326865",
+      "office": "مشاور املاک توسی",
+      "logo": "../../../../images/landing/home-prouser/logo-tusi.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 387000000,
+    "rent": 18000000
+  },
+  {
+    "id": 2033,
+    "city": "shomal",
+    "labelCity": "شمال",
+    "district": 8,
+    "propertyType": "garden_villa",
+    "size": 557,
+    "bedrooms": 4,
+    "parking": 2,
+    "floor": 2,
+    "totalFloors": 14,
+    "releaseTime": "۲ ماه پیش",
+    "address": "خیابان آرژانتین، منطقه 8",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_2.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_4.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_8.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در شمال - منطقه 8",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20033,
+    "ageBuilding": 26,
+    "securityFeatures": [
+      "دوربین مداربسته"
+    ],
+    "otherAmenities": [
+      "آنتن مرکزی"
+    ],
+    "visitTime": "عصرها",
+    "neighborhood": "سعادت‌آباد",
+    "block": "گلشهر",
+    "shortLocation": "۵۵۷ متر، محدوده صادقیه، شهر شمال",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 1,
+    "storage": 1,
+    "viewCount": 6630,
+    "saveCount": 28,
+    "geographicalPosition": "دو بر",
+    "immediate": true,
+    "advisor": {
+      "name": "محمد علیپور",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 4.3,
+      "activeListings": 49,
+      "mobileNumber": "0993692537",
+      "officeNumber": "02179378928",
+      "office": "مشاور املاک توسی",
+      "logo": "../../../../images/landing/home-prouser/logo-tusi.png"
+    },
+    "transactionType": "buy",
+    "price": 24595000000
+  },
+  {
+    "id": 2034,
+    "city": "tehran",
+    "labelCity": "تهران",
+    "district": 10,
+    "propertyType": "apartment",
+    "size": 86,
+    "bedrooms": 3,
+    "parking": 1,
+    "floor": 6,
+    "totalFloors": 13,
+    "releaseTime": "۲ ماه پیش",
+    "address": "خیابان ولیعصر، منطقه 10",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_2.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_8.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_9.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در تهران - منطقه 10",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20034,
+    "ageBuilding": 12,
+    "securityFeatures": [
+      "نگهبان"
+    ],
+    "otherAmenities": [
+      "جکوزی"
+    ],
+    "visitTime": "روزهای تعطیل",
+    "neighborhood": "هروی",
+    "block": "آفتاب",
+    "shortLocation": "۸۶ متر، محدوده شهرک غرب، شهر تهران",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 0,
+    "storage": 1,
+    "viewCount": 8627,
+    "saveCount": 401,
+    "geographicalPosition": "شرقی",
+    "immediate": true,
+    "advisor": {
+      "name": "امید بی‌پناه",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 3.4,
+      "activeListings": 13,
+      "mobileNumber": "0970108405",
+      "officeNumber": "02192538609",
+      "office": "مشاور املاک تهران‌ پارس",
+      "logo": "../../../../images/landing/home-prouser/logo-tehran-pars.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 187000000,
+    "rent": 9000000
+  },
+  {
+    "id": 2035,
+    "city": "mashhad",
+    "labelCity": "مشهد",
+    "district": 2,
+    "propertyType": "commercial",
+    "size": 105,
+    "bedrooms": 0,
+    "parking": 1,
+    "floor": 12,
+    "totalFloors": 9,
+    "releaseTime": "۱ ماه پیش",
+    "address": "خیابان فلسطین، منطقه 2",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_10.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_2.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_2.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در مشهد - منطقه 2",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20035,
+    "ageBuilding": 21,
+    "securityFeatures": [
+      "نگهبان"
+    ],
+    "otherAmenities": [
+      "بالکن"
+    ],
+    "visitTime": "روزهای کاری",
+    "neighborhood": "سعادت‌آباد",
+    "block": "سرو",
+    "shortLocation": "۱۰۵ متر، محدوده پونک، شهر مشهد",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 1,
+    "storage": 0,
+    "viewCount": 5931,
+    "saveCount": 330,
+    "geographicalPosition": "دو بر",
+    "immediate": true,
+    "advisor": {
+      "name": "حامد توکلی",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 3.7,
+      "activeListings": 13,
+      "mobileNumber": "0920110582",
+      "officeNumber": "02157121827",
+      "office": "مشاور املاک تهران‌ پارس",
+      "logo": "../../../../images/landing/home-prouser/logo-tehran-pars.png"
+    },
+    "transactionType": "buy",
+    "price": 12412000000
+  },
+  {
+    "id": 2036,
+    "city": "isfahan",
+    "labelCity": "اصفهان",
+    "district": 6,
+    "propertyType": "farm",
+    "size": 3898,
+    "bedrooms": 2,
+    "parking": 1,
+    "floor": 3,
+    "totalFloors": 3,
+    "releaseTime": "امروز",
+    "address": "خیابان آزادی، منطقه 6",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_9.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_10.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_1.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در اصفهان - منطقه 6",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20036,
+    "ageBuilding": 10,
+    "securityFeatures": [
+      "سیستم اعلام حریق"
+    ],
+    "otherAmenities": [
+      "جکوزی"
+    ],
+    "visitTime": "عصرها",
+    "neighborhood": "جنت‌آباد",
+    "block": "آفتاب",
+    "shortLocation": "۳۸۹۸ متر، محدوده سعادت‌آباد، شهر اصفهان",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 1,
+    "storage": 1,
+    "viewCount": 2318,
+    "saveCount": 375,
+    "geographicalPosition": "شرقی",
+    "immediate": true,
+    "advisor": {
+      "name": "نیما سرلک",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 2.4,
+      "activeListings": 43,
+      "mobileNumber": "0912798086",
+      "officeNumber": "02154878760",
+      "office": "مشاور املاک آزاد",
+      "logo": "../../../../images/landing/home-prouser/logo-mehr.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 553000000,
+    "rent": 20000000
+  },
+  {
+    "id": 2037,
+    "city": "tabriz",
+    "labelCity": "تبریز",
+    "district": 3,
+    "propertyType": "garden_villa",
+    "size": 439,
+    "bedrooms": 3,
+    "parking": 1,
+    "floor": 4,
+    "totalFloors": 5,
+    "releaseTime": "۲ هفته پیش",
+    "address": "خیابان گلستان، منطقه 3",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_8.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_6.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_7.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در تبریز - منطقه 3",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20037,
+    "ageBuilding": 9,
+    "securityFeatures": [
+      "دوربین مداربسته"
+    ],
+    "otherAmenities": [
+      "استخر"
+    ],
+    "visitTime": "روزهای کاری",
+    "neighborhood": "جنت‌آباد",
+    "block": "کوثر",
+    "shortLocation": "۴۳۹ متر، محدوده صادقیه، شهر تبریز",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "shared",
+    "documentTypeLabel": "مشاعی",
+    "elevator": 0,
+    "storage": 0,
+    "viewCount": 5337,
+    "saveCount": 368,
+    "geographicalPosition": "دو بر",
+    "immediate": false,
+    "advisor": {
+      "name": "آتنا یزدی",
+      "profileImage": "../../../../images/landing/home-prouser/anahita-tabrizi.png",
+      "rating": 4,
+      "activeListings": 1,
+      "mobileNumber": "0961597249",
+      "officeNumber": "02168617856",
+      "office": "مشاور املاک البرز",
+      "logo": "../../../../images/landing/home-prouser/logo-tehran-pars.png"
+    },
+    "transactionType": "buy",
+    "price": 17066000000
+  },
+  {
+    "id": 2038,
+    "city": "shiraz",
+    "labelCity": "شیراز",
+    "district": 7,
+    "propertyType": "commercial",
+    "size": 277,
+    "bedrooms": 0,
+    "parking": 2,
+    "floor": 6,
+    "totalFloors": 7,
+    "releaseTime": "امروز",
+    "address": "خیابان مدرس، منطقه 7",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_3.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_3.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_7.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در شیراز - منطقه 7",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20038,
+    "ageBuilding": 13,
+    "securityFeatures": [
+      "دوربین مداربسته"
+    ],
+    "otherAmenities": [
+      "استخر"
+    ],
+    "visitTime": "روزهای کاری",
+    "neighborhood": "جنت‌آباد",
+    "block": "نسیم",
+    "shortLocation": "۲۷۷ متر، محدوده نیاوران، شهر شیراز",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "shared",
+    "documentTypeLabel": "مشاعی",
+    "elevator": 1,
+    "storage": 1,
+    "viewCount": 750,
+    "saveCount": 303,
+    "geographicalPosition": "دو بر",
+    "immediate": false,
+    "advisor": {
+      "name": "آتنا یزدی",
+      "profileImage": "../../../../images/landing/home-prouser/anahita-tabrizi.png",
+      "rating": 4,
+      "activeListings": 1,
+      "mobileNumber": "0961597249",
+      "officeNumber": "02168617856",
+      "office": "مشاور املاک البرز",
+      "logo": "../../../../images/landing/home-prouser/logo-tehran-pars.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 143000000,
+    "rent": 13000000
+  },
+  {
+    "id": 2039,
+    "city": "ahvaz",
+    "labelCity": "اهواز",
+    "district": 7,
+    "propertyType": "penthouse",
+    "size": 137,
+    "bedrooms": 4,
+    "parking": 2,
+    "floor": 7,
+    "totalFloors": 8,
+    "releaseTime": "امروز",
+    "address": "خیابان شریعتی، منطقه 7",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_7.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_3.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_4.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در اهواز - منطقه 7",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20039,
+    "ageBuilding": 25,
+    "securityFeatures": [
+      "دوربین مداربسته"
+    ],
+    "otherAmenities": [
+      "آنتن مرکزی"
+    ],
+    "visitTime": "روزهای تعطیل",
+    "neighborhood": "جنت‌آباد",
+    "block": "نسیم",
+    "shortLocation": "۱۳۷ متر، محدوده پونک، شهر اهواز",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 1,
+    "storage": 0,
+    "viewCount": 3589,
+    "saveCount": 237,
+    "geographicalPosition": "جنوبی",
+    "immediate": true,
+    "advisor": {
+      "name": "محمد علیپور",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 4.3,
+      "activeListings": 49,
+      "mobileNumber": "0993692537",
+      "officeNumber": "02179378928",
+      "office": "مشاور املاک توسی",
+      "logo": "../../../../images/landing/home-prouser/logo-tusi.png"
+    },
+    "transactionType": "buy",
+    "price": 10535000000
+  },
+  {
+    "id": 2040,
+    "city": "karaj",
+    "labelCity": "کرج",
+    "district": 8,
+    "propertyType": "garden_villa",
+    "size": 308,
+    "bedrooms": 2,
+    "parking": 0,
+    "floor": 11,
+    "totalFloors": 14,
+    "releaseTime": "۱ ماه پیش",
+    "address": "خیابان شریعتی، منطقه 8",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_9.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_4.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_4.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در کرج - منطقه 8",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20040,
+    "ageBuilding": 34,
+    "securityFeatures": [
+      "سیستم دزدگیر"
+    ],
+    "otherAmenities": [
+      "لاندری"
+    ],
+    "visitTime": "عصرها",
+    "neighborhood": "ظفر",
+    "block": "کوثر",
+    "shortLocation": "۳۰۸ متر، محدوده یوسف‌آباد، شهر کرج",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "shared",
+    "documentTypeLabel": "مشاعی",
+    "elevator": 1,
+    "storage": 1,
+    "viewCount": 7734,
+    "saveCount": 191,
+    "geographicalPosition": "غربی",
+    "immediate": false,
+    "advisor": {
+      "name": "محمدرضا ایزدیار",
+      "profileImage": "../../../../images/landing/home-prouser/mohammadreza-izadyar.png",
+      "rating": 3.4,
+      "activeListings": 36,
+      "mobileNumber": "0973780029",
+      "officeNumber": "02176609450",
+      "office": "مشاور املاک کریمی",
+      "logo": "../../../../images/landing/home-prouser/logo-dariush.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 438000000,
+    "rent": 15000000
+  },
+  {
+    "id": 2041,
+    "city": "qom",
+    "labelCity": "قم",
+    "district": 9,
+    "propertyType": "garden_villa",
+    "size": 539,
+    "bedrooms": 3,
+    "parking": 1,
+    "floor": 11,
+    "totalFloors": 3,
+    "releaseTime": "امروز",
+    "address": "خیابان کاشانی، منطقه 9",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_4.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_2.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_3.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در قم - منطقه 9",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20041,
+    "ageBuilding": 35,
+    "securityFeatures": [
+      "سیستم دزدگیر"
+    ],
+    "otherAmenities": [
+      "لاندری"
+    ],
+    "visitTime": "روزهای تعطیل",
+    "neighborhood": "نیاوران",
+    "block": "آفتاب",
+    "shortLocation": "۵۳۹ متر، محدوده صادقیه، شهر قم",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 1,
+    "storage": 0,
+    "viewCount": 5345,
+    "saveCount": 387,
+    "geographicalPosition": "غربی",
+    "immediate": true,
+    "advisor": {
+      "name": "محمدرضا ایزدیار",
+      "profileImage": "../../../../images/landing/home-prouser/mohammadreza-izadyar.png",
+      "rating": 3.4,
+      "activeListings": 36,
+      "mobileNumber": "0973780029",
+      "officeNumber": "02176609450",
+      "office": "مشاور املاک کریمی",
+      "logo": "../../../../images/landing/home-prouser/logo-dariush.png"
+    },
+    "transactionType": "buy",
+    "price": 42076000000
+  },
+  {
+    "id": 2042,
+    "city": "urmia",
+    "labelCity": "ارومیه",
+    "district": 9,
+    "propertyType": "commercial",
+    "size": 52,
+    "bedrooms": 0,
+    "parking": 1,
+    "floor": 2,
+    "totalFloors": 8,
+    "releaseTime": "امروز",
+    "address": "خیابان زند، منطقه 9",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_9.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_1.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_8.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در ارومیه - منطقه 9",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20042,
+    "ageBuilding": 39,
+    "securityFeatures": [
+      "سیستم اعلام حریق"
+    ],
+    "otherAmenities": [
+      "جکوزی"
+    ],
+    "visitTime": "روزهای تعطیل",
+    "neighborhood": "صادقیه",
+    "block": "سرو",
+    "shortLocation": "۵۲ متر، محدوده سعادت‌آباد، شهر ارومیه",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "shared",
+    "documentTypeLabel": "مشاعی",
+    "elevator": 0,
+    "storage": 1,
+    "viewCount": 5057,
+    "saveCount": 358,
+    "geographicalPosition": "جنوبی",
+    "immediate": true,
+    "advisor": {
+      "name": "نیما سرلک",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 2.4,
+      "activeListings": 43,
+      "mobileNumber": "0912798086",
+      "officeNumber": "02154878760",
+      "office": "مشاور املاک آزاد",
+      "logo": "../../../../images/landing/home-prouser/logo-mehr.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 310000000,
+    "rent": 19000000
+  },
+  {
+    "id": 2043,
+    "city": "yazd",
+    "labelCity": "یزد",
+    "district": 4,
+    "propertyType": "single_unit",
+    "size": 102,
+    "bedrooms": 2,
+    "parking": 2,
+    "floor": 3,
+    "totalFloors": 4,
+    "releaseTime": "۲ روز پیش",
+    "address": "خیابان مدرس، منطقه 4",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_3.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_9.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_5.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در یزد - منطقه 4",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20043,
+    "ageBuilding": 14,
+    "securityFeatures": [
+      "درب ضد سرقت"
+    ],
+    "otherAmenities": [
+      "استخر"
+    ],
+    "visitTime": "روزهای کاری",
+    "neighborhood": "فرهنگ‌شهر",
+    "block": "گلشهر",
+    "shortLocation": "۱۰۲ متر، محدوده ظفر، شهر یزد",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "shared",
+    "documentTypeLabel": "مشاعی",
+    "elevator": 0,
+    "storage": 0,
+    "viewCount": 7935,
+    "saveCount": 303,
+    "geographicalPosition": "سه بر",
+    "immediate": true,
+    "advisor": {
+      "name": "سارا شیبانی",
+      "profileImage": "../../../../images/landing/home-prouser/roya.png",
+      "rating": 4.4,
+      "activeListings": 37,
+      "mobileNumber": "0974684966",
+      "officeNumber": "02140386213",
+      "office": "مشاور املاک نیما",
+      "logo": "../../../../images/landing/home-prouser/logo-nima.png"
+    },
+    "transactionType": "buy",
+    "price": 2297000000
+  },
+  {
+    "id": 2044,
+    "city": "shomal",
+    "labelCity": "شمال",
+    "district": 9,
+    "propertyType": "garden_villa",
+    "size": 694,
+    "bedrooms": 1,
+    "parking": 2,
+    "floor": 8,
+    "totalFloors": 8,
+    "releaseTime": "۲ روز پیش",
+    "address": "خیابان زند، منطقه 9",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_6.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_10.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_1.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در شمال - منطقه 9",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20044,
+    "ageBuilding": 32,
+    "securityFeatures": [
+      "سیستم اعلام حریق"
+    ],
+    "otherAmenities": [
+      "جکوزی"
+    ],
+    "visitTime": "روزهای تعطیل",
+    "neighborhood": "فرهنگ‌شهر",
+    "block": "نسیم",
+    "shortLocation": "۶۹۴ متر، محدوده صادقیه، شهر شمال",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "shared",
+    "documentTypeLabel": "مشاعی",
+    "elevator": 1,
+    "storage": 0,
+    "viewCount": 5639,
+    "saveCount": 138,
+    "geographicalPosition": "غربی",
+    "immediate": true,
+    "advisor": {
+      "name": "نیما سرلک",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 2.4,
+      "activeListings": 43,
+      "mobileNumber": "0912798086",
+      "officeNumber": "02154878760",
+      "office": "مشاور املاک آزاد",
+      "logo": "../../../../images/landing/home-prouser/logo-mehr.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 573000000,
+    "rent": 7000000
+  },
+  {
+    "id": 2045,
+    "city": "tehran",
+    "labelCity": "تهران",
+    "district": 15,
+    "propertyType": "commercial",
+    "size": 133,
+    "bedrooms": 0,
+    "parking": 1,
+    "floor": 3,
+    "totalFloors": 6,
+    "releaseTime": "۲ ماه پیش",
+    "address": "خیابان نیایش، منطقه 15",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_7.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_8.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_5.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در تهران - منطقه 15",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20045,
+    "ageBuilding": 23,
+    "securityFeatures": [
+      "سیستم دزدگیر"
+    ],
+    "otherAmenities": [
+      "لاندری"
+    ],
+    "visitTime": "روزهای کاری",
+    "neighborhood": "جنت‌آباد",
+    "block": "سرو",
+    "shortLocation": "۱۳۳ متر، محدوده سعادت‌آباد، شهر تهران",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 0,
+    "storage": 0,
+    "viewCount": 742,
+    "saveCount": 67,
+    "geographicalPosition": "سه بر",
+    "immediate": false,
+    "advisor": {
+      "name": "محمدرضا ایزدیار",
+      "profileImage": "../../../../images/landing/home-prouser/mohammadreza-izadyar.png",
+      "rating": 3.4,
+      "activeListings": 36,
+      "mobileNumber": "0973780029",
+      "officeNumber": "02176609450",
+      "office": "مشاور املاک کریمی",
+      "logo": "../../../../images/landing/home-prouser/logo-dariush.png"
+    },
+    "transactionType": "buy",
+    "price": 8843000000
+  },
+  {
+    "id": 2046,
+    "city": "mashhad",
+    "labelCity": "مشهد",
+    "district": 7,
+    "propertyType": "villa",
+    "size": 368,
+    "bedrooms": 1,
+    "parking": 2,
+    "floor": 11,
+    "totalFloors": 12,
+    "releaseTime": "۲ هفته پیش",
+    "address": "خیابان زند، منطقه 7",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_7.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_9.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_3.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در مشهد - منطقه 7",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20046,
+    "ageBuilding": 24,
+    "securityFeatures": [
+      "نگهبان"
+    ],
+    "otherAmenities": [
+      "جکوزی"
+    ],
+    "visitTime": "عصرها",
+    "neighborhood": "هروی",
+    "block": "نسیم",
+    "shortLocation": "۳۶۸ متر، محدوده نیاوران، شهر مشهد",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "shared",
+    "documentTypeLabel": "مشاعی",
+    "elevator": 0,
+    "storage": 0,
+    "viewCount": 2295,
+    "saveCount": 70,
+    "geographicalPosition": "شمالی",
+    "immediate": true,
+    "advisor": {
+      "name": "امید بی‌پناه",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 3.4,
+      "activeListings": 13,
+      "mobileNumber": "0970108405",
+      "officeNumber": "02192538609",
+      "office": "مشاور املاک تهران‌ پارس",
+      "logo": "../../../../images/landing/home-prouser/logo-tehran-pars.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 376000000,
+    "rent": 3000000
+  },
+  {
+    "id": 2047,
+    "city": "isfahan",
+    "labelCity": "اصفهان",
+    "district": 3,
+    "propertyType": "garden_villa",
+    "size": 840,
+    "bedrooms": 4,
+    "parking": 0,
+    "floor": 9,
+    "totalFloors": 4,
+    "releaseTime": "۲ ماه پیش",
+    "address": "خیابان کریمخان، منطقه 3",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_5.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_10.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_3.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در اصفهان - منطقه 3",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20047,
+    "ageBuilding": 15,
+    "securityFeatures": [
+      "دوربین مداربسته"
+    ],
+    "otherAmenities": [
+      "بالکن"
+    ],
+    "visitTime": "عصرها",
+    "neighborhood": "فرهنگ‌شهر",
+    "block": "آفتاب",
+    "shortLocation": "۸۴۰ متر، محدوده شهرک غرب، شهر اصفهان",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 1,
+    "storage": 0,
+    "viewCount": 2968,
+    "saveCount": 304,
+    "geographicalPosition": "سه بر",
+    "immediate": true,
+    "advisor": {
+      "name": "حبیب فرجی",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 3.1,
+      "activeListings": 31,
+      "mobileNumber": "0914546388",
+      "officeNumber": "02178861031",
+      "office": "مشاور املاک ولیعصر",
+      "logo": "../../../../images/landing/home-prouser/logo-valiasr.png"
+    },
+    "transactionType": "buy",
+    "price": 52635000000
+  },
+  {
+    "id": 2048,
+    "city": "tabriz",
+    "labelCity": "تبریز",
+    "district": 2,
+    "propertyType": "villa",
+    "size": 330,
+    "bedrooms": 3,
+    "parking": 0,
+    "floor": 10,
+    "totalFloors": 4,
+    "releaseTime": "۱ ماه پیش",
+    "address": "خیابان قائم، منطقه 2",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_5.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_7.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_10.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در تبریز - منطقه 2",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20048,
+    "ageBuilding": 32,
+    "securityFeatures": [
+      "دوربین مداربسته"
+    ],
+    "otherAmenities": [
+      "بالکن"
+    ],
+    "visitTime": "عصرها",
+    "neighborhood": "صادقیه",
+    "block": "سرو",
+    "shortLocation": "۳۳۰ متر، محدوده سعادت‌آباد، شهر تبریز",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 1,
+    "storage": 0,
+    "viewCount": 709,
+    "saveCount": 483,
+    "geographicalPosition": "جنوبی",
+    "immediate": true,
+    "advisor": {
+      "name": "حبیب فرجی",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 3.1,
+      "activeListings": 31,
+      "mobileNumber": "0914546388",
+      "officeNumber": "02178861031",
+      "office": "مشاور املاک ولیعصر",
+      "logo": "../../../../images/landing/home-prouser/logo-valiasr.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 536000000,
+    "rent": 22000000
+  },
+  {
+    "id": 2049,
+    "city": "shiraz",
+    "labelCity": "شیراز",
+    "district": 3,
+    "propertyType": "villa",
+    "size": 369,
+    "bedrooms": 3,
+    "parking": 1,
+    "floor": 12,
+    "totalFloors": 10,
+    "releaseTime": "۱ ماه پیش",
+    "address": "خیابان سهروردی، منطقه 3",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_6.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_8.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_2.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در شیراز - منطقه 3",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20049,
+    "ageBuilding": 35,
+    "securityFeatures": [
+      "دوربین مداربسته"
+    ],
+    "otherAmenities": [
+      "بالکن"
+    ],
+    "visitTime": "عصرها",
+    "neighborhood": "یوسف‌آباد",
+    "block": "سرو",
+    "shortLocation": "۳۶۹ متر، محدوده صادقیه، شهر شیراز",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "shared",
+    "documentTypeLabel": "مشاعی",
+    "elevator": 1,
+    "storage": 0,
+    "viewCount": 5928,
+    "saveCount": 382,
+    "geographicalPosition": "غربی",
+    "immediate": true,
+    "advisor": {
+      "name": "حبیب فرجی",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 3.1,
+      "activeListings": 31,
+      "mobileNumber": "0914546388",
+      "officeNumber": "02178861031",
+      "office": "مشاور املاک ولیعصر",
+      "logo": "../../../../images/landing/home-prouser/logo-valiasr.png"
+    },
+    "transactionType": "buy",
+    "price": 13647000000
+  },
+  {
+    "id": 2050,
+    "city": "ahvaz",
+    "labelCity": "اهواز",
+    "district": 6,
+    "propertyType": "garden_villa",
+    "size": 762,
+    "bedrooms": 3,
+    "parking": 0,
+    "floor": 11,
+    "totalFloors": 14,
+    "releaseTime": "۲ روز پیش",
+    "address": "خیابان سهروردی، منطقه 6",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_7.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_1.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_4.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در اهواز - منطقه 6",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20050,
+    "ageBuilding": 29,
+    "securityFeatures": [
+      "سیستم اعلام حریق"
+    ],
+    "otherAmenities": [
+      "اینترنت مرکزی"
+    ],
+    "visitTime": "عصرها",
+    "neighborhood": "یوسف‌آباد",
+    "block": "آفتاب",
+    "shortLocation": "۷۶۲ متر، محدوده هروی، شهر اهواز",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 1,
+    "storage": 1,
+    "viewCount": 2754,
+    "saveCount": 195,
+    "geographicalPosition": "شرقی",
+    "immediate": true,
+    "advisor": {
+      "name": "حسام فدایی",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 1.2,
+      "activeListings": 5,
+      "mobileNumber": "0912891261",
+      "officeNumber": "02157326865",
+      "office": "مشاور املاک توسی",
+      "logo": "../../../../images/landing/home-prouser/logo-tusi.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 356000000,
+    "rent": 19000000
+  },
+  {
+    "id": 2051,
+    "city": "karaj",
+    "labelCity": "کرج",
+    "district": 5,
+    "propertyType": "land",
+    "size": 915,
+    "bedrooms": 0,
+    "parking": 2,
+    "floor": 4,
+    "totalFloors": 10,
+    "releaseTime": "۲ روز پیش",
+    "address": "خیابان سهروردی، منطقه 5",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_7.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_6.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_6.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در کرج - منطقه 5",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20051,
+    "ageBuilding": 24,
+    "securityFeatures": [
+      "دوربین مداربسته"
+    ],
+    "otherAmenities": [
+      "بالکن"
+    ],
+    "visitTime": "روزهای کاری",
+    "neighborhood": "پونک",
+    "block": "نسیم",
+    "shortLocation": "۹۱۵ متر، محدوده یوسف‌آباد، شهر کرج",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 0,
+    "storage": 1,
+    "viewCount": 4827,
+    "saveCount": 215,
+    "geographicalPosition": "جنوبی",
+    "immediate": false,
+    "advisor": {
+      "name": "حبیب فرجی",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 3.1,
+      "activeListings": 31,
+      "mobileNumber": "0914546388",
+      "officeNumber": "02178861031",
+      "office": "مشاور املاک ولیعصر",
+      "logo": "../../../../images/landing/home-prouser/logo-valiasr.png"
+    },
+    "transactionType": "buy",
+    "price": 38828000000
+  },
+  {
+    "id": 2052,
+    "city": "qom",
+    "labelCity": "قم",
+    "district": 8,
+    "propertyType": "penthouse",
+    "size": 241,
+    "bedrooms": 3,
+    "parking": 1,
+    "floor": 11,
+    "totalFloors": 14,
+    "releaseTime": "۲ ماه پیش",
+    "address": "خیابان نیایش، منطقه 8",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_2.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_9.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_1.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در قم - منطقه 8",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20052,
+    "ageBuilding": 10,
+    "securityFeatures": [
+      "سیستم دزدگیر"
+    ],
+    "otherAmenities": [
+      "لابی"
+    ],
+    "visitTime": "تمام روزها",
+    "neighborhood": "جنت‌آباد",
+    "block": "آفتاب",
+    "shortLocation": "۲۴۱ متر، محدوده یوسف‌آباد، شهر قم",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 1,
+    "storage": 1,
+    "viewCount": 2436,
+    "saveCount": 354,
+    "geographicalPosition": "شرقی",
+    "immediate": true,
+    "advisor": {
+      "name": "پویان موحد",
+      "profileImage": "../../../../images/landing/home-prouser/hamed-tavakoli.png",
+      "rating": 2.3,
+      "activeListings": 36,
+      "mobileNumber": "0973527330",
+      "officeNumber": "02115406786",
+      "office": "مشاور املاک کریمی",
+      "logo": "../../../../images/landing/home-prouser/logo-dariush.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 104000000,
+    "rent": 16000000
+  },
+  {
+    "id": 2053,
+    "city": "urmia",
+    "labelCity": "ارومیه",
+    "district": 6,
+    "propertyType": "land",
+    "size": 776,
+    "bedrooms": 0,
+    "parking": 2,
+    "floor": 4,
+    "totalFloors": 11,
+    "releaseTime": "۲ ماه پیش",
+    "address": "خیابان نیایش، منطقه 6",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_6.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_9.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_1.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در ارومیه - منطقه 6",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20053,
+    "ageBuilding": 6,
+    "securityFeatures": [
+      "سیستم اعلام حریق"
+    ],
+    "otherAmenities": [
+      "باربیکیو"
+    ],
+    "visitTime": "روزهای کاری",
+    "neighborhood": "سعادت‌آباد",
+    "block": "گلشهر",
+    "shortLocation": "۷۷۶ متر، محدوده ظفر، شهر ارومیه",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "shared",
+    "documentTypeLabel": "مشاعی",
+    "elevator": 0,
+    "storage": 0,
+    "viewCount": 7409,
+    "saveCount": 124,
+    "geographicalPosition": "غربی",
+    "immediate": false,
+    "advisor": {
+      "name": "بهروز تهرانی",
+      "profileImage": "../../../../images/landing/home-prouser/habib-faragi.png",
+      "rating": 1.7,
+      "activeListings": 4,
+      "mobileNumber": "0954982353",
+      "officeNumber": "02188737132",
+      "office": "مشاور املاک نیما",
+      "logo": "../../../../images/landing/home-prouser/logo-nima.png"
+    },
+    "transactionType": "buy",
+    "price": 33021000000
+  },
+  {
+    "id": 2054,
+    "city": "yazd",
+    "labelCity": "یزد",
+    "district": 8,
+    "propertyType": "farm",
+    "size": 1205,
+    "bedrooms": 2,
+    "parking": 1,
+    "floor": 9,
+    "totalFloors": 14,
+    "releaseTime": "۲ روز پیش",
+    "address": "خیابان جمهوری، منطقه 8",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_1.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_5.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_2.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در یزد - منطقه 8",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20054,
+    "ageBuilding": 6,
+    "securityFeatures": [
+      "درب ضد سرقت"
+    ],
+    "otherAmenities": [
+      "باربیکیو"
+    ],
+    "visitTime": "روزهای کاری",
+    "neighborhood": "جنت‌آباد",
+    "block": "گلشهر",
+    "shortLocation": "۱۲۰۵ متر، محدوده یوسف‌آباد، شهر یزد",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "shared",
+    "documentTypeLabel": "مشاعی",
+    "elevator": 1,
+    "storage": 1,
+    "viewCount": 3005,
+    "saveCount": 84,
+    "geographicalPosition": "شرقی",
+    "immediate": false,
+    "advisor": {
+      "name": "علی پرتو",
+      "profileImage": "../../../../images/landing/home-prouser/hamed-tavakoli.png",
+      "rating": 4.4,
+      "activeListings": 13,
+      "mobileNumber": "0926714064",
+      "officeNumber": "02157442629",
+      "office": "مشاور املاک کریمی",
+      "logo": "../../../../images/landing/home-prouser/logo-dariush.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 50000000,
+    "rent": 7000000
+  },
+  {
+    "id": 2055,
+    "city": "shomal",
+    "labelCity": "شمال",
+    "district": 7,
+    "propertyType": "office",
+    "size": 56,
+    "bedrooms": 3,
+    "parking": 2,
+    "floor": 3,
+    "totalFloors": 5,
+    "releaseTime": "۱ هفته پیش",
+    "address": "خیابان مدرس، منطقه 7",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_4.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_7.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_5.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در شمال - منطقه 7",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20055,
+    "ageBuilding": 33,
+    "securityFeatures": [
+      "سیستم دزدگیر"
+    ],
+    "otherAmenities": [
+      "لابی"
+    ],
+    "visitTime": "روزهای کاری",
+    "neighborhood": "نیاوران",
+    "block": "نسیم",
+    "shortLocation": "۵۶ متر، محدوده هروی، شهر شمال",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 1,
+    "storage": 1,
+    "viewCount": 5588,
+    "saveCount": 172,
+    "geographicalPosition": "غربی",
+    "immediate": true,
+    "advisor": {
+      "name": "پویان موحد",
+      "profileImage": "../../../../images/landing/home-prouser/hamed-tavakoli.png",
+      "rating": 2.3,
+      "activeListings": 36,
+      "mobileNumber": "0973527330",
+      "officeNumber": "02115406786",
+      "office": "مشاور املاک کریمی",
+      "logo": "../../../../images/landing/home-prouser/logo-dariush.png"
+    },
+    "transactionType": "buy",
+    "price": 1003000000
+  },
+  {
+    "id": 2056,
+    "city": "tehran",
+    "labelCity": "تهران",
+    "district": 16,
+    "propertyType": "land",
+    "size": 803,
+    "bedrooms": 0,
+    "parking": 1,
+    "floor": 6,
+    "totalFloors": 5,
+    "releaseTime": "۲ هفته پیش",
+    "address": "خیابان سهروردی، منطقه 16",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_6.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_7.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_4.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در تهران - منطقه 16",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20056,
+    "ageBuilding": 28,
+    "securityFeatures": [
+      "نگهبان"
+    ],
+    "otherAmenities": [
+      "جکوزی"
+    ],
+    "visitTime": "عصرها",
+    "neighborhood": "فرهنگ‌شهر",
+    "block": "سرو",
+    "shortLocation": "۸۰۳ متر، محدوده فرهنگ‌شهر، شهر تهران",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "shared",
+    "documentTypeLabel": "مشاعی",
+    "elevator": 1,
+    "storage": 1,
+    "viewCount": 6969,
+    "saveCount": 424,
+    "geographicalPosition": "جنوبی",
+    "immediate": true,
+    "advisor": {
+      "name": "امید بی‌پناه",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 3.4,
+      "activeListings": 13,
+      "mobileNumber": "0970108405",
+      "officeNumber": "02192538609",
+      "office": "مشاور املاک تهران‌ پارس",
+      "logo": "../../../../images/landing/home-prouser/logo-tehran-pars.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 545000000,
+    "rent": 12000000
+  },
+  {
+    "id": 2057,
+    "city": "mashhad",
+    "labelCity": "مشهد",
+    "district": 2,
+    "propertyType": "farm",
+    "size": 3890,
+    "bedrooms": 4,
+    "parking": 1,
+    "floor": 7,
+    "totalFloors": 6,
+    "releaseTime": "۱ ماه پیش",
+    "address": "خیابان قائم، منطقه 2",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_10.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_2.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_8.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در مشهد - منطقه 2",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20057,
+    "ageBuilding": 27,
+    "securityFeatures": [
+      "دوربین مداربسته"
+    ],
+    "otherAmenities": [
+      "بالکن"
+    ],
+    "visitTime": "عصرها",
+    "neighborhood": "جنت‌آباد",
+    "block": "کوثر",
+    "shortLocation": "۳۸۹۰ متر، محدوده فرهنگ‌شهر، شهر مشهد",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 0,
+    "storage": 1,
+    "viewCount": 8994,
+    "saveCount": 431,
+    "geographicalPosition": "سه بر",
+    "immediate": false,
+    "advisor": {
+      "name": "حبیب فرجی",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 3.1,
+      "activeListings": 31,
+      "mobileNumber": "0914546388",
+      "officeNumber": "02178861031",
+      "office": "مشاور املاک ولیعصر",
+      "logo": "../../../../images/landing/home-prouser/logo-valiasr.png"
+    },
+    "transactionType": "buy",
+    "price": 352812000000
+  },
+  {
+    "id": 2058,
+    "city": "isfahan",
+    "labelCity": "اصفهان",
+    "district": 7,
+    "propertyType": "office",
+    "size": 184,
+    "bedrooms": 1,
+    "parking": 1,
+    "floor": 10,
+    "totalFloors": 11,
+    "releaseTime": "۱ ماه پیش",
+    "address": "خیابان مدرس، منطقه 7",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_2.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_2.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_7.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در اصفهان - منطقه 7",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20058,
+    "ageBuilding": 11,
+    "securityFeatures": [
+      "سیستم دزدگیر"
+    ],
+    "otherAmenities": [
+      "لابی"
+    ],
+    "visitTime": "روزهای کاری",
+    "neighborhood": "جنت‌آباد",
+    "block": "نسیم",
+    "shortLocation": "۱۸۴ متر، محدوده صادقیه، شهر اصفهان",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 0,
+    "storage": 1,
+    "viewCount": 8657,
+    "saveCount": 358,
+    "geographicalPosition": "غربی",
+    "immediate": true,
+    "advisor": {
+      "name": "پویان موحد",
+      "profileImage": "../../../../images/landing/home-prouser/hamed-tavakoli.png",
+      "rating": 2.3,
+      "activeListings": 36,
+      "mobileNumber": "0973527330",
+      "officeNumber": "02115406786",
+      "office": "مشاور املاک کریمی",
+      "logo": "../../../../images/landing/home-prouser/logo-dariush.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 455000000,
+    "rent": 25000000
+  },
+  {
+    "id": 2059,
+    "city": "tabriz",
+    "labelCity": "تبریز",
+    "district": 4,
+    "propertyType": "land",
+    "size": 584,
+    "bedrooms": 0,
+    "parking": 2,
+    "floor": 4,
+    "totalFloors": 12,
+    "releaseTime": "۱ هفته پیش",
+    "address": "خیابان انقلاب، منطقه 4",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_4.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_3.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_9.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در تبریز - منطقه 4",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20059,
+    "ageBuilding": 10,
+    "securityFeatures": [
+      "درب ضد سرقت"
+    ],
+    "otherAmenities": [
+      "باربیکیو"
+    ],
+    "visitTime": "روزهای کاری",
+    "neighborhood": "نیاوران",
+    "block": "نسیم",
+    "shortLocation": "۵۸۴ متر، محدوده هروی، شهر تبریز",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 1,
+    "storage": 0,
+    "viewCount": 6233,
+    "saveCount": 185,
+    "geographicalPosition": "دو بر",
+    "immediate": true,
+    "advisor": {
+      "name": "علی پرتو",
+      "profileImage": "../../../../images/landing/home-prouser/hamed-tavakoli.png",
+      "rating": 4.4,
+      "activeListings": 13,
+      "mobileNumber": "0926714064",
+      "officeNumber": "02157442629",
+      "office": "مشاور املاک کریمی",
+      "logo": "../../../../images/landing/home-prouser/logo-dariush.png"
+    },
+    "transactionType": "buy",
+    "price": 35866000000
+  },
+  {
+    "id": 2060,
+    "city": "shiraz",
+    "labelCity": "شیراز",
+    "district": 4,
+    "propertyType": "penthouse",
+    "size": 226,
+    "bedrooms": 2,
+    "parking": 2,
+    "floor": 7,
+    "totalFloors": 13,
+    "releaseTime": "۲ ماه پیش",
+    "address": "خیابان کریمخان، منطقه 4",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_9.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_3.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_3.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در شیراز - منطقه 4",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20060,
+    "ageBuilding": 40,
+    "securityFeatures": [
+      "سیستم دزدگیر"
+    ],
+    "otherAmenities": [
+      "سونا"
+    ],
+    "visitTime": "روزهای تعطیل",
+    "neighborhood": "شهرک غرب",
+    "block": "نسیم",
+    "shortLocation": "۲۲۶ متر، محدوده سعادت‌آباد، شهر شیراز",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 0,
+    "storage": 0,
+    "viewCount": 578,
+    "saveCount": 400,
+    "geographicalPosition": "دو بر",
+    "immediate": true,
+    "advisor": {
+      "name": "نازی فرهنگی",
+      "profileImage": "../../../../images/landing/home-prouser/roya.png",
+      "rating": 4.1,
+      "activeListings": 12,
+      "mobileNumber": "0941069525",
+      "officeNumber": "02192566005",
+      "office": "مشاور املاک توسی",
+      "logo": "../../../../images/landing/home-prouser/logo-tusi.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 376000000,
+    "rent": 21000000
+  },
+  {
+    "id": 2061,
+    "city": "ahvaz",
+    "labelCity": "اهواز",
+    "district": 5,
+    "propertyType": "land",
+    "size": 905,
+    "bedrooms": 0,
+    "parking": 1,
+    "floor": 3,
+    "totalFloors": 10,
+    "releaseTime": "۲ هفته پیش",
+    "address": "خیابان چمران، منطقه 5",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_10.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_3.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_5.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در اهواز - منطقه 5",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20061,
+    "ageBuilding": 37,
+    "securityFeatures": [
+      "سیستم دزدگیر"
+    ],
+    "otherAmenities": [
+      "لاندری"
+    ],
+    "visitTime": "تمام روزها",
+    "neighborhood": "سعادت‌آباد",
+    "block": "سرو",
+    "shortLocation": "۹۰۵ متر، محدوده نیاوران، شهر اهواز",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 0,
+    "storage": 0,
+    "viewCount": 1959,
+    "saveCount": 286,
+    "geographicalPosition": "شرقی",
+    "immediate": false,
+    "advisor": {
+      "name": "ماندانا غفاری",
+      "profileImage": "../../../../images/landing/home-prouser/roya.png",
+      "rating": 3.5,
+      "activeListings": 6,
+      "mobileNumber": "0931402241",
+      "officeNumber": "02170430207",
+      "office": "مشاور املاک آزاد",
+      "logo": "../../../../images/landing/home-prouser/logo-mehr.png"
+    },
+    "transactionType": "buy",
+    "price": 38633000000
+  },
+  {
+    "id": 2062,
+    "city": "karaj",
+    "labelCity": "کرج",
+    "district": 3,
+    "propertyType": "farm",
+    "size": 3428,
+    "bedrooms": 2,
+    "parking": 0,
+    "floor": 1,
+    "totalFloors": 13,
+    "releaseTime": "۲ روز پیش",
+    "address": "خیابان مدرس، منطقه 3",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_2.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_5.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_6.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در کرج - منطقه 3",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20062,
+    "ageBuilding": 11,
+    "securityFeatures": [
+      "نگهبان"
+    ],
+    "otherAmenities": [
+      "جکوزی"
+    ],
+    "visitTime": "عصرها",
+    "neighborhood": "صادقیه",
+    "block": "گلشهر",
+    "shortLocation": "۳۴۲۸ متر، محدوده نیاوران، شهر کرج",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 1,
+    "storage": 0,
+    "viewCount": 796,
+    "saveCount": 299,
+    "geographicalPosition": "دو بر",
+    "immediate": false,
+    "advisor": {
+      "name": "امید بی‌پناه",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 3.4,
+      "activeListings": 13,
+      "mobileNumber": "0970108405",
+      "officeNumber": "02192538609",
+      "office": "مشاور املاک تهران‌ پارس",
+      "logo": "../../../../images/landing/home-prouser/logo-tehran-pars.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 537000000,
+    "rent": 16000000
+  },
+  {
+    "id": 2063,
+    "city": "qom",
+    "labelCity": "قم",
+    "district": 5,
+    "propertyType": "land",
+    "size": 360,
+    "bedrooms": 0,
+    "parking": 0,
+    "floor": 1,
+    "totalFloors": 3,
+    "releaseTime": "۱ ماه پیش",
+    "address": "خیابان امام خمینی، منطقه 5",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_3.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_9.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_2.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در قم - منطقه 5",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20063,
+    "ageBuilding": 6,
+    "securityFeatures": [
+      "سیستم اعلام حریق"
+    ],
+    "otherAmenities": [
+      "اینترنت مرکزی"
+    ],
+    "visitTime": "تمام روزها",
+    "neighborhood": "صادقیه",
+    "block": "کوثر",
+    "shortLocation": "۳۶۰ متر، محدوده یوسف‌آباد، شهر قم",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 1,
+    "storage": 1,
+    "viewCount": 3579,
+    "saveCount": 76,
+    "geographicalPosition": "شرقی",
+    "immediate": true,
+    "advisor": {
+      "name": "حسام فدایی",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 1.2,
+      "activeListings": 5,
+      "mobileNumber": "0912891261",
+      "officeNumber": "02157326865",
+      "office": "مشاور املاک توسی",
+      "logo": "../../../../images/landing/home-prouser/logo-tusi.png"
+    },
+    "transactionType": "buy",
+    "price": 37580000000
+  },
+  {
+    "id": 2064,
+    "city": "urmia",
+    "labelCity": "ارومیه",
+    "district": 6,
+    "propertyType": "penthouse",
+    "size": 280,
+    "bedrooms": 3,
+    "parking": 0,
+    "floor": 4,
+    "totalFloors": 10,
+    "releaseTime": "۱ ماه پیش",
+    "address": "خیابان جمهوری، منطقه 6",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_2.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_5.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_7.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در ارومیه - منطقه 6",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20064,
+    "ageBuilding": 21,
+    "securityFeatures": [
+      "نگهبان"
+    ],
+    "otherAmenities": [
+      "بالکن"
+    ],
+    "visitTime": "تمام روزها",
+    "neighborhood": "فرهنگ‌شهر",
+    "block": "کوثر",
+    "shortLocation": "۲۸۰ متر، محدوده پونک، شهر ارومیه",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "shared",
+    "documentTypeLabel": "مشاعی",
+    "elevator": 0,
+    "storage": 1,
+    "viewCount": 8052,
+    "saveCount": 418,
+    "geographicalPosition": "سه بر",
+    "immediate": false,
+    "advisor": {
+      "name": "حامد توکلی",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 3.7,
+      "activeListings": 13,
+      "mobileNumber": "0920110582",
+      "officeNumber": "02157121827",
+      "office": "مشاور املاک تهران‌ پارس",
+      "logo": "../../../../images/landing/home-prouser/logo-tehran-pars.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 480000000,
+    "rent": 23000000
+  },
+  {
+    "id": 2065,
+    "city": "yazd",
+    "labelCity": "یزد",
+    "district": 3,
+    "propertyType": "commercial",
+    "size": 260,
+    "bedrooms": 0,
+    "parking": 1,
+    "floor": 0,
+    "totalFloors": 15,
+    "releaseTime": "۲ روز پیش",
+    "address": "خیابان مدرس، منطقه 3",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_3.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_9.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_4.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در یزد - منطقه 3",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20065,
+    "ageBuilding": 10,
+    "securityFeatures": [
+      "نگهبان"
+    ],
+    "otherAmenities": [
+      "جکوزی"
+    ],
+    "visitTime": "روزهای تعطیل",
+    "neighborhood": "شهرک غرب",
+    "block": "سرو",
+    "shortLocation": "۲۶۰ متر، محدوده پونک، شهر یزد",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 1,
+    "storage": 0,
+    "viewCount": 7768,
+    "saveCount": 30,
+    "geographicalPosition": "شمالی",
+    "immediate": true,
+    "advisor": {
+      "name": "امید بی‌پناه",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 3.4,
+      "activeListings": 13,
+      "mobileNumber": "0970108405",
+      "officeNumber": "02192538609",
+      "office": "مشاور املاک تهران‌ پارس",
+      "logo": "../../../../images/landing/home-prouser/logo-tehran-pars.png"
+    },
+    "transactionType": "buy",
+    "price": 23548000000
+  },
+  {
+    "id": 2066,
+    "city": "shomal",
+    "labelCity": "شمال",
+    "district": 9,
+    "propertyType": "office",
+    "size": 240,
+    "bedrooms": 1,
+    "parking": 2,
+    "floor": 2,
+    "totalFloors": 11,
+    "releaseTime": "۱ ماه پیش",
+    "address": "خیابان زند، منطقه 9",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_10.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_9.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_1.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در شمال - منطقه 9",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20066,
+    "ageBuilding": 26,
+    "securityFeatures": [
+      "سیستم اعلام حریق"
+    ],
+    "otherAmenities": [
+      "جکوزی"
+    ],
+    "visitTime": "روزهای تعطیل",
+    "neighborhood": "جنت‌آباد",
+    "block": "سرو",
+    "shortLocation": "۲۴۰ متر، محدوده فرهنگ‌شهر، شهر شمال",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "shared",
+    "documentTypeLabel": "مشاعی",
+    "elevator": 1,
+    "storage": 0,
+    "viewCount": 4076,
+    "saveCount": 22,
+    "geographicalPosition": "شرقی",
+    "immediate": true,
+    "advisor": {
+      "name": "نیما سرلک",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 2.4,
+      "activeListings": 43,
+      "mobileNumber": "0912798086",
+      "officeNumber": "02154878760",
+      "office": "مشاور املاک آزاد",
+      "logo": "../../../../images/landing/home-prouser/logo-mehr.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 330000000,
+    "rent": 13000000
+  },
+  {
+    "id": 2067,
+    "city": "tehran",
+    "labelCity": "تهران",
+    "district": 16,
+    "propertyType": "penthouse",
+    "size": 313,
+    "bedrooms": 3,
+    "parking": 2,
+    "floor": 3,
+    "totalFloors": 7,
+    "releaseTime": "۱ هفته پیش",
+    "address": "خیابان قائم، منطقه 16",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_6.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_7.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_2.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در تهران - منطقه 16",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20067,
+    "ageBuilding": 19,
+    "securityFeatures": [
+      "سیستم دزدگیر"
+    ],
+    "otherAmenities": [
+      "لاندری"
+    ],
+    "visitTime": "عصرها",
+    "neighborhood": "شهرک غرب",
+    "block": "گلشهر",
+    "shortLocation": "۳۱۳ متر، محدوده سعادت‌آباد، شهر تهران",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "shared",
+    "documentTypeLabel": "مشاعی",
+    "elevator": 1,
+    "storage": 0,
+    "viewCount": 1243,
+    "saveCount": 137,
+    "geographicalPosition": "غربی",
+    "immediate": true,
+    "advisor": {
+      "name": "محمدرضا ایزدیار",
+      "profileImage": "../../../../images/landing/home-prouser/mohammadreza-izadyar.png",
+      "rating": 3.4,
+      "activeListings": 36,
+      "mobileNumber": "0973780029",
+      "officeNumber": "02176609450",
+      "office": "مشاور املاک کریمی",
+      "logo": "../../../../images/landing/home-prouser/logo-dariush.png"
+    },
+    "transactionType": "buy",
+    "price": 35089000000
+  },
+  {
+    "id": 2068,
+    "city": "mashhad",
+    "labelCity": "مشهد",
+    "district": 4,
+    "propertyType": "apartment",
+    "size": 167,
+    "bedrooms": 2,
+    "parking": 2,
+    "floor": 6,
+    "totalFloors": 8,
+    "releaseTime": "۲ روز پیش",
+    "address": "خیابان نیایش، منطقه 4",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_7.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_7.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_8.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در مشهد - منطقه 4",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20068,
+    "ageBuilding": 37,
+    "securityFeatures": [
+      "دوربین مداربسته"
+    ],
+    "otherAmenities": [
+      "آنتن مرکزی"
+    ],
+    "visitTime": "روزهای تعطیل",
+    "neighborhood": "فرهنگ‌شهر",
+    "block": "سرو",
+    "shortLocation": "۱۶۷ متر، محدوده یوسف‌آباد، شهر مشهد",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "shared",
+    "documentTypeLabel": "مشاعی",
+    "elevator": 1,
+    "storage": 1,
+    "viewCount": 3577,
+    "saveCount": 153,
+    "geographicalPosition": "جنوبی",
+    "immediate": true,
+    "advisor": {
+      "name": "محمد علیپور",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 4.3,
+      "activeListings": 49,
+      "mobileNumber": "0993692537",
+      "officeNumber": "02179378928",
+      "office": "مشاور املاک توسی",
+      "logo": "../../../../images/landing/home-prouser/logo-tusi.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 177000000,
+    "rent": 3000000
+  },
+  {
+    "id": 2069,
+    "city": "isfahan",
+    "labelCity": "اصفهان",
+    "district": 9,
+    "propertyType": "farm",
+    "size": 3352,
+    "bedrooms": 4,
+    "parking": 0,
+    "floor": 9,
+    "totalFloors": 9,
+    "releaseTime": "۱ ماه پیش",
+    "address": "خیابان سهروردی، منطقه 9",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_2.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_1.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_3.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در اصفهان - منطقه 9",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20069,
+    "ageBuilding": 38,
+    "securityFeatures": [
+      "دوربین مداربسته"
+    ],
+    "otherAmenities": [
+      "آنتن مرکزی"
+    ],
+    "visitTime": "روزهای کاری",
+    "neighborhood": "پونک",
+    "block": "سرو",
+    "shortLocation": "۳۳۵۲ متر، محدوده صادقیه، شهر اصفهان",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 0,
+    "storage": 0,
+    "viewCount": 8622,
+    "saveCount": 80,
+    "geographicalPosition": "سه بر",
+    "immediate": false,
+    "advisor": {
+      "name": "محمد علیپور",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 4.3,
+      "activeListings": 49,
+      "mobileNumber": "0993692537",
+      "officeNumber": "02179378928",
+      "office": "مشاور املاک توسی",
+      "logo": "../../../../images/landing/home-prouser/logo-tusi.png"
+    },
+    "transactionType": "buy",
+    "price": 162544000000
+  },
+  {
+    "id": 2070,
+    "city": "tabriz",
+    "labelCity": "تبریز",
+    "district": 4,
+    "propertyType": "office",
+    "size": 165,
+    "bedrooms": 1,
+    "parking": 2,
+    "floor": 3,
+    "totalFloors": 10,
+    "releaseTime": "۱ هفته پیش",
+    "address": "خیابان امام خمینی، منطقه 4",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_7.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_9.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_4.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در تبریز - منطقه 4",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20070,
+    "ageBuilding": 20,
+    "securityFeatures": [
+      "نگهبان"
+    ],
+    "otherAmenities": [
+      "جکوزی"
+    ],
+    "visitTime": "روزهای تعطیل",
+    "neighborhood": "فرهنگ‌شهر",
+    "block": "نسیم",
+    "shortLocation": "۱۶۵ متر، محدوده سعادت‌آباد، شهر تبریز",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 1,
+    "storage": 1,
+    "viewCount": 5152,
+    "saveCount": 81,
+    "geographicalPosition": "دو بر",
+    "immediate": true,
+    "advisor": {
+      "name": "امید بی‌پناه",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 3.4,
+      "activeListings": 13,
+      "mobileNumber": "0970108405",
+      "officeNumber": "02192538609",
+      "office": "مشاور املاک تهران‌ پارس",
+      "logo": "../../../../images/landing/home-prouser/logo-tehran-pars.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 241000000,
+    "rent": 3000000
+  },
+  {
+    "id": 2071,
+    "city": "shiraz",
+    "labelCity": "شیراز",
+    "district": 3,
+    "propertyType": "garden_villa",
+    "size": 862,
+    "bedrooms": 2,
+    "parking": 0,
+    "floor": 5,
+    "totalFloors": 8,
+    "releaseTime": "امروز",
+    "address": "خیابان زند، منطقه 3",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_3.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_4.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_9.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در شیراز - منطقه 3",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20071,
+    "ageBuilding": 2,
+    "securityFeatures": [
+      "نگهبان"
+    ],
+    "otherAmenities": [
+      "جکوزی"
+    ],
+    "visitTime": "تمام روزها",
+    "neighborhood": "نیاوران",
+    "block": "گلشهر",
+    "shortLocation": "۸۶۲ متر، محدوده صادقیه، شهر شیراز",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "shared",
+    "documentTypeLabel": "مشاعی",
+    "elevator": 1,
+    "storage": 0,
+    "viewCount": 8190,
+    "saveCount": 415,
+    "geographicalPosition": "دو بر",
+    "immediate": true,
+    "advisor": {
+      "name": "امید بی‌پناه",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 3.4,
+      "activeListings": 13,
+      "mobileNumber": "0970108405",
+      "officeNumber": "02192538609",
+      "office": "مشاور املاک تهران‌ پارس",
+      "logo": "../../../../images/landing/home-prouser/logo-tehran-pars.png"
+    },
+    "transactionType": "buy",
+    "price": 48312000000
+  },
+  {
+    "id": 2072,
+    "city": "ahvaz",
+    "labelCity": "اهواز",
+    "district": 6,
+    "propertyType": "office",
+    "size": 125,
+    "bedrooms": 4,
+    "parking": 1,
+    "floor": 4,
+    "totalFloors": 10,
+    "releaseTime": "۱ ماه پیش",
+    "address": "خیابان زند، منطقه 6",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_8.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_5.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_2.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در اهواز - منطقه 6",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20072,
+    "ageBuilding": 18,
+    "securityFeatures": [
+      "درب ضد سرقت"
+    ],
+    "otherAmenities": [
+      "باربیکیو"
+    ],
+    "visitTime": "تمام روزها",
+    "neighborhood": "هروی",
+    "block": "گلشهر",
+    "shortLocation": "۱۲۵ متر، محدوده پونک، شهر اهواز",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "shared",
+    "documentTypeLabel": "مشاعی",
+    "elevator": 1,
+    "storage": 0,
+    "viewCount": 6195,
+    "saveCount": 246,
+    "geographicalPosition": "شمالی",
+    "immediate": true,
+    "advisor": {
+      "name": "علی پرتو",
+      "profileImage": "../../../../images/landing/home-prouser/hamed-tavakoli.png",
+      "rating": 4.4,
+      "activeListings": 13,
+      "mobileNumber": "0926714064",
+      "officeNumber": "02157442629",
+      "office": "مشاور املاک کریمی",
+      "logo": "../../../../images/landing/home-prouser/logo-dariush.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 542000000,
+    "rent": 21000000
+  },
+  {
+    "id": 2073,
+    "city": "karaj",
+    "labelCity": "کرج",
+    "district": 8,
+    "propertyType": "penthouse",
+    "size": 123,
+    "bedrooms": 4,
+    "parking": 0,
+    "floor": 7,
+    "totalFloors": 14,
+    "releaseTime": "۱ هفته پیش",
+    "address": "خیابان زند، منطقه 8",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_4.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_9.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_3.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در کرج - منطقه 8",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20073,
+    "ageBuilding": 35,
+    "securityFeatures": [
+      "سیستم دزدگیر"
+    ],
+    "otherAmenities": [
+      "لابی"
+    ],
+    "visitTime": "تمام روزها",
+    "neighborhood": "صادقیه",
+    "block": "گلشهر",
+    "shortLocation": "۱۲۳ متر، محدوده پونک، شهر کرج",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "shared",
+    "documentTypeLabel": "مشاعی",
+    "elevator": 1,
+    "storage": 1,
+    "viewCount": 6074,
+    "saveCount": 296,
+    "geographicalPosition": "شرقی",
+    "immediate": true,
+    "advisor": {
+      "name": "پویان موحد",
+      "profileImage": "../../../../images/landing/home-prouser/hamed-tavakoli.png",
+      "rating": 2.3,
+      "activeListings": 36,
+      "mobileNumber": "0973527330",
+      "officeNumber": "02115406786",
+      "office": "مشاور املاک کریمی",
+      "logo": "../../../../images/landing/home-prouser/logo-dariush.png"
+    },
+    "transactionType": "buy",
+    "price": 2500000000
+  },
+  {
+    "id": 2074,
+    "city": "qom",
+    "labelCity": "قم",
+    "district": 7,
+    "propertyType": "farm",
+    "size": 3535,
+    "bedrooms": 4,
+    "parking": 2,
+    "floor": 9,
+    "totalFloors": 3,
+    "releaseTime": "۱ ماه پیش",
+    "address": "خیابان کریمخان، منطقه 7",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_6.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_3.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_9.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در قم - منطقه 7",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20074,
+    "ageBuilding": 8,
+    "securityFeatures": [
+      "نگهبان"
+    ],
+    "otherAmenities": [
+      "جکوزی"
+    ],
+    "visitTime": "روزهای تعطیل",
+    "neighborhood": "صادقیه",
+    "block": "آفتاب",
+    "shortLocation": "۳۵۳۵ متر، محدوده صادقیه، شهر قم",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "shared",
+    "documentTypeLabel": "مشاعی",
+    "elevator": 1,
+    "storage": 1,
+    "viewCount": 2571,
+    "saveCount": 277,
+    "geographicalPosition": "جنوبی",
+    "immediate": false,
+    "advisor": {
+      "name": "امید بی‌پناه",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 3.4,
+      "activeListings": 13,
+      "mobileNumber": "0970108405",
+      "officeNumber": "02192538609",
+      "office": "مشاور املاک تهران‌ پارس",
+      "logo": "../../../../images/landing/home-prouser/logo-tehran-pars.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 69000000,
+    "rent": 10000000
+  },
+  {
+    "id": 2075,
+    "city": "urmia",
+    "labelCity": "ارومیه",
+    "district": 5,
+    "propertyType": "commercial",
+    "size": 173,
+    "bedrooms": 0,
+    "parking": 2,
+    "floor": 6,
+    "totalFloors": 9,
+    "releaseTime": "۱ ماه پیش",
+    "address": "خیابان بهشتی، منطقه 5",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_6.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_7.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_4.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در ارومیه - منطقه 5",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20075,
+    "ageBuilding": 22,
+    "securityFeatures": [
+      "نگهبان"
+    ],
+    "otherAmenities": [
+      "جکوزی"
+    ],
+    "visitTime": "روزهای تعطیل",
+    "neighborhood": "ظفر",
+    "block": "آفتاب",
+    "shortLocation": "۱۷۳ متر، محدوده یوسف‌آباد، شهر ارومیه",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 0,
+    "storage": 1,
+    "viewCount": 2328,
+    "saveCount": 166,
+    "geographicalPosition": "سه بر",
+    "immediate": false,
+    "advisor": {
+      "name": "امید بی‌پناه",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 3.4,
+      "activeListings": 13,
+      "mobileNumber": "0970108405",
+      "officeNumber": "02192538609",
+      "office": "مشاور املاک تهران‌ پارس",
+      "logo": "../../../../images/landing/home-prouser/logo-tehran-pars.png"
+    },
+    "transactionType": "buy",
+    "price": 4929000000
+  },
+  {
+    "id": 2076,
+    "city": "yazd",
+    "labelCity": "یزد",
+    "district": 5,
+    "propertyType": "land",
+    "size": 793,
+    "bedrooms": 0,
+    "parking": 2,
+    "floor": 4,
+    "totalFloors": 14,
+    "releaseTime": "۲ هفته پیش",
+    "address": "خیابان نیایش، منطقه 5",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_4.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_3.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_3.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در یزد - منطقه 5",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20076,
+    "ageBuilding": 13,
+    "securityFeatures": [
+      "درب ضد سرقت"
+    ],
+    "otherAmenities": [
+      "باربیکیو"
+    ],
+    "visitTime": "روزهای تعطیل",
+    "neighborhood": "فرهنگ‌شهر",
+    "block": "سرو",
+    "shortLocation": "۷۹۳ متر، محدوده جنت‌آباد، شهر یزد",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 1,
+    "storage": 1,
+    "viewCount": 7847,
+    "saveCount": 492,
+    "geographicalPosition": "شمالی",
+    "immediate": true,
+    "advisor": {
+      "name": "علی پرتو",
+      "profileImage": "../../../../images/landing/home-prouser/hamed-tavakoli.png",
+      "rating": 4.4,
+      "activeListings": 13,
+      "mobileNumber": "0926714064",
+      "officeNumber": "02157442629",
+      "office": "مشاور املاک کریمی",
+      "logo": "../../../../images/landing/home-prouser/logo-dariush.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 408000000,
+    "rent": 11000000
+  },
+  {
+    "id": 2077,
+    "city": "shomal",
+    "labelCity": "شمال",
+    "district": 6,
+    "propertyType": "land",
+    "size": 453,
+    "bedrooms": 0,
+    "parking": 0,
+    "floor": 10,
+    "totalFloors": 15,
+    "releaseTime": "۱ ماه پیش",
+    "address": "خیابان مطهری، منطقه 6",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_3.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_2.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_7.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در شمال - منطقه 6",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20077,
+    "ageBuilding": 32,
+    "securityFeatures": [
+      "سیستم دزدگیر"
+    ],
+    "otherAmenities": [
+      "لابی"
+    ],
+    "visitTime": "روزهای کاری",
+    "neighborhood": "هروی",
+    "block": "آفتاب",
+    "shortLocation": "۴۵۳ متر، محدوده یوسف‌آباد، شهر شمال",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "shared",
+    "documentTypeLabel": "مشاعی",
+    "elevator": 1,
+    "storage": 0,
+    "viewCount": 5869,
+    "saveCount": 458,
+    "geographicalPosition": "سه بر",
+    "immediate": true,
+    "advisor": {
+      "name": "پویان موحد",
+      "profileImage": "../../../../images/landing/home-prouser/hamed-tavakoli.png",
+      "rating": 2.3,
+      "activeListings": 36,
+      "mobileNumber": "0973527330",
+      "officeNumber": "02115406786",
+      "office": "مشاور املاک کریمی",
+      "logo": "../../../../images/landing/home-prouser/logo-dariush.png"
+    },
+    "transactionType": "buy",
+    "price": 17825000000
+  },
+  {
+    "id": 2078,
+    "city": "tehran",
+    "labelCity": "تهران",
+    "district": 4,
+    "propertyType": "land",
+    "size": 1158,
+    "bedrooms": 0,
+    "parking": 0,
+    "floor": 2,
+    "totalFloors": 10,
+    "releaseTime": "۱ هفته پیش",
+    "address": "خیابان انقلاب، منطقه 4",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_6.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_7.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_4.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در تهران - منطقه 4",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20078,
+    "ageBuilding": 23,
+    "securityFeatures": [
+      "درب ضد سرقت"
+    ],
+    "otherAmenities": [
+      "باربیکیو"
+    ],
+    "visitTime": "تمام روزها",
+    "neighborhood": "نیاوران",
+    "block": "آفتاب",
+    "shortLocation": "۱۱۵۸ متر، محدوده شهرک غرب، شهر تهران",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "shared",
+    "documentTypeLabel": "مشاعی",
+    "elevator": 0,
+    "storage": 1,
+    "viewCount": 6625,
+    "saveCount": 426,
+    "geographicalPosition": "جنوبی",
+    "immediate": false,
+    "advisor": {
+      "name": "علی پرتو",
+      "profileImage": "../../../../images/landing/home-prouser/hamed-tavakoli.png",
+      "rating": 4.4,
+      "activeListings": 13,
+      "mobileNumber": "0926714064",
+      "officeNumber": "02157442629",
+      "office": "مشاور املاک کریمی",
+      "logo": "../../../../images/landing/home-prouser/logo-dariush.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 460000000,
+    "rent": 23000000
+  },
+  {
+    "id": 2079,
+    "city": "mashhad",
+    "labelCity": "مشهد",
+    "district": 2,
+    "propertyType": "commercial",
+    "size": 188,
+    "bedrooms": 0,
+    "parking": 1,
+    "floor": 1,
+    "totalFloors": 10,
+    "releaseTime": "۲ ماه پیش",
+    "address": "خیابان گلستان، منطقه 2",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_7.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_9.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_3.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در مشهد - منطقه 2",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20079,
+    "ageBuilding": 18,
+    "securityFeatures": [
+      "سیستم دزدگیر"
+    ],
+    "otherAmenities": [
+      "لاندری"
+    ],
+    "visitTime": "تمام روزها",
+    "neighborhood": "نیاوران",
+    "block": "کوثر",
+    "shortLocation": "۱۸۸ متر، محدوده صادقیه، شهر مشهد",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 0,
+    "storage": 1,
+    "viewCount": 8102,
+    "saveCount": 120,
+    "geographicalPosition": "جنوبی",
+    "immediate": false,
+    "advisor": {
+      "name": "ماندانا غفاری",
+      "profileImage": "../../../../images/landing/home-prouser/roya.png",
+      "rating": 3.5,
+      "activeListings": 6,
+      "mobileNumber": "0931402241",
+      "officeNumber": "02170430207",
+      "office": "مشاور املاک آزاد",
+      "logo": "../../../../images/landing/home-prouser/logo-mehr.png"
+    },
+    "transactionType": "buy",
+    "price": 18256000000
+  },
+  {
+    "id": 2080,
+    "city": "isfahan",
+    "labelCity": "اصفهان",
+    "district": 2,
+    "propertyType": "farm",
+    "size": 3182,
+    "bedrooms": 4,
+    "parking": 1,
+    "floor": 5,
+    "totalFloors": 4,
+    "releaseTime": "۱ هفته پیش",
+    "address": "خیابان نیایش، منطقه 2",
+    "images": [
+      {
+        "id": 1,
+        "img": "../../../../images/rent/rent-page/house_3.webp",
+        "alt": "تصویر 1"
+      },
+      {
+        "id": 2,
+        "img": "../../../../images/rent/rent-page/house_4.webp",
+        "alt": "تصویر 2"
+      },
+      {
+        "id": 3,
+        "img": "../../../../images/rent/rent-page/house_2.webp",
+        "alt": "تصویر 3"
+      }
+    ],
+    "locationOnMap": [
+      {
+        "id": 2,
+        "name": "موقعیت در اصفهان - منطقه 2",
+        "coordinates": [
+          null,
+          null
+        ]
+      }
+    ],
+    "propertyCode": 20080,
+    "ageBuilding": 13,
+    "securityFeatures": [
+      "نگهبان"
+    ],
+    "otherAmenities": [
+      "جکوزی"
+    ],
+    "visitTime": "تمام روزها",
+    "neighborhood": "شهرک غرب",
+    "block": "آفتاب",
+    "shortLocation": "۳۱۸۲ متر، محدوده صادقیه، شهر اصفهان",
+    "coolingSystem": [
+      "none"
+    ],
+    "coolingSystemLabels": [
+      "ندارد"
+    ],
+    "floorMaterial": [
+      "none"
+    ],
+    "floorMaterialLabels": [
+      "ندارد"
+    ],
+    "heatingSystem": [
+      "none"
+    ],
+    "heatingSystemLabels": [
+      "ندارد"
+    ],
+    "bathroomType": "iranian",
+    "bathroomTypeLabel": "ایرانی",
+    "documentType": "single",
+    "documentTypeLabel": "تکبرگ",
+    "elevator": 0,
+    "storage": 0,
+    "viewCount": 4263,
+    "saveCount": 104,
+    "geographicalPosition": "غربی",
+    "immediate": true,
+    "advisor": {
+      "name": "امید بی‌پناه",
+      "profileImage": "../../../../images/landing/home-prouser/ali-parto.png",
+      "rating": 3.4,
+      "activeListings": 13,
+      "mobileNumber": "0970108405",
+      "officeNumber": "02192538609",
+      "office": "مشاور املاک تهران‌ پارس",
+      "logo": "../../../../images/landing/home-prouser/logo-tehran-pars.png"
+    },
+    "transactionType": "rent",
+    "mortgage": 389000000,
+    "rent": 2000000
   }
 ]
