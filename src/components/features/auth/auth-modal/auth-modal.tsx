@@ -4,9 +4,7 @@ import { memo, useEffect, type Dispatch, type SetStateAction } from "react";
 import clsx from "clsx";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
-import { useMediaQuery } from "usehooks-ts";
+import { useMediaQuery } from "@/hooks/use-media-query";
 import { notifyError, notifySuccess } from "@/lib/toast";
 import AuthStep from "@/components/features/auth/steps/auth-step/auth-step";
 import { useAppStore } from "@/stores/app-store";
@@ -24,7 +22,7 @@ type AuthModalProps = {
 const AuthModal = memo(({ modalState, setIsOpenModal }: AuthModalProps) => {
   const pathname = usePathname();
   // First render matches the server (false); the real value applies after mount.
-  const isDesktop = useMediaQuery(DESKTOP_QUERY, { initializeWithValue: false });
+  const isDesktop = useMediaQuery(DESKTOP_QUERY);
   const isOpen = isDesktop ? modalState.main : modalState.mobile;
   const modalKey = isDesktop ? "main" : "mobile";
 
@@ -70,7 +68,6 @@ const AuthModal = memo(({ modalState, setIsOpenModal }: AuthModalProps) => {
   if (isDesktop) {
     return (
       <div className={clsx("modal__overlay", isOpen && "modal__overlay--visible")}>
-        <ToastContainer />
         {authStep}
       </div>
     );
@@ -78,7 +75,6 @@ const AuthModal = memo(({ modalState, setIsOpenModal }: AuthModalProps) => {
 
   return (
     <div className={clsx("modal-login", isOpen && "modal-login--open")}>
-      <ToastContainer />
       <div className={clsx("modal-login__content", isOpen && "modal-login__content--open")}>
         <span className="modal-login__handle" />
         <div className="modal-login__logo">

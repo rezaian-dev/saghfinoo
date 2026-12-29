@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Building2 } from "lucide-react";
-import AdminToaster from "@/components/features/admin/admin-toaster";
 import { MobileNav, SidebarNav } from "@/components/features/admin/admin-nav";
 import { requireAdmin } from "@/lib/admin/guard";
 
@@ -38,7 +37,6 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       </aside>
 
       <main className="min-w-0 flex-1 px-4 py-5 sm:px-6 md:px-8 md:py-8">{children}</main>
-      <AdminToaster />
     </div>
   );
 }

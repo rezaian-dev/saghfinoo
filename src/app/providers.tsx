@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, type ReactNode } from "react";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import { usePathname } from "next/navigation";
 import { useAppStore } from "@/stores/app-store";
 
@@ -19,5 +21,10 @@ export default function Providers({ children }: { children: ReactNode }) {
     resetFilterCounts();
   }, [pathname, resetFilterCounts]);
 
-  return children;
+  return (
+    <>
+      {children}
+      <ToastContainer position="bottom-center" rtl theme="light" />
+    </>
+  );
 }

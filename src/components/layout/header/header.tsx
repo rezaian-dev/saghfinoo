@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import { useMediaQuery } from "usehooks-ts";
+import { useMediaQuery } from "@/hooks/use-media-query";
 import { ChevronLeft, CircleUser, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -47,7 +47,7 @@ export default function Header({ desktopMenu, mobileMenu }: { desktopMenu: MenuI
   const router = useRouter();
   const user = useAppStore((s) => s.user);
   const setUser = useAppStore((s) => s.setUser);
-  const isDesktop = useMediaQuery(DESKTOP_QUERY, { initializeWithValue: false });
+  const isDesktop = useMediaQuery(DESKTOP_QUERY);
   const [authOpen, setAuthOpen] = useState({ main: false, mobile: false });
   const [menuOpen, setMenuOpen] = useState(false);
 

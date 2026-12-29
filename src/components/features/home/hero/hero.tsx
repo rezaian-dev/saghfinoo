@@ -3,15 +3,21 @@
 import { useState, useCallback, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
-import { TypeAnimation } from 'react-type-animation';
 
 type ListingType = "buy" | "rent";
 import clsx from "clsx";
+import Typewriter from "./typewriter";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { notifyError } from "@/lib/toast";
 import type { City } from "@/lib/site/site-content-types";
-import { ToastContainer } from "react-toastify";
+
+// Animated title phrases (module-level so the typewriter effect keeps its timer).
+const TITLE_PHRASES = [
+  "سقفینو؛ سقفی برای همه",
+  "سقفینو؛ محلی برای آرامش",
+  "سقفینو؛ خانه‌ای برای زندگی",
+];
 
 // 🏠 Header component with animated title and city search functionality
 const Hero = ({ cities }: { cities: City[] }) => {
@@ -92,20 +98,7 @@ const Hero = ({ cities }: { cities: City[] }) => {
       {/* 📝 Animated header title */}
       <div className="header-content">
         <h1 className="header-content__title text-[32px] leading-11 font-bold text-white md:text-[54px] md:leading-16.25">
-          <TypeAnimation
-            sequence={[
-              'سقفینو؛ سقفی برای همه', 2000,
-              'سقفینو؛ محلی برای آرامش', 2000,
-              'سقفینو؛ خانه‌ای برای زندگی', 2000,
-              'سقفینو؛ سقفی برای همه', 2000,
-            ]}
-            wrapper="span"
-            speed={60}
-            deletionSpeed={80}
-            style={{ display: 'inline-block' }}
-            repeat={Infinity}
-            cursor={true}
-          />
+          <Typewriter phrases={TITLE_PHRASES} />
         </h1>
         <h3 className="header-content__subtitle text-lg leading-8 font-medium text-white md:text-[32px] md:leading-11.25">
           آسانی و سرعت در پیدا کردن یک سقف تازه را در سقفینو تجربه کنید
@@ -171,7 +164,6 @@ const Hero = ({ cities }: { cities: City[] }) => {
           <p className="px-4 py-2 text-primary">جستجو موقتاً غیرفعال شده است. لطفاً چند ثانیه صبر کنید.</p>
         )}
       </div>
-      <ToastContainer />
     </>
   );
 };
