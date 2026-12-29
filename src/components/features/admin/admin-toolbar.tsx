@@ -3,7 +3,7 @@ import { Search, X } from "lucide-react";
 import type { Resource } from "@/lib/admin/resources";
 
 // Search and city filter as a plain GET form (works without JavaScript). Sort is kept in hidden fields.
-export default function AdminToolbar({ resource, q, city, sort, dir, cities }: { resource: Resource; q: string; city: string; sort: string; dir: string; cities: { slug: string; name: string }[] }) {
+export default function AdminToolbar({ resource, q, city, sort, dir, cities }: { resource: Resource; q: string; city: string; sort: string; dir: string; cities: { slug: string; name: string; province?: string }[] }) {
   const reset = `/admin/${resource.table}`;
   return (
     <form role="search" className="grid gap-3 rounded-xl border border-gray-4 bg-white p-3 shadow-border sm:grid-cols-[1fr_auto] md:grid-cols-[1fr_200px_auto] md:p-4">
@@ -18,7 +18,7 @@ export default function AdminToolbar({ resource, q, city, sort, dir, cities }: {
         <select name="city" defaultValue={city} aria-label="فیلتر شهر" className="h-11 rounded-lg border border-gray-5 bg-white px-3 text-sm text-gray-12 outline-none focus:border-primary">
           <option value="">همه شهرها</option>
           {cities.map((c) => (
-            <option key={c.slug} value={c.slug}>{c.name}</option>
+            <option key={c.slug} value={c.slug}>{c.province ? `${c.name} - ${c.province}` : c.name}</option>
           ))}
         </select>
       )}

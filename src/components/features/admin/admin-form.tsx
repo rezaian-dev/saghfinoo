@@ -11,7 +11,7 @@ import { rowSchema } from "@/lib/admin/row-schema";
 
 type Values = Record<string, string | number | boolean | undefined>;
 type Props = { resource: Resource; mode: "create" } | { resource: Resource; mode: "edit"; id: number };
-type Ctx = Props & { cities: { slug: string; name: string }[]; defaults: Values };
+type Ctx = Props & { cities: { slug: string; name: string; province?: string }[]; defaults: Values };
 
 const inputClass = "h-11 w-full rounded-lg border border-gray-5 bg-white px-3 text-sm text-gray-12 outline-none transition-colors focus:border-primary aria-[invalid=true]:border-shade-1";
 
@@ -58,7 +58,7 @@ export default function AdminForm(props: Ctx) {
         <select {...common} className={inputClass} {...register(field.key)}>
           <option value="">انتخاب کنید</option>
           {cities.map((c) => (
-            <option key={c.slug} value={c.slug}>{c.name}</option>
+            <option key={c.slug} value={c.slug}>{c.province ? `${c.name} - ${c.province}` : c.name}</option>
           ))}
         </select>
       );

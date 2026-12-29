@@ -10,6 +10,9 @@ function positiveInt(value: string | null, fallback: number, max = 100): number 
   return Number.isFinite(n) && n > 0 ? Math.min(n, max) : fallback;
 }
 
+// Internal Mongo fields are not part of the public API.
+const PUBLIC_FIELDS = { _id: 0, __v: 0 } as const;
+
 // List with optional exact-match filters and pagination: returns { items, total, page, limit }.
 export async function listCatalog(req: NextRequest, model: Model<CatalogDoc>, filterKeys: string[] = ["city"]) {
   await connectDB();
@@ -22,7 +25,7 @@ export async function listCatalog(req: NextRequest, model: Model<CatalogDoc>, fi
   const page = positiveInt(params.get("page"), 1, 10_000);
   const limit = positiveInt(params.get("limit"), 20);
   const [items, total] = await Promise.all([
-    model.find(filter).sort({ id: 1 }).skip((page - 1) * limit).limit(limit).lean(),
+    model.find(filter, PUBLIC_FIELDS).sort({ id: 1 }).skip((page - 1) * limit).limit(limit).lean(),
     model.countDocuments(filter),
   ]);
   return NextResponse.json({ items, total, page, limit });
@@ -33,7 +36,7 @@ export async function getCatalogItem(model: Model<CatalogDoc>, rawId: string) {
   const id = Number(rawId);
   if (!Number.isInteger(id)) return NextResponse.json({ error: "invalid id" }, { status: 400 });
   await connectDB();
-  const item = await model.findOne({ id }).lean();
+  const item = await model.findOne({ id }, PUBLIC_FIELDS).lean();
   if (!item) return NextResponse.json({ error: "not found" }, { status: 404 });
   return NextResponse.json({ item });
 }

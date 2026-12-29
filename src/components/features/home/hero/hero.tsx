@@ -162,6 +162,7 @@ const Hero = ({ cities }: { cities: City[] }) => {
               >
                 <span className="text-gray-11">{city.name.substring(0, searchInput.length)}</span>
                 {city.name.substring(searchInput.length)}
+                {city.province && <span className="ms-2 text-xs text-gray-7">{city.province}</span>}
               </li>
             ))}
           </ul>

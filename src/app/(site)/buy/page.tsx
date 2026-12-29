@@ -22,15 +22,17 @@ type SearchParams = Promise<{ city?: string; propertyType?: string; page?: strin
 export default async function BuyPage({ searchParams }: { searchParams: SearchParams }) {
   const { city = "tehran", propertyType, page } = await searchParams;
   const pageNumber = Math.max(1, Number(page) || 1);
-  const [{ items, total }, relatedLinks] = await Promise.all([
+  const [{ items, total }, relatedLinks, cities] = await Promise.all([
     findListings({ city, transactionType: "buy", propertyType }, pageNumber, PAGE_SIZE),
     getSiteContent("buy_related_links"),
+    getSiteContent("cities"),
   ]);
+  const cityName = cities.find((c) => c.slug === city)?.name;
 
   await connectDB();
   const offices = JSON.parse(JSON.stringify(await RealestateCard.find({}).sort({ id: 1 }).limit(4).lean()));
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
-  const query = propertyType ? `city=${city}&propertyType=${propertyType}` : `city=${city}`;
+  const query = `city=${encodeURIComponent(city)}${propertyType ? `&propertyType=${encodeURIComponent(propertyType)}` : ""}`;
 
   return (
     <div className="container flex flex-col gap-6 pb-10 pt-[93px]">
@@ -45,7 +47,7 @@ export default async function BuyPage({ searchParams }: { searchParams: SearchPa
         </div>
         <div className="flex h-11 flex-1 items-center gap-2 rounded-lg border border-gray-4 bg-white px-4 text-sm text-gray-8">
           <Search className="size-4" aria-hidden />
-          شهر مورد نظر را اضافه کنید
+          {cityName ?? "شهر مورد نظر را اضافه کنید"}
         </div>
       </div>
 

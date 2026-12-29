@@ -6,7 +6,7 @@ export const SITE_ICON_KEYS = [
 ] as const;
 export type SiteIconKey = (typeof SITE_ICON_KEYS)[number];
 
-export type City = { id: number; name: string; slug: string };
+export type City = { id: number; name: string; slug: string; province?: string };
 
 export type MenuItem = {
   id: number;
