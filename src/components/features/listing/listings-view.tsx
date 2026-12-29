@@ -32,7 +32,7 @@ export default async function ListingsView({ basePath, transactionType, heading,
   const cityName = cities.find((c) => c.slug === city)?.name;
 
   await connectDB();
-  const offices = JSON.parse(JSON.stringify(await RealestateCard.find({}).sort({ id: 1 }).limit(4).lean()));
+  const offices = JSON.parse(JSON.stringify(await RealestateCard.find({ location: /تهران/ }, { _id: 0, __v: 0, ownerId: 0 }).sort({ id: 1 }).limit(4).lean()));
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const query = `city=${encodeURIComponent(city)}${propertyType ? `&propertyType=${encodeURIComponent(propertyType)}` : ""}`;
 
