@@ -3,6 +3,7 @@ import Header from "@/components/layout/header/header";
 import { getSiteContent } from "@/lib/db/site-content";
 import SiteFooter from "@/components/layout/footer/site-footer";
 import Hero from "@/components/features/home/hero/hero";
+import Reveal from "@/components/ui/reveal";
 import Planner from "@/components/features/home/planner/planner";
 import PropertyTypes from "@/components/features/home/property-types/property-types";
 import Advisors from "@/components/features/home/advisors/advisors";
@@ -29,28 +30,28 @@ export default async function HomeView() {
         {/* 🗓️ Housing planning tools */}
         <section className="home-new-user__empowerment">
           <div className="container">
-            <Planner />
+            <Reveal><Planner /></Reveal>
           </div>
         </section>
 
         {/* 🔍 Property discovery section */}
         <section className="section-spacing-shared">
           <div className="container">
-            <PropertyTypes />
+            <Reveal><PropertyTypes /></Reveal>
           </div>
         </section>
 
         {/* 🛟 Support resources */}
         <section className="section-spacing-shared">
           <div className="container">
-            <Advisors />
+            <Reveal><Advisors /></Reveal>
           </div>
         </section>
 
         {/* 📰 Real estate news */}
         <section className="section-spacing-shared">
           <div className="container">
-            <News />
+            <Reveal><News /></Reveal>
           </div>
         </section>
       </main>

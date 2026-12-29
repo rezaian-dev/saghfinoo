@@ -205,3 +205,11 @@
     @apply font-sans;
   }
 }
+
+/* Hide the scrollbar but keep the element scrollable (carousels). */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

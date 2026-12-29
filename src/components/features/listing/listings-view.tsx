@@ -1,5 +1,6 @@
 import { Search, SlidersHorizontal } from "lucide-react";
 import ListingCard from "@/components/features/listing/listing-card";
+import Reveal from "@/components/ui/reveal";
 import BuyMap from "@/components/features/buy/buy-map";
 import BuyOffices from "@/components/features/buy/buy-offices";
 import BuyRelatedLinks from "@/components/features/buy/buy-related-links";
@@ -67,8 +68,11 @@ export default async function ListingsView({ basePath, transactionType, heading,
         </div>
         {items.length > 0 ? (
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
-            {items.map((item) => (
-              <ListingCard key={item.id} item={item} />
+            {items.map((item, i) => (
+              // First row fades in with a short stagger; later cards are revealed on scroll.
+              <Reveal key={item.id} delay={Math.min(i, 4) * 0.06}>
+                <ListingCard item={item} />
+              </Reveal>
             ))}
           </div>
         ) : (
