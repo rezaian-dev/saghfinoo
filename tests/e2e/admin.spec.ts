@@ -6,6 +6,9 @@ import mongoose from "mongoose";
 const PASSWORD = "Admin12345";
 const phones: string[] = [];
 
+// Sign-in and sign-up are rate-limited per IP; allow time for back-off retries.
+test.setTimeout(240_000);
+
 function newPhone() {
   const phone = `0913${Math.floor(1000000 + Math.random() * 8999999)}`;
   phones.push(phone);
@@ -25,18 +28,23 @@ async function withDb<T>(fn: (db: mongoose.mongo.Db) => Promise<T>): Promise<T> 
 async function postWithRetry(request: APIRequestContext, url: string, data: unknown, headers: Record<string, string>) {
   for (let attempt = 0; ; attempt++) {
     const res = await request.post(url, { headers, data });
-    if (res.status() !== 429 || attempt >= 8) return res;
-    await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
+    if (res.status() !== 429 || attempt >= 20) return res;
+    await new Promise((r) => setTimeout(r, 4000)); // auth limiter window is about 10 seconds
   }
 }
 
-// Creates an account, promotes it to admin and signs in on the shared context.
-async function signInAdmin(context: BrowserContext, baseURL: string) {
-  const phone = newPhone();
-  const signUp = await postWithRetry(context.request, `${baseURL}/api/auth/sign-up/email`, { email: `${phone}@users.saghfinoo.invalid`, password: PASSWORD, name: "مدیر تست", username: phone, securityQuestion: "q", securityAnswer: "a" }, { origin: baseURL, "content-type": "application/json" });
+// One temporary admin account for this file: created and promoted once, then signed in per test.
+let adminPhone = "";
+test.beforeAll(async ({ request, baseURL }) => {
+  adminPhone = newPhone();
+  const signUp = await postWithRetry(request, `${baseURL}/api/auth/sign-up/email`, { email: `${adminPhone}@users.saghfinoo.invalid`, password: PASSWORD, name: "مدیر تست", username: adminPhone, securityQuestion: "q", securityAnswer: "a" }, { origin: baseURL!, "content-type": "application/json" });
   expect(signUp.status()).toBe(200);
-  await withDb((db) => db.collection("users").updateOne({ username: phone }, { $set: { role: "admin" } }));
-  const signIn = await postWithRetry(context.request, `${baseURL}/api/auth/sign-in/username`, { username: phone, password: PASSWORD }, { origin: baseURL, "content-type": "application/json" });
+  await withDb((db) => db.collection("users").updateOne({ username: adminPhone }, { $set: { role: "admin" } }));
+});
+
+// Signs the shared admin in on the given browser context.
+async function signInAdmin(context: BrowserContext, baseURL: string) {
+  const signIn = await postWithRetry(context.request, `${baseURL}/api/auth/sign-in/username`, { username: adminPhone, password: PASSWORD }, { origin: baseURL, "content-type": "application/json" });
   expect(signIn.status()).toBe(200);
 }
 
@@ -86,6 +94,7 @@ test("admin creates a news item and deletes it", async ({ page, context, baseURL
     await page.getByLabel(/عنوان خبر/).fill(marker);
     await page.locator("select[name=category]").selectOption({ index: 0 });
     await page.getByLabel(/مسیر تصویر/).fill("images/news/housing-news-4.webp");
+    await page.getByLabel(/نشانی انگلیسی/).fill(`test-news-${Date.now()}`);
     await page.getByRole("button", { name: "ثبت", exact: true }).click();
     await expect(page).toHaveURL(/\/admin\/news$/);
 
@@ -110,6 +119,7 @@ test("admin publishes an article with a Markdown body and sees it on the public 
     await page.getByLabel(/وضعیت انتشار/).selectOption("published");
     await page.locator("select[name=category]").selectOption("housing");
     await page.getByLabel(/مسیر تصویر/).fill("images/news/housing-news-4.webp");
+    await page.getByLabel(/نشانی انگلیسی/).fill(`test-news-${Date.now()}`);
     await page.getByLabel(/خلاصه/).fill("خلاصه مقاله تست");
     await page.getByLabel(/متن مقاله/).fill("## بخش یک\n\nمتن **پررنگ** مقاله.\n\n- مورد اول\n- مورد دوم");
     await expect(page.getByRole("heading", { name: "بخش یک", level: 3 })).toBeVisible();

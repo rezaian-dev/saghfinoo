@@ -3,7 +3,7 @@ import ListingForm from "@/components/features/listing/listing-form";
 import { getSiteContent } from "@/lib/db/site-content";
 import { getCurrentUser } from "@/lib/user/session";
 
-export const metadata: Metadata = { title: "ثبت آگهی | سقفینو" };
+export const metadata: Metadata = { title: "ثبت آگهی | سقفینو", robots: { index: false, follow: false } };
 
 // Ad registration: signed-in users publish a listing they own.
 export default async function RegisterPage() {

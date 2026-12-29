@@ -4,13 +4,14 @@ import NewsCard from "@/components/features/home/news-card/news-card";
 import { connectDB } from "@/lib/db/mongo";
 import { NewsArticle } from "@/lib/db/models";
 import { NEWS_CATEGORIES, NEWS_SORT, PUBLISHED_NEWS } from "@/lib/db/news";
+import { newsPath } from "@/lib/seo/paths";
 import { toPersianDigits } from "@/lib/format";
 
-export const metadata: Metadata = { title: "اخبار | سقفینو" };
+export const metadata: Metadata = { title: "اخبار بازار مسکن | سقفینو", description: "آخرین اخبار مسکن، ساخت‌وساز و اجاره در سقفینو؛ تحلیل بازار و قیمت‌ها.", alternates: { canonical: "/news" } };
 
 const PAGE_SIZE = 12;
 type SearchParams = Promise<{ category?: string; page?: string }>;
-type ListItem = { id: number; title: string; image: string; alt?: string };
+type ListItem = { id: number; slug?: string; title: string; image: string; alt?: string };
 
 // News list: published articles only, newest first, filtered by category and paged.
 export default async function NewsPage({ searchParams }: { searchParams: SearchParams }) {
@@ -59,7 +60,7 @@ export default async function NewsPage({ searchParams }: { searchParams: SearchP
       {items.length > 0 ? (
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
           {items.map((item) => (
-            <NewsCard key={item.id} caption={item.title} img={item.image} alt={item.alt ?? item.title} link={`/news/${item.id}`} />
+            <NewsCard key={item.id} caption={item.title} img={item.image} alt={item.alt ?? item.title} link={newsPath(item)} />
           ))}
         </div>
       ) : (

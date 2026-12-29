@@ -6,7 +6,7 @@ import { RealestateCard } from "@/lib/db/models";
 import { imageSrc } from "@/lib/listing/labels";
 import { toPersianDigits } from "@/lib/format";
 
-export const metadata: Metadata = { title: "دفاتر املاک | سقفینو" };
+export const metadata: Metadata = { title: "دفاتر املاک | سقفینو", description: "فهرست دفاتر معتبر املاک در سقفینو به همراه امتیاز و تعداد آگهی‌های فعال.", alternates: { canonical: "/realestates" } };
 
 type Office = { id: number; title: string; location: string; popularity: string; activeAd: string; comment: string; image: string; alt: string; tikBlue?: boolean };
 

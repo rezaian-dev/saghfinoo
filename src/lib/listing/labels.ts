@@ -1,5 +1,16 @@
 // Shared labels and image paths for listings, agents and offices. Client-safe.
-export const PROPERTY_LABELS: Record<string, string> = { farm: "آپارتمان", villa: "ویلا", office: "دفتر کار", store: "مغازه" };
+export const PROPERTY_LABELS: Record<string, string> = {
+  farm: "آپارتمان",
+  apartment: "آپارتمان",
+  villa: "ویلا",
+  garden_villa: "ویلا باغ",
+  penthouse: "پنت‌هاوس",
+  office: "دفتر کار",
+  commercial: "تجاری",
+  store: "مغازه",
+  land: "زمین",
+  single_unit: "واحد مستقل",
+};
 
 export const TRANSACTION_LABELS: Record<string, string> = { buy: "فروش", rent: "اجاره" };
 

@@ -1,6 +1,25 @@
+import type { Metadata } from "next";
 import HomeView from "@/components/features/home/home-view/home-view";
+import JsonLd from "@/components/seo/json-ld";
+import { absoluteUrl, SITE_NAME } from "@/lib/seo/site";
+
+export const metadata: Metadata = {
+  title: "خرید، فروش و اجاره ملک در ایران",
+  description: "سقفینو؛ جست‌وجوی آگهی خرید، فروش و اجاره آپارتمان، ویلا، دفتر و مغازه در شهرهای ایران، به همراه دفاتر املاک، مشاوران و آخرین اخبار بازار مسکن.",
+  alternates: { canonical: "/" },
+};
+
+const structured = [
+  { "@context": "https://schema.org", "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/"), logo: absoluteUrl("/images/logos/Logo.png") },
+  { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: absoluteUrl("/"), inLanguage: "fa-IR" },
+];
 
 // Home route: the landing page for visitors.
 export default function HomePage() {
-  return <HomeView />;
+  return (
+    <>
+      {structured.map((data, i) => <JsonLd key={i} data={data} />)}
+      <HomeView />
+    </>
+  );
 }

@@ -12,6 +12,7 @@ export type ResourceField = {
   defaultValue?: string | number | boolean;
   hint?: string;
   markdown?: boolean; // textarea with a live Markdown preview
+  pattern?: { source: string; message: string }; // format check for text fields (plain string: resources reach client components)
 };
 export type Resource = {
   table: Table;
@@ -135,6 +136,7 @@ export const RESOURCES: Resource[] = [
         defaultValue: "housing",
         options: NEWS_CATEGORIES,
       },
+      { key: "slug", label: "نشانی انگلیسی", type: "text", max: 80, hint: "حروف کوچک انگلیسی و خط تیره؛ مثال: rental-market-2026", pattern: { source: "^[a-z0-9]+(-[a-z0-9]+)*$", message: "فقط حروف کوچک انگلیسی، عدد و خط تیره" } },
       { key: "image", label: "مسیر تصویر", type: "text", required: true, max: 200, hint: "مثال: images/news/housing-news-4.webp" },
       { key: "alt", label: "متن جایگزین تصویر", type: "text", max: 120 },
       { key: "readingTime", label: "زمان مطالعه", type: "text", max: 60, hint: "مثال: زمان مطالعه: ۲ دقیقه" },

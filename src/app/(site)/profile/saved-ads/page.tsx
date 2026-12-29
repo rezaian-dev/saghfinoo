@@ -7,7 +7,7 @@ import { getCurrentUser } from "@/lib/user/session";
 import { savedListingIds } from "@/lib/user/saved-listings";
 import { toPersianDigits } from "@/lib/format";
 
-export const metadata: Metadata = { title: "آگهی‌های ذخیره‌شده | سقفینو" };
+export const metadata: Metadata = { title: "آگهی‌های ذخیره‌شده | سقفینو", robots: { index: false, follow: false } };
 
 // Listings the signed-in user saved, most recently saved first.
 export default async function SavedAdsPage() {

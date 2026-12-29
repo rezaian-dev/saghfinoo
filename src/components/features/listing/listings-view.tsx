@@ -9,6 +9,7 @@ import { RealestateCard } from "@/lib/db/models";
 import { findListings } from "@/lib/db/listings";
 import { getSiteContent } from "@/lib/db/site-content";
 import { toPersianDigits } from "@/lib/format";
+import { cityPath } from "@/lib/seo/paths";
 
 const PAGE_SIZE = 20;
 const FILTER_CHIPS = ["منطقه", "نوع ملک", "قیمت", "متراژ", "فیلترهای بیشتر"];
@@ -17,13 +18,14 @@ type Props = {
   basePath: "/buy" | "/rent";
   transactionType: "buy" | "rent";
   heading: string;
-  searchParams: Promise<{ city?: string; propertyType?: string; page?: string }>;
+  city: string;
+  propertyType?: string;
+  page: number;
 };
 
-// Listings page shared by buy and rent: query-string filters, listings, offices and related links from the database.
-export default async function ListingsView({ basePath, transactionType, heading, searchParams }: Props) {
-  const { city = "tehran", propertyType, page } = await searchParams;
-  const pageNumber = Math.max(1, Number(page) || 1);
+// Listings page shared by buy and rent: city in the path, filters and page in the query, plus offices and related links from the database.
+export default async function ListingsView({ basePath, transactionType, heading, city, propertyType, page }: Props) {
+  const pageNumber = Math.max(1, page);
   const [{ items, total }, relatedLinks, cities] = await Promise.all([
     findListings({ city, transactionType, propertyType }, pageNumber, PAGE_SIZE),
     getSiteContent("buy_related_links"),
@@ -34,7 +36,7 @@ export default async function ListingsView({ basePath, transactionType, heading,
   await connectDB();
   const offices = JSON.parse(JSON.stringify(await RealestateCard.find({ location: /تهران/ }, { _id: 0, __v: 0, ownerId: 0 }).sort({ id: 1 }).limit(4).lean()));
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
-  const query = `city=${encodeURIComponent(city)}${propertyType ? `&propertyType=${encodeURIComponent(propertyType)}` : ""}`;
+  const query = propertyType ? `propertyType=${encodeURIComponent(propertyType)}` : "";
 
   return (
     <div className="container flex flex-col gap-6 pb-10 pt-23.25">
@@ -76,7 +78,7 @@ export default async function ListingsView({ basePath, transactionType, heading,
 
       <div className="mt-12.25"><BuyOffices offices={offices} /></div>
       <div className="mt-22.75"><BuyRelatedLinks links={relatedLinks} /></div>
-      <div className="mt-15.25"><BuyPagination basePath={basePath} page={pageNumber} pages={pages} query={query} /></div>
+      <div className="mt-15.25"><BuyPagination basePath={cityPath(basePath, city)} page={pageNumber} pages={pages} query={query} /></div>
     </div>
   );
 }

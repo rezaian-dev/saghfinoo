@@ -4,6 +4,9 @@ import { test, expect, type APIRequestContext } from "@playwright/test";
 import mongoose from "mongoose";
 
 const PASSWORD = "Admin12345";
+
+// Sign-up and sign-in are rate-limited per IP; allow time for back-off retries.
+test.setTimeout(240_000);
 const phone = `0915${Math.floor(1000000 + Math.random() * 8999999)}`;
 const address = `خیابان تست ${Date.now()}`;
 const contactName = `تست تماس ${Date.now()}`;
@@ -12,8 +15,8 @@ const contactName = `تست تماس ${Date.now()}`;
 async function postWithRetry(request: APIRequestContext, url: string, data: unknown, headers: Record<string, string>) {
   for (let attempt = 0; ; attempt++) {
     const res = await request.post(url, { headers, data });
-    if (res.status() !== 429 || attempt >= 8) return res;
-    await new Promise((r) => setTimeout(r, 1500 * (attempt + 1)));
+    if (res.status() !== 429 || attempt >= 20) return res;
+    await new Promise((r) => setTimeout(r, 4000)); // auth limiter window is about 10 seconds
   }
 }
 

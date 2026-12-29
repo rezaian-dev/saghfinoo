@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getCurrentUser } from "@/lib/user/session";
 
-export const metadata: Metadata = { title: "حساب کاربری | سقفینو" };
+export const metadata: Metadata = { title: "حساب کاربری | سقفینو", robots: { index: false, follow: false } };
 
 // Account overview. Guests are asked to sign in from the header.
 export default async function ProfilePage() {

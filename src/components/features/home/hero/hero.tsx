@@ -49,9 +49,7 @@ const Hero = ({ cities }: { cities: City[] }) => {
 
   // 🧭 Navigate to property page
   const navigateToPropertyPage = useCallback((slug: string) => {
-    const url = new URL(window.location.href);
-    url.searchParams.set("city", slug);
-    router.push(`/${listingType === "rent" ? "rent" : "buy"}${url.search}`);
+    router.push(`/${listingType === "rent" ? "rent" : "buy"}/${encodeURIComponent(slug)}`);
   }, [listingType, router]);
 
   // 🏙️ Select city from suggestions

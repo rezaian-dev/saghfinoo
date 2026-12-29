@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import SaveButton from "@/components/features/listing/save-button";
+import JsonLd from "@/components/seo/json-ld";
 import { connectDB } from "@/lib/db/mongo";
 import { Listing } from "@/lib/db/models";
 import type { ListingItem } from "@/lib/db/listings";
@@ -10,8 +11,10 @@ import { imageSrc, PROPERTY_LABELS, TRANSACTION_LABELS } from "@/lib/listing/lab
 import { getCurrentUser } from "@/lib/user/session";
 import { savedListingIds } from "@/lib/user/saved-listings";
 import { formatPrice, toPersianDigits } from "@/lib/format";
+import { absoluteUrl, SITE_NAME } from "@/lib/seo/site";
+import { listingPath, listingSlug, parseIdParam } from "@/lib/seo/paths";
 
-type Params = Promise<{ id: string }>;
+type Params = Promise<{ slug: string }>;
 type Detail = ListingItem & {
   address?: string;
   bedrooms?: number;
@@ -27,17 +30,28 @@ type Detail = ListingItem & {
   advisor?: { name: string; office?: string; mobileNumber?: string };
 };
 
-// Listing by numeric id, or null for unknown ids.
-async function loadListing(rawId: string): Promise<Detail | null> {
-  const id = Number(rawId);
-  if (!Number.isInteger(id) || id <= 0) return null;
+// Listing by the numeric id in the URL, or null for unknown ids.
+async function loadListing(param: string): Promise<Detail | null> {
+  const parsed = parseIdParam(param);
+  if (!parsed) return null;
+  const { id } = parsed;
   await connectDB();
   return (await Listing.findOne({ id }, { _id: 0, __v: 0 }).lean()) as unknown as Detail | null;
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
-  const item = await loadListing((await params).id);
-  return { title: item ? `${PROPERTY_LABELS[item.propertyType] ?? "ملک"} در ${item.labelCity} | سقفینو` : "آگهی یافت نشد | سقفینو" };
+  const item = await loadListing((await params).slug);
+  if (!item) return { title: "آگهی یافت نشد | سقفینو", robots: { index: false } };
+  const kind = PROPERTY_LABELS[item.propertyType] ?? "ملک";
+  const trx = TRANSACTION_LABELS[item.transactionType ?? "buy"];
+  const description = `${kind} ${trx} در ${item.labelCity}${item.size ? `، ${toPersianDigits(item.size)} متر` : ""}${item.bedrooms ? `، ${toPersianDigits(item.bedrooms)} خواب` : ""}${item.address ? `، ${item.address}` : ""}.`;
+  const url = listingPath(item);
+  return {
+    title: `${kind} ${trx} در ${item.labelCity} | سقفینو`,
+    description,
+    alternates: { canonical: url },
+    openGraph: { type: "website", title: `${kind} ${trx} در ${item.labelCity}`, description, url, siteName: SITE_NAME, locale: "fa_IR" },
+  };
 }
 
 const fact = (label: string, value: string | number | boolean | undefined) =>
@@ -50,16 +64,40 @@ const fact = (label: string, value: string | number | boolean | undefined) =>
 
 // Listing detail: gallery, price, facts and the advisor. Signed-in users can save it.
 export default async function ListingDetailPage({ params }: { params: Params }) {
-  const item = await loadListing((await params).id);
+  const param = (await params).slug;
+  const item = await loadListing(param);
   if (!item) notFound();
+  // Old numeric URLs (e.g. /realestate/3) permanently redirect to the descriptive slug.
+  if (param !== listingSlug(item)) permanentRedirect(listingPath(item));
   const user = await getCurrentUser();
   const initialSaved = user ? (await savedListingIds(user.id)).includes(item.id) : false;
   const isRent = item.transactionType === "rent";
   const price = isRent ? item.rent : item.price;
   const title = `${PROPERTY_LABELS[item.propertyType] ?? "ملک"} ${TRANSACTION_LABELS[item.transactionType ?? "buy"]} در ${item.labelCity}`;
+  const structured = [
+    {
+      "@context": "https://schema.org",
+      "@type": "RealEstateListing",
+      name: title,
+      url: absoluteUrl(listingPath(item)),
+      description: `${title}${item.size ? `، ${item.size} متر` : ""}`,
+      about: { "@type": "Residence", ...(item.bedrooms ? { numberOfRooms: item.bedrooms } : {}), ...(item.size ? { floorSize: { "@type": "QuantitativeValue", value: item.size, unitCode: "MTK" } } : {}) },
+      address: { "@type": "PostalAddress", addressCountry: "IR", addressLocality: item.labelCity, streetAddress: item.address },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "خانه", item: absoluteUrl("/") },
+        { "@type": "ListItem", position: 2, name: isRent ? "اجاره" : "خرید", item: absoluteUrl(isRent ? "/rent" : "/buy") },
+        { "@type": "ListItem", position: 3, name: title, item: absoluteUrl(listingPath(item)) },
+      ],
+    },
+  ];
 
   return (
     <main className="container flex flex-col gap-8 pb-16 pt-23.25">
+      {structured.map((data, i) => <JsonLd key={i} data={data} />)}
       <nav aria-label="مسیر صفحه" className="flex flex-wrap items-center gap-2 text-sm text-gray-8">
         <Link href={isRent ? "/rent" : "/buy"} className="hover:text-primary">{isRent ? "اجاره" : "خرید"} ملک</Link>
         <span aria-hidden>/</span>

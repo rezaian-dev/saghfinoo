@@ -19,6 +19,7 @@ function fieldSchema(field: ResourceField): z.ZodType {
       let s = z.string().trim();
       if (field.required) s = s.min(1, `${field.label} الزامی است`);
       if (field.max) s = s.max(field.max, `${field.label} حداکثر ${field.max} حرف`);
+      if (field.pattern) s = s.regex(new RegExp(field.pattern.source), `${field.label}: ${field.pattern.message}`);
       return field.required ? s : s.optional();
     }
   }

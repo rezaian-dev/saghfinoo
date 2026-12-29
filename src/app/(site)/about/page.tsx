@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = { title: "درباره ما | سقفینو" };
+export const metadata: Metadata = { title: "درباره ما | سقفینو", description: "درباره سقفینو: پلتفرم خرید، فروش و اجاره ملک با آگهی‌های به‌روز، دفاتر املاک و مشاوران معتبر.", alternates: { canonical: "/about" } };
 
 // About page: what Saghfinoo offers and where to go next.
 export default function AboutPage() {

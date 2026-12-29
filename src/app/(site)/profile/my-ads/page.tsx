@@ -7,7 +7,7 @@ import type { ListingItem } from "@/lib/db/listings";
 import { getCurrentUser } from "@/lib/user/session";
 import { toPersianDigits } from "@/lib/format";
 
-export const metadata: Metadata = { title: "آگهی‌های من | سقفینو" };
+export const metadata: Metadata = { title: "آگهی‌های من | سقفینو", robots: { index: false, follow: false } };
 
 // Listings registered by the signed-in user, newest first.
 export default async function MyAdsPage() {

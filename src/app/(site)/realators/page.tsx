@@ -6,7 +6,7 @@ import { Agent } from "@/lib/db/models";
 import { imageSrc } from "@/lib/listing/labels";
 import { toPersianDigits } from "@/lib/format";
 
-export const metadata: Metadata = { title: "مشاوران املاک | سقفینو" };
+export const metadata: Metadata = { title: "مشاوران املاک | سقفینو", description: "مشاوران املاک سقفینو؛ گفتگو با مشاوران معتبر برای خرید، فروش و اجاره ملک.", alternates: { canonical: "/realators" } };
 
 type AgentItem = { id: number; name: string; agency: string; ratingText: string; listingCount: number; image: string; alt: string; contactNumbers?: { href: string; display: string }[] };
 

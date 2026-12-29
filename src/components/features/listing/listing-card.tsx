@@ -5,6 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { imageSrc, PROPERTY_LABELS } from "@/lib/listing/labels";
 import { formatPrice, toPersianDigits } from "@/lib/format";
 import type { ListingItem } from "@/lib/db/listings";
+import { listingPath } from "@/lib/seo/paths";
 
 // Listing summary card: photo, release time, type, location, size and the price for its transaction type.
 export default function ListingCard({ item }: { item: ListingItem }) {
@@ -13,7 +14,7 @@ export default function ListingCard({ item }: { item: ListingItem }) {
   const price = isRent ? item.rent : item.price;
   return (
     <Card className="gap-0 overflow-hidden rounded-xl border-gray-4 py-0 shadow-border">
-      <Link href={`/realestate/${item.id}`} className="block">
+      <Link href={listingPath(item)} className="block">
         <div className="relative h-45 w-full bg-gray-2">
           {cover && <Image src={imageSrc(cover.img)} alt={cover.alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />}
           {item.releaseTime && (

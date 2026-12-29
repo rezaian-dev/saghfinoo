@@ -1,6 +1,7 @@
 [
   {
     "id": 1,
+    "slug": "damavand-illegal-construction",
     "category": "construction",
     "title": "دادستان دماوند: تخریب ساخت‌وسازهای غیرمجاز مدیران د...",
     "image": "images/news/housing-news-4.webp",
@@ -12,6 +13,7 @@
   },
   {
     "id": 2,
+    "slug": "construction-supervision-urban-managers",
     "category": "construction",
     "title": "نظارت بر روند ساخت و سازها در دستور کار مدیران شهری همه شه...",
     "image": "images/news/housing-news-5.webp",
@@ -23,6 +25,7 @@
   },
   {
     "id": 3,
+    "slug": "new-building-facilities-energy-saving",
     "category": "construction",
     "title": "استفاده از تاسیسات جدید ساختمانی برای صرفه جویی در م...",
     "image": "images/news/housing-news-6.webp",
@@ -34,6 +37,7 @@
   },
   {
     "id": 4,
+    "slug": "standard-construction-materials",
     "category": "construction",
     "title": "ضرورت استفاده مصالح ساختمانی استاندارد در نهضت م...",
     "image": "images/news/housing-news-7.webp",
@@ -45,6 +49,7 @@
   },
   {
     "id": 5,
+    "slug": "housing-market-slowdown",
     "category": "housing",
     "title": "رکود بازار مسکن؛فروشندگان در انتظار خریداران و خریداران در انتظار شکست نرخ فروشندگان",
     "image": "images/landing/home-newuser/rokod_bazaar_maskan.webp",
@@ -56,6 +61,7 @@
   },
   {
     "id": 6,
+    "slug": "earthquake-risk-skyscrapers-vs-low-rise",
     "category": "housing",
     "title": "خطر ویرانی زلزله در آسمان‌خراش‌ها بیشتر است یا در آپارتمان‌های کم‌ارتفاع و یا خانه‌های ویلایی ؟",
     "image": "images/landing/home-newuser/khatar_zelze_asemankharash.webp",
@@ -67,6 +73,7 @@
   },
   {
     "id": 7,
+    "slug": "interior-architects-market-slump",
     "category": "housing",
     "title": "بازار کساد کسب و کار معماران داخلی در پی بالا رفتن قیمت مواد و متریال اولیه و مصالح خارجی",
     "image": "images/landing/home-newuser/kasad_bazaar_memaran.webp",
@@ -78,6 +85,7 @@
   },
   {
     "id": 8,
+    "slug": "rental-inflation-small-cities",
     "category": "rental",
     "title": "چرا سرعت اجاره بهای مسکن در شهرهای کم جمعیت بیشتر از شهرهای پر جمعیت است؟ تورم اجاره مسکن در شهرهای کوچک به شکل محسوس بیشتر از شهرهای بزرگ است؛ این فاصله یا بیش‌فعالی روند هزینه اجاره‌نشینی در شهرهای کم‌جمعیت مختص یکی دو سال اخیر نیست، اما در عصر جهش قیمت، چشمگیرتر شده است.",
     "image": "images/news/housing-news-9.webp",
@@ -90,6 +98,7 @@
   },
   {
     "id": 9,
+    "slug": "tehran-district-4-deposit-prices",
     "category": "rental",
     "title": "قیمت رهن یک واحد آپارتمان در منطقه ۴ تهران چقدر است؟",
     "image": "images/news/housing-news-10.webp",
@@ -102,6 +111,7 @@
   },
   {
     "id": 10,
+    "slug": "housing-deposit-loan-tenants",
     "category": "rental",
     "title": "بررسی تأثیر افزایش میزان وام ودیعه مسکن در کاهش هزینه‌های مستأجران",
     "image": "images/news/housing-news-11.webp",
