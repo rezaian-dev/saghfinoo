@@ -12,7 +12,8 @@
     "seed": "tsx scripts/seed/seed.ts",
     "test:unit": "node --env-file=.env.local --import tsx --test tests/unit/*.test.ts",
     "test:api": "node --env-file=.env.local --import tsx --test tests/api/*.test.ts",
-    "admin:promote": "node --env-file=.env.local --import tsx scripts/admin/promote-admin.ts"
+    "admin:promote": "node --env-file=.env.local --import tsx scripts/admin/promote-admin.ts",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@better-auth/mongo-adapter": "^1.7.32",
@@ -46,6 +47,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.17.0",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/leaflet": "^1.9.23",
     "@types/node": "^22.20.8",
