@@ -6,6 +6,7 @@ import { imageSrc, PROPERTY_LABELS } from "@/lib/listing/labels";
 import { formatPrice, toPersianDigits } from "@/lib/format";
 import type { ListingItem } from "@/lib/db/listings";
 import { listingPath } from "@/lib/seo/paths";
+import CompareToggle from "@/components/features/listing/compare-toggle";
 
 // Listing summary card: photo, release time, type, location, size and the price for its transaction type.
 export default function ListingCard({ item }: { item: ListingItem }) {
@@ -36,6 +37,9 @@ export default function ListingCard({ item }: { item: ListingItem }) {
           )}
         </CardContent>
       </Link>
+      <div className="px-4 pb-4">
+        <CompareToggle listingId={item.id} className="w-full justify-center" />
+      </div>
     </Card>
   );
 }

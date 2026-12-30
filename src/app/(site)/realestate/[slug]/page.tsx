@@ -3,6 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import SaveButton from "@/components/features/listing/save-button";
+import CompareToggle from "@/components/features/listing/compare-toggle";
+import ListingCalculator from "@/components/features/listing/listing-calculator";
+import PriceInsightNote from "@/components/features/listing/price-insight-note";
+import StartChatButton from "@/components/features/chat/start-chat-button";
+import { priceInsight } from "@/lib/db/price-insight";
 import JsonLd from "@/components/seo/json-ld";
 import { connectDB } from "@/lib/db/mongo";
 import { Listing } from "@/lib/db/models";
@@ -14,6 +19,8 @@ import { listingPath, listingSlug, parseIdParam } from "@/lib/seo/paths";
 
 type Params = Promise<{ slug: string }>;
 type Detail = ListingItem & {
+  city: string;
+  ownerId?: string;
   address?: string;
   bedrooms?: number;
   floor?: number;
@@ -78,6 +85,7 @@ export default async function ListingDetailPage({ params }: { params: Params }) 
   if (param !== listingSlug(item)) permanentRedirect(listingPath(item));
   const isRent = item.transactionType === "rent";
   const price = isRent ? item.rent : item.price;
+  const insight = await priceInsight(item);
   const title = `${PROPERTY_LABELS[item.propertyType] ?? "ملک"} ${TRANSACTION_LABELS[item.transactionType ?? "buy"]} در ${item.labelCity}`;
   const structured = [
     {
@@ -116,7 +124,10 @@ export default async function ListingDetailPage({ params }: { params: Params }) 
         </div>
         <div className="flex flex-col items-start gap-3 md:items-end">
           {price !== undefined && <p className="text-xl font-bold text-primary">{formatPrice(price)}{isRent ? " ماهانه" : ""}</p>}
-          <SaveButton listingId={item.id} />
+          <div className="flex flex-wrap gap-2">
+            <SaveButton listingId={item.id} />
+            <CompareToggle listingId={item.id} />
+          </div>
         </div>
       </div>
 
@@ -127,6 +138,11 @@ export default async function ListingDetailPage({ params }: { params: Params }) 
           </div>
         ))}
       </section>
+
+      <div className="grid gap-4 md:grid-cols-2">
+        <ListingCalculator transactionType={isRent ? "rent" : "buy"} price={item.price} rent={item.rent} />
+        {insight && <PriceInsightNote insight={insight} />}
+      </div>
 
       <div className="grid gap-8 lg:grid-cols-[1fr_320px]">
         <dl className="rounded-xl border border-gray-4 bg-white px-5 shadow-border">
@@ -153,6 +169,14 @@ export default async function ListingDetailPage({ params }: { params: Params }) 
                 تماس با مشاور
               </a>
             )}
+          </aside>
+        )}
+
+        {item.ownerId && (
+          <aside className="flex flex-col gap-3 rounded-xl border border-gray-4 bg-white p-5 shadow-border">
+            <h2 className="text-lg font-bold text-gray-12">مالک آگهی</h2>
+            <p className="text-sm text-gray-8">پیام شما فقط برای مالک این آگهی ارسال می‌شود.</p>
+            <StartChatButton listingId={item.id} />
           </aside>
         )}
       </div>
