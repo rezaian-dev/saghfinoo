@@ -15,6 +15,9 @@ const structured = [
 ];
 
 // Home route: the landing page for visitors.
+// ISR: content pages are regenerated at most every 5 minutes, and immediately after admin edits (on-demand).
+export const revalidate = 300;
+
 export default function HomePage() {
   return (
     <>

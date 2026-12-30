@@ -11,6 +11,9 @@ export const metadata: Metadata = { title: "دفاتر املاک | سقفینو
 type Office = { id: number; title: string; location: string; popularity: string; activeAd: string; comment: string; image: string; alt: string; tikBlue?: boolean };
 
 // Real estate offices: logo, location, rating and activity from the database.
+// ISR: content pages are regenerated at most every 5 minutes, and immediately after admin edits (on-demand).
+export const revalidate = 300;
+
 export default async function RealestatesPage() {
   await connectDB();
   const offices = (await RealestateCard.find({}, { _id: 0, __v: 0 }).sort({ id: 1 }).lean()) as unknown as Office[];

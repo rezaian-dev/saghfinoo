@@ -22,6 +22,14 @@ export async function toggleSavedListing(listingId: number): Promise<SaveResult>
   return { ok: true, saved: true };
 }
 
+// Whether the signed-in user saved this listing (false for guests). Read on the client after mount.
+export async function isListingSaved(listingId: number): Promise<boolean> {
+  const user = await getCurrentUser();
+  if (!user || !Number.isInteger(listingId)) return false;
+  await connectDB();
+  return (await collection().countDocuments({ userId: user.id, listingId }, { limit: 1 })) > 0;
+}
+
 // Listing ids the user has saved, most recent first.
 export async function savedListingIds(userId: string): Promise<number[]> {
   await connectDB();

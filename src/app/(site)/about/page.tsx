@@ -4,6 +4,9 @@ import Link from "next/link";
 export const metadata: Metadata = { title: "درباره ما | سقفینو", description: "درباره سقفینو: پلتفرم خرید، فروش و اجاره ملک با آگهی‌های به‌روز، دفاتر املاک و مشاوران معتبر.", alternates: { canonical: "/about" } };
 
 // About page: what Saghfinoo offers and where to go next.
+// ISR: content pages are regenerated at most every 5 minutes, and immediately after admin edits (on-demand).
+export const revalidate = 300;
+
 export default function AboutPage() {
   return (
     <main className="container flex max-w-3xl flex-col gap-6 pb-16 pt-23.25">

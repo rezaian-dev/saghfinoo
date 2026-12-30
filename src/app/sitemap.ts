@@ -7,7 +7,8 @@ import { listingPath, newsPath } from "@/lib/seo/paths";
 import { absoluteUrl } from "@/lib/seo/site";
 
 // Sitemap: static pages, city pages that have listings, published news and listing details. Built per request.
-export const dynamic = "force-dynamic";
+// ISR: the sitemap is regenerated hourly (and on admin edits, via the public layout revalidation).
+export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await connectDB();

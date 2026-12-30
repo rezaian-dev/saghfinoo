@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import NewsCard from "@/components/features/home/news-card/news-card";
-import { useCatalog } from "@/lib/api/catalog";
 import { newsPath } from "@/lib/seo/paths";
 
 type NewsArticle = { id: number; slug?: string; title: string; image: string; alt: string };
@@ -12,8 +11,7 @@ const arrowClass =
   "absolute top-1/2 z-10 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-gray-4 bg-white text-gray-12 shadow-border transition-colors hover:bg-gray-2 focus-visible:outline-2 focus-visible:outline-primary";
 
 // Home section: housing news in a native scroll-snap track (no JS slider). Arrows scroll one page.
-export default function News() {
-  const articles = useCatalog<NewsArticle>("news?category=housing&limit=100");
+export default function News({ articles }: { articles: NewsArticle[] }) {
   const track = useRef<HTMLUListElement>(null);
 
   // RTL: scrolling toward the left (next) is a negative scrollLeft step.

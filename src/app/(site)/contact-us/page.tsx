@@ -6,6 +6,9 @@ import { getSiteContent } from "@/lib/db/site-content";
 export const metadata: Metadata = { title: "تماس با ما | سقفینو", description: "راه‌های ارتباط با تیم سقفینو برای پرسش درباره آگهی، ثبت دفتر املاک یا مشاوره.", alternates: { canonical: "/contact-us" } };
 
 // Contact page: channels from site content and the message form.
+// ISR: content pages are regenerated at most every 5 minutes, and immediately after admin edits (on-demand).
+export const revalidate = 300;
+
 export default async function ContactPage() {
   const options = await getSiteContent("contact_options");
   const icon = (text: string) => (text.includes("تلفن") ? Phone : Send);

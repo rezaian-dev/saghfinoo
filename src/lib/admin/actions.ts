@@ -2,6 +2,7 @@
 
 // Admin mutations. Each action checks the admin role first, then validates its input against the resource.
 import { revalidatePath } from "next/cache";
+import { revalidatePublicSite } from "@/lib/cache/revalidate";
 import { requireAdmin } from "@/lib/admin/guard";
 import { deleteRowSchema } from "@/lib/admin/delete-row";
 import { RESOURCE_BY_TABLE, TABLES, type Table } from "@/lib/admin/resources";
@@ -44,6 +45,7 @@ export async function createCatalogRow(table: unknown, input: unknown): Promise<
   const id = await nextId(ADMIN_MODELS[table]);
   await ADMIN_MODELS[table].create({ ...withPublishDate(table, valid.data, null), id, isSample: false });
   revalidatePath(`/admin/${table}`);
+  revalidatePublicSite();
   return { ok: true, id };
 }
 
@@ -62,6 +64,7 @@ export async function updateCatalogRow(table: unknown, id: number, input: unknow
 
   revalidatePath(`/admin/${table}`);
   revalidatePath(`/admin/${table}/${id}`);
+  revalidatePublicSite();
   return { ok: true, id };
 }
 
@@ -76,5 +79,6 @@ export async function deleteCatalogRow(input: unknown): Promise<AdminResult> {
   if (res.deletedCount === 0) return { ok: false, error: "ردیفی با این شناسه پیدا نشد" };
 
   revalidatePath(`/admin/${parsed.data.table}`);
+  revalidatePublicSite();
   return { ok: true };
 }

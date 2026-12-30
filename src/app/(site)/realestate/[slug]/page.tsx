@@ -8,8 +8,6 @@ import { connectDB } from "@/lib/db/mongo";
 import { Listing } from "@/lib/db/models";
 import type { ListingItem } from "@/lib/db/listings";
 import { imageSrc, PROPERTY_LABELS, TRANSACTION_LABELS } from "@/lib/listing/labels";
-import { getCurrentUser } from "@/lib/user/session";
-import { savedListingIds } from "@/lib/user/saved-listings";
 import { formatPrice, toPersianDigits } from "@/lib/format";
 import { absoluteUrl, SITE_NAME } from "@/lib/seo/site";
 import { listingPath, listingSlug, parseIdParam } from "@/lib/seo/paths";
@@ -37,6 +35,15 @@ async function loadListing(param: string): Promise<Detail | null> {
   const { id } = parsed;
   await connectDB();
   return (await Listing.findOne({ id }, { _id: 0, __v: 0 }).lean()) as unknown as Detail | null;
+}
+
+// SSG: every listing is built at build time; new ones are generated on first request (dynamicParams).
+export const revalidate = 300;
+
+export async function generateStaticParams() {
+  await connectDB();
+  const items = (await Listing.find({}, { _id: 0, id: 1, propertyType: 1, transactionType: 1 }).lean()) as unknown as ListingItem[];
+  return items.map((item) => ({ slug: listingSlug(item) }));
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
@@ -69,8 +76,6 @@ export default async function ListingDetailPage({ params }: { params: Params }) 
   if (!item) notFound();
   // Old numeric URLs (e.g. /realestate/3) permanently redirect to the descriptive slug.
   if (param !== listingSlug(item)) permanentRedirect(listingPath(item));
-  const user = await getCurrentUser();
-  const initialSaved = user ? (await savedListingIds(user.id)).includes(item.id) : false;
   const isRent = item.transactionType === "rent";
   const price = isRent ? item.rent : item.price;
   const title = `${PROPERTY_LABELS[item.propertyType] ?? "ملک"} ${TRANSACTION_LABELS[item.transactionType ?? "buy"]} در ${item.labelCity}`;
@@ -111,7 +116,7 @@ export default async function ListingDetailPage({ params }: { params: Params }) 
         </div>
         <div className="flex flex-col items-start gap-3 md:items-end">
           {price !== undefined && <p className="text-xl font-bold text-primary">{formatPrice(price)}{isRent ? " ماهانه" : ""}</p>}
-          <SaveButton listingId={item.id} initialSaved={initialSaved} />
+          <SaveButton listingId={item.id} />
         </div>
       </div>
 

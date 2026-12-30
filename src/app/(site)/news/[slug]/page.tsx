@@ -41,6 +41,15 @@ const imageSrcOf = (image: string) => (image.startsWith("/") || image.startsWith
 const plainExcerpt = (markdown?: string) =>
   (markdown ?? "").replace(/[#*_>`\-\[\]()]/g, "").replace(/\s+/g, " ").trim().slice(0, 160);
 
+// SSG: every published article is built at build time; new ones are generated on first request (dynamicParams).
+export const revalidate = 300;
+
+export async function generateStaticParams() {
+  await connectDB();
+  const items = (await NewsArticle.find(PUBLISHED_NEWS, { _id: 0, id: 1, slug: 1 }).lean()) as unknown as { id: number; slug?: string }[];
+  return items.map((item) => ({ slug: newsSlug(item) }));
+}
+
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const article = await loadArticle((await params).slug);
   if (!article) return { title: "خبر یافت نشد | سقفینو", robots: { index: false } };

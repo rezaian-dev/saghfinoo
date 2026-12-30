@@ -11,6 +11,9 @@ export const metadata: Metadata = { title: "مشاوران املاک | سقفی
 type AgentItem = { id: number; name: string; agency: string; ratingText: string; listingCount: number; image: string; alt: string; contactNumbers?: { href: string; display: string }[] };
 
 // Real estate advisors: photo, agency, rating, active listings and a call link.
+// ISR: content pages are regenerated at most every 5 minutes, and immediately after admin edits (on-demand).
+export const revalidate = 300;
+
 export default async function RealatorsPage() {
   await connectDB();
   const agents = (await Agent.find({}, { _id: 0, __v: 0 }).sort({ id: 1 }).lean()) as unknown as AgentItem[];

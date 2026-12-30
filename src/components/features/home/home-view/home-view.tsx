@@ -8,8 +8,10 @@ import Planner from "@/components/features/home/planner/planner";
 import PropertyTypes from "@/components/features/home/property-types/property-types";
 import Advisors from "@/components/features/home/advisors/advisors";
 import News from "@/components/features/home/news/news";
+import { getHousingNews } from "@/lib/db/housing-news";
 
 export default async function HomeView() {
+  const news = await getHousingNews();
   const [desktopMenu, mobileMenu, cities] = await Promise.all([
     getSiteContent("menu_desktop"),
     getSiteContent("menu_mobile"),
@@ -51,7 +53,7 @@ export default async function HomeView() {
         {/* 📰 Real estate news */}
         <section className="section-spacing-shared">
           <div className="container">
-            <Reveal><News /></Reveal>
+            <Reveal><News articles={news} /></Reveal>
           </div>
         </section>
       </main>
