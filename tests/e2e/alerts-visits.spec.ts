@@ -66,6 +66,7 @@ test.describe.serial("alerts and visit requests", () => {
     await signUp(buyer.request, baseURL!, buyerPhone, "خریدار تست");
     const buyerPage = await buyer.newPage();
     await buyerPage.goto(`/realestate/${LISTING_ID}`, { waitUntil: "load" });
+    await buyerPage.getByRole("button", { name: "انتخاب روز و بازه" }).click();
     const form = buyerPage.getByRole("form", { name: "درخواست بازدید" });
     await expect(form).toBeVisible();
 

@@ -7,7 +7,7 @@ import CompareToggle from "@/components/features/listing/compare-toggle";
 import ListingCalculator from "@/components/features/listing/listing-calculator";
 import PriceInsightNote from "@/components/features/listing/price-insight-note";
 import StartChatButton from "@/components/features/chat/start-chat-button";
-import VisitRequestForm from "@/components/features/visits/visit-request-form";
+import VisitRequestPanel from "@/components/features/visits/visit-request-panel";
 import { priceInsight } from "@/lib/db/price-insight";
 import JsonLd from "@/components/seo/json-ld";
 import { connectDB } from "@/lib/db/mongo";
@@ -181,7 +181,7 @@ export default async function ListingDetailPage({ params }: { params: Params }) 
           </aside>
         )}
 
-        {item.ownerId && <VisitRequestForm listingId={item.id} />}
+        {item.ownerId && <VisitRequestPanel listingId={item.id} />}
       </div>
     </main>
   );
