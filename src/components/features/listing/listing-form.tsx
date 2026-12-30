@@ -2,7 +2,8 @@
 
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
-import { useForm, useWatch } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
+import SelectField from "@/components/features/shared/select-field";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import QualityChecklist from "@/components/features/listing/quality-checklist";
@@ -53,15 +54,19 @@ export default function ListingForm({ cities }: { cities: { slug: string; name: 
   return (
     <form onSubmit={onSubmit} noValidate className="grid gap-5 rounded-xl border border-gray-4 bg-white p-5 shadow-border sm:p-6 md:grid-cols-2">
       <label className="grid gap-1.5 text-sm text-gray-12">نوع معامله
-        <select className={inputClass} {...register("transactionType")}><option value="buy">فروش</option><option value="rent">اجاره</option></select>
+        <Controller control={control} name="transactionType" render={({ field }) => (
+          <SelectField value={field.value} onValueChange={field.onChange} options={[{ value: "buy", label: "فروش" }, { value: "rent", label: "اجاره" }]} />
+        )} />
       </label>
       <label className="grid gap-1.5 text-sm text-gray-12">نوع ملک
-        <select className={inputClass} {...register("propertyType")}>{PROPERTY.map((p) => <option key={p.value} value={p.value}>{p.label}</option>)}</select>
+        <Controller control={control} name="propertyType" render={({ field }) => (
+          <SelectField value={field.value} onValueChange={field.onChange} options={PROPERTY} />
+        )} />
       </label>
       <label className="grid gap-1.5 text-sm text-gray-12">شهر
-        <select className={inputClass} aria-invalid={Boolean(errors.city)} {...register("city")}>
-          {cities.map((c) => <option key={c.slug} value={c.slug}>{c.province ? `${c.name} - ${c.province}` : c.name}</option>)}
-        </select>
+        <Controller control={control} name="city" render={({ field }) => (
+          <SelectField value={field.value} onValueChange={field.onChange} invalid={Boolean(errors.city)} options={cities.map((c) => ({ value: c.slug, label: c.province ? `${c.name} - ${c.province}` : c.name }))} />
+        )} />
         {errors.city && <span className="text-xs text-shade-1">{errors.city.message}</span>}
       </label>
       <label className="grid gap-1.5 text-sm text-gray-12">نشانی

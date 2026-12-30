@@ -6,7 +6,7 @@ import Reveal from "@/components/ui/reveal";
 import BuyMap from "@/components/features/buy/buy-map";
 import BuyOffices from "@/components/features/buy/buy-offices";
 import BuyRelatedLinks from "@/components/features/buy/buy-related-links";
-import BuyPagination from "@/components/features/buy/buy-pagination";
+import ListPagination from "@/components/features/shared/list-pagination";
 import SaveSearchButton from "@/components/features/alerts/save-search-button";
 import { connectDB } from "@/lib/db/mongo";
 import { RealestateCard } from "@/lib/db/models";
@@ -45,7 +45,7 @@ export default async function ListingsView({ basePath, transactionType, heading,
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-wrap gap-2">
           <CityPicker basePath={basePath} cityName={cityName} query={filterQuery} />
-          <ListingFilters transactionType={transactionType} initial={filters} />
+          <ListingFilters transactionType={transactionType} city={city} initial={filters} />
         </div>
         <SaveSearchButton transactionType={transactionType} city={city} propertyType={filters.propertyType} />
       </div>
@@ -80,7 +80,7 @@ export default async function ListingsView({ basePath, transactionType, heading,
 
       <div className="mt-8 md:mt-12.25"><BuyOffices offices={offices} /></div>
       <div className="mt-12 md:mt-22.75"><BuyRelatedLinks links={relatedLinks} /></div>
-      <div className="mt-10 md:mt-15.25"><BuyPagination basePath={cityPath(basePath, city)} page={filters.page} pages={pages} query={filterQuery} /></div>
+      <div className="mt-10 md:mt-15.25"><ListPagination basePath={cityPath(basePath, city)} page={filters.page} pages={pages} query={filterQuery} /></div>
     </div>
   );
 }

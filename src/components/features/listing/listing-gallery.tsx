@@ -53,12 +53,13 @@ export default function ListingGallery({ images }: { images: GalleryImage[] }) {
         {toPersianDigits(current)} از {toPersianDigits(images.length)}
       </div>
       {images.length > 1 && api && (
-        <div className="mt-3 flex justify-center gap-1.5" aria-hidden>
+        <div className="mt-3 flex justify-center gap-1.5">
           {images.map((img, i) => (
             <button
               key={img.id}
               type="button"
-              tabIndex={-1}
+              aria-label={`نمایش تصویر ${i + 1}`}
+              aria-current={i + 1 === current}
               onClick={() => api.scrollTo(i)}
               className={`h-1.5 rounded-full transition-all ${i + 1 === current ? "w-6 bg-primary" : "w-1.5 bg-gray-5"}`}
             />

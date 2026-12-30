@@ -20,6 +20,9 @@ const TITLE_PHRASES = [
 ];
 
 // 🏠 Header component with animated title and city search functionality
+// Persian letters: unify Arabic ي/ك and drop zero-width joiners so typing matches the stored names.
+const normalizeFa = (value: string) => value.replace(/[يى]/g, "ی").replace(/ك/g, "ک").replace(/\u200c/g, "").trim().toLowerCase();
+
 const Hero = ({ cities }: { cities: City[] }) => {
   // 📊 States
   const [citiesFounded, setCitiesFounded] = useState<City[]>([]);
@@ -46,9 +49,11 @@ const Hero = ({ cities }: { cities: City[] }) => {
       return;
     }
 
+    const needle = normalizeFa(value);
     const filteredCities = cities
-      .filter(city => city.name.toLowerCase().startsWith(value.toLowerCase()))
-      .slice(0, 4);
+      .filter((city) => normalizeFa(city.name).includes(needle) || normalizeFa(city.province ?? "").includes(needle))
+      .sort((a, b) => Number(normalizeFa(b.name).startsWith(needle)) - Number(normalizeFa(a.name).startsWith(needle)))
+      .slice(0, 8);
       
     setCitiesFounded(filteredCities);
   }, [cities]);

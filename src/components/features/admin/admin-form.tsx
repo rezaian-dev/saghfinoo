@@ -1,5 +1,7 @@
 "use client";
 
+import { Controller } from "react-hook-form";
+import SelectField from "@/components/features/shared/select-field";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm, useWatch, type Control } from "react-hook-form";
@@ -64,20 +66,15 @@ export default function AdminForm(props: Ctx) {
     }
     if (field.type === "select") {
       control = (
-        <select {...common} className={inputClass} {...register(field.key)}>
-          {(field.options ?? []).map((o) => (
-            <option key={o.value} value={o.value}>{o.label}</option>
-          ))}
-        </select>
+        <Controller control={formControl} name={field.key} render={({ field: f }) => (
+          <SelectField id={common.id} value={String(f.value ?? "")} onValueChange={f.onChange} invalid={Boolean(error)} options={(field.options ?? []).map((o) => ({ value: o.value, label: o.label }))} />
+        )} />
       );
     } else if (field.type === "city") {
       control = (
-        <select {...common} className={inputClass} {...register(field.key)}>
-          <option value="">انتخاب کنید</option>
-          {cities.map((c) => (
-            <option key={c.slug} value={c.slug}>{c.province ? `${c.name} - ${c.province}` : c.name}</option>
-          ))}
-        </select>
+        <Controller control={formControl} name={field.key} render={({ field: f }) => (
+          <SelectField id={common.id} value={String(f.value ?? "")} onValueChange={f.onChange} invalid={Boolean(error)} options={[{ value: "", label: "انتخاب کنید" }, ...cities.map((c) => ({ value: c.slug, label: c.province ? `${c.name} - ${c.province}` : c.name }))]} />
+        )} />
       );
     } else if (field.type === "textarea") {
       control = <textarea {...common} rows={field.markdown ? 14 : 4} className={`${inputClass} h-auto py-2.5 leading-7`} {...register(field.key)} />;

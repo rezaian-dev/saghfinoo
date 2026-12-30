@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SelectField from "@/components/features/shared/select-field";
 import { Search, X } from "lucide-react";
 import type { Resource } from "@/lib/admin/resources";
 
@@ -15,12 +16,9 @@ export default function AdminToolbar({ resource, q, city, sort, dir, cities }: {
         <input name="q" defaultValue={q} placeholder={`جستجو در ${resource.title}`} className="w-full min-w-0 bg-transparent text-sm text-gray-12 outline-none placeholder:text-gray-7" />
       </label>
       {resource.hasCity && (
-        <select name="city" defaultValue={city} aria-label="فیلتر شهر" className="h-11 rounded-lg border border-gray-5 bg-white px-3 text-sm text-gray-12 outline-none focus:border-primary">
-          <option value="">همه شهرها</option>
-          {cities.map((c) => (
-            <option key={c.slug} value={c.slug}>{c.province ? `${c.name} - ${c.province}` : c.name}</option>
-          ))}
-        </select>
+        <div className="w-56">
+          <SelectField name="city" defaultValue={city} aria-label="فیلتر شهر" options={[{ value: "", label: "همه شهرها" }, ...cities.map((c) => ({ value: c.slug, label: c.province ? `${c.name} - ${c.province}` : c.name }))]} />
+        </div>
       )}
       <div className="flex gap-2">
         <button type="submit" className="h-11 flex-1 rounded-lg bg-primary px-5 text-sm font-medium text-white md:flex-none">اعمال</button>

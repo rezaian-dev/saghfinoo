@@ -1,6 +1,6 @@
 "use client";
 
-import { lazy, Suspense, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
@@ -34,7 +34,6 @@ import { SiteIcon } from "@/lib/site/site-icon";
 import type { MenuItem } from "@/lib/site/site-content-types";
 
 // The login dialog loads only when first opened, so its code stays out of the shared bundle.
-const AuthModal = lazy(() => import("@/components/features/auth/auth-modal"));
 
 // Items hidden from the mobile menu outside the profile pages (ids from the menu data).
 const HIDDEN_OUTSIDE_PROFILE = new Set([2, 3, 9]);
@@ -47,8 +46,6 @@ export default function Header({ desktopMenu, mobileMenu }: { desktopMenu: MenuI
   const pathname = usePathname();
   const router = useRouter();
   const { status, user, setUser } = useSession();
-  const [authLoaded, setAuthLoaded] = useState(false);
-  const [authOpen, setAuthOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
   const userName = user?.name.split(" ")[0];
@@ -65,10 +62,9 @@ export default function Header({ desktopMenu, mobileMenu }: { desktopMenu: MenuI
     }
   };
 
-  const openLogin = () => {
-    setAuthLoaded(true);
-    setAuthOpen(true);
-  };
+  // Sign-in is a page now; it returns the user to the current page afterwards.
+  const loginHref = `/login?next=${encodeURIComponent(pathname)}`;
+  const openLogin = () => router.push(loginHref);
 
   const logout = async () => {
     setMenuOpen(false);
@@ -242,11 +238,6 @@ export default function Header({ desktopMenu, mobileMenu }: { desktopMenu: MenuI
         </Button>
       </div>
 
-      {authLoaded && (
-        <Suspense fallback={null}>
-          <AuthModal open={authOpen} onOpenChange={setAuthOpen} />
-        </Suspense>
-      )}
     </>
   );
 }

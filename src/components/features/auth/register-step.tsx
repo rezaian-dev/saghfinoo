@@ -36,7 +36,8 @@ export default function RegisterStep({ phone, onBack, onDone }: { phone: string;
     const res = await signUp(values);
     setSubmitting(false);
     if (!res.ok) return notifyError(res.error);
-    notifySuccess("ثبت نام با موفقیت انجام شد", onDone);
+    notifySuccess("ثبت نام با موفقیت انجام شد");
+    onDone();
     router.refresh(); // reload server data for the signed-in view
   });
 

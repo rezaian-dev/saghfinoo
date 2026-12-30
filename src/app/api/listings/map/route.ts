@@ -4,6 +4,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { connectDB } from "@/lib/db/mongo";
 import { Listing } from "@/lib/db/models";
 import { parseBbox } from "@/lib/geo/bbox";
+import { approximateLocation } from "@/lib/geo/approximate";
 
 export async function GET(req: NextRequest) {
   const p = req.nextUrl.searchParams;
@@ -22,5 +23,10 @@ export async function GET(req: NextRequest) {
     _id: 0, id: 1, labelCity: 1, shortLocation: 1, propertyType: 1, transactionType: 1,
     price: 1, rent: 1, size: 1, bedrooms: 1, lat: 1, lng: 1, images: { $slice: 1 },
   }).limit(300).lean();
-  return NextResponse.json({ items: JSON.parse(JSON.stringify(docs)) });
+  // Never send exact coordinates: each pin is moved to a stable approximate spot.
+  const items = (docs as unknown as { id: number; lat: number; lng: number }[]).map((d) => {
+    const approx = approximateLocation(d.id, d.lat, d.lng);
+    return { ...(d as object), lat: approx.lat, lng: approx.lng };
+  });
+  return NextResponse.json({ items: JSON.parse(JSON.stringify(items)) });
 }

@@ -50,7 +50,7 @@ export default function PhoneStep({ onNext }: { onNext: (phone: string, exists: 
         <Field orientation="horizontal" className="items-center">
           <Checkbox id="accept-terms" checked={accepted} onCheckedChange={(v) => setAccepted(v === true)} />
           <FieldLabel htmlFor="accept-terms" className="font-normal text-gray-11">
-            موافق <a href="#" className="text-primary">قوانین سقفینو</a> هستم.
+            موافق <a href="/terms" target="_blank" rel="noopener" className="text-primary">قوانین سقفینو</a> هستم.
           </FieldLabel>
         </Field>
 

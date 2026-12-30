@@ -37,7 +37,8 @@ export default function LoginStep({ phone, onBack, onDone }: { phone: string; on
   const onLogin = login.handleSubmit(async ({ password }) => {
     const res = await signIn(phone, password);
     if (!res.ok) return notifyError(res.error);
-    notifySuccess("ورود با موفقیت انجام شد", onDone);
+    notifySuccess("ورود با موفقیت انجام شد");
+    onDone();
     router.refresh(); // reload server data for the signed-in view
   });
 

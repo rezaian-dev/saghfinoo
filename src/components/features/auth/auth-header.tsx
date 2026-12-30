@@ -1,7 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 
 // Branded header band for every auth step: logo, step icon, title, description and a progress indicator.
@@ -31,10 +30,8 @@ export default function AuthHeader({
         <Icon className="size-6" aria-hidden />
       </div>
 
-      <DialogTitle className="relative text-xl font-extrabold text-white">{title}</DialogTitle>
-      <DialogDescription asChild>
-        <div className="relative mt-1.5 text-sm leading-6 text-white/85">{children}</div>
-      </DialogDescription>
+      <h1 className="relative text-xl font-extrabold text-white">{title}</h1>
+      <div className="relative mt-1.5 text-sm leading-6 text-white/85">{children}</div>
 
       <div className="relative mt-4 flex justify-center gap-1.5" aria-label={`مرحله ${step} از ${total}`}>
         {Array.from({ length: total }, (_, i) => (

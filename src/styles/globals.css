@@ -231,3 +231,8 @@
 .map-night .leaflet-tile-pane {
   filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9);
 }
+
+/* Reserve the scrollbar width so opening a dialog (which locks scroll) never shifts the page. */
+html {
+  scrollbar-gutter: stable;
+}
