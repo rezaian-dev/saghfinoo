@@ -39,6 +39,8 @@ const AuthModal = lazy(() => import("@/components/features/auth/auth-modal"));
 // Items hidden from the mobile menu outside the profile pages (ids from the menu data).
 const HIDDEN_OUTSIDE_PROFILE = new Set([2, 3, 9]);
 const ROW = "flex w-full items-center gap-3 border-b px-4 py-4 text-gray-11";
+// Fixed box for the session area: wide enough for avatar, name and the login button.
+const SESSION_SLOT = "flex h-10 w-44 shrink-0 items-center justify-end";
 
 // Top bar for every visitor. Desktop and mobile bars share one tree; CSS `md:` decides which one shows.
 export default function Header({ desktopMenu, mobileMenu }: { desktopMenu: MenuItem[]; mobileMenu: MenuItem[] }) {
@@ -75,25 +77,35 @@ export default function Header({ desktopMenu, mobileMenu }: { desktopMenu: MenuI
     router.replace("/");
   };
 
-  // Shown until the session is known, at the same size as the signed-in link, so nothing shifts.
-  const sessionSlot = (
+  // One fixed box for every state (loading, guest, signed in), so the CTA next to it never moves.
+  const sessionSlot =
     status === "loading" ? (
-      <Skeleton className="h-10 w-28 rounded-lg" />
-    ) : user ? (
-      <Link href="/profile" className="flex items-center gap-2 text-gray-11">
-        {user.image ? (
-          <Image src={user.image} alt="" width={40} height={40} className="size-10 rounded-full object-cover" />
-        ) : (
-          <CircleUser className="size-6" />
-        )}
-        <span>{userName}</span>
-      </Link>
+      <div aria-hidden className={SESSION_SLOT}>
+        <div className="flex items-center gap-2">
+          <Skeleton className="size-10 rounded-full" />
+          <Skeleton className="h-4 w-20 rounded" />
+        </div>
+      </div>
     ) : (
-      <Button variant="link" className="text-base text-gray-11" onClick={openLogin}>
-        ورود
-      </Button>
-    )
-  );
+      <div className={cn(SESSION_SLOT, "animate-in fade-in duration-200")}>
+        {user ? (
+          <Link href="/profile" className="flex min-w-0 items-center gap-2 text-gray-11">
+            {user.image ? (
+              <Image src={user.image} alt="" width={40} height={40} className="size-10 shrink-0 rounded-full object-cover" />
+            ) : (
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-gray-2">
+                <CircleUser className="size-6" aria-hidden />
+              </span>
+            )}
+            <span className="max-w-20 truncate">{userName}</span>
+          </Link>
+        ) : (
+          <Button variant="link" className="text-base text-gray-11" onClick={openLogin}>
+            ورود
+          </Button>
+        )}
+      </div>
+    );
 
   return (
     <>

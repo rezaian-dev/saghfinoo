@@ -2,6 +2,7 @@
 // The listing is a copy of a sample record owned by a throwaway account; all test data is removed afterwards.
 import { test, expect, type APIRequestContext, type BrowserContext } from "@playwright/test";
 import mongoose from "mongoose";
+import { authPost } from "./support/auth-request";
 
 const PASSWORD = "Test12345";
 const ANSWER = "Milo";
@@ -13,18 +14,12 @@ const phones = [buyerPhone, ownerPhone, searcherPhone];
 const LISTING_ID = 900000 + (suffix % 90000);
 
 async function signUp(request: APIRequestContext, baseURL: string, phone: string, name: string) {
-  const res = await request.post(`${baseURL}/api/auth/sign-up/email`, {
-    headers: { origin: baseURL, "content-type": "application/json" },
-    data: { email: `${phone}@users.saghfinoo.invalid`, password: PASSWORD, name, username: phone, securityQuestion: "نام اولین حیوان خانگی شما چیست؟", securityAnswer: ANSWER },
-  });
+  const res = await authPost(request, `${baseURL}/api/auth/sign-up/email`, { email: `${phone}@users.saghfinoo.invalid`, password: PASSWORD, name, username: phone, securityQuestion: "نام اولین حیوان خانگی شما چیست؟", securityAnswer: ANSWER }, baseURL);
   expect(res.status()).toBe(200);
 }
 
 async function signIn(context: BrowserContext, baseURL: string, phone: string) {
-  const res = await context.request.post(`${baseURL}/api/auth/sign-in/username`, {
-    headers: { origin: baseURL, "content-type": "application/json" },
-    data: { username: phone, password: PASSWORD },
-  });
+  const res = await authPost(context.request, `${baseURL}/api/auth/sign-in/username`, { username: phone, password: PASSWORD }, baseURL);
   expect(res.status()).toBe(200);
 }
 
