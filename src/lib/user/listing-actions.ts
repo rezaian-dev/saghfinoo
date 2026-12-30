@@ -36,6 +36,8 @@ export async function createUserListing(input: unknown): Promise<RegisterResult>
     shortLocation: v.address,
     size: v.size,
     bedrooms: v.bedrooms,
+    description: v.description ?? "",
+    ...(v.lat !== undefined && v.lng !== undefined ? { lat: v.lat, lng: v.lng, locationOnMap: [{ id: 1, name: "موقعیت آگهی", coordinates: [v.lat, v.lng] }] } : {}),
     images: [],
     releaseTime: "همین امروز",
     ...price,
