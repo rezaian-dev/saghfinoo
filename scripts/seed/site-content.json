@@ -9135,6 +9135,11 @@
           "id": 7,
           "content": "سوال ملکی دارید؟",
           "link": "/contact-us"
+        },
+        {
+          "id": 8,
+          "content": "نقشه املاک",
+          "link": "/map"
         }
       ]
     },
@@ -9197,6 +9202,11 @@
           "id": 3,
           "content": "آگهی‌های من",
           "link": "/profile/my-ads"
+        },
+        {
+          "id": 4,
+          "content": "پیام‌های من",
+          "link": "/profile/messages"
         }
       ]
     }
@@ -9240,6 +9250,11 @@
           "id": 7,
           "content": "سوال ملکی دارید؟",
           "link": "/contact-us"
+        },
+        {
+          "id": 8,
+          "content": "نقشه املاک",
+          "link": "/map"
         }
       ],
       "mobile": true

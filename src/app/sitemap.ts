@@ -19,7 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]);
   const cityWithListings = new Set(listings.map((l) => (l as { city?: string }).city).filter(Boolean));
   const named = cities.filter((c) => cityWithListings.has(c.slug));
-  const staticPages = ["/", "/news", "/realestates", "/realators", "/about", "/contact-us"];
+  const staticPages = ["/", "/news", "/realestates", "/realators", "/about", "/contact-us", "/map"];
   const now = new Date();
 
   return [
