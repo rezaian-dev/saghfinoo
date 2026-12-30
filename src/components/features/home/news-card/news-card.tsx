@@ -15,12 +15,12 @@ const toSrc = (path: string) => (path.startsWith("/") || path.startsWith("http")
 // News teaser: a linked image with a headline.
 export default function NewsCard({ caption, img, alt, link }: HousingNewsBoxProps) {
   return (
-    <Card className="gap-0 overflow-hidden rounded-xl border-gray-4 py-0 shadow-border">
-      <Link href={link} className="block">
+    <Card className="h-full gap-0 overflow-hidden rounded-xl border-gray-4 py-0 shadow-border">
+      <Link href={link} className="flex flex-1 flex-col">
         <div className="relative h-67.5 w-full">
           <Image src={toSrc(img)} alt={alt} fill sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
         </div>
-        <CardContent className="p-4">
+        <CardContent className="flex-1 p-4">
           <h5 className="line-clamp-2 text-base font-bold leading-7 text-gray-12">{caption}</h5>
         </CardContent>
       </Link>

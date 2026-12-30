@@ -34,7 +34,7 @@ export default function News({ articles }: { articles: NewsArticle[] }) {
           className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth rounded-xl outline-none focus-visible:outline-2 focus-visible:outline-primary"
         >
           {articles.map((item) => (
-            <li key={item.id} className="w-full shrink-0 snap-start sm:w-1/2 lg:w-1/3 xl:w-1/4">
+            <li key={item.id} className="flex w-full shrink-0 snap-start sm:w-1/2 lg:w-1/3 xl:w-1/4">
               <NewsCard caption={item.title} img={item.image} alt={item.alt} link={newsPath(item)} />
             </li>
           ))}
