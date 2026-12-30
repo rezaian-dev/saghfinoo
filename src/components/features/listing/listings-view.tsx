@@ -41,7 +41,7 @@ export default async function ListingsView({ basePath, transactionType, heading,
   const filterQuery = filtersToQuery(filters); // without page; used by the pickers, sort and pagination
 
   return (
-    <div className="container flex flex-col gap-6 pb-10 pt-23.25">
+    <div className="container flex flex-col gap-6 pb-10 pt-6 md:pt-23.25">
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-wrap gap-2">
           <CityPicker basePath={basePath} cityName={cityName} query={filterQuery} />
@@ -51,9 +51,9 @@ export default async function ListingsView({ basePath, transactionType, heading,
       </div>
 
       {/* Own stacking context: Leaflet panes must not sit above the filter and city dialogs. */}
-      <div className="isolate relative z-0 mt-14.25"><BuyMap /></div>
+      <div className="isolate relative z-0 mt-6 md:mt-14.25"><BuyMap /></div>
 
-      <section className="mt-16.5">
+      <section className="mt-8 md:mt-16.5">
         <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <h1 className="text-2xl font-bold text-gray-12 md:text-[32px]">{heading} در {cityName}</h1>
@@ -78,9 +78,9 @@ export default async function ListingsView({ basePath, transactionType, heading,
         )}
       </section>
 
-      <div className="mt-12.25"><BuyOffices offices={offices} /></div>
-      <div className="mt-22.75"><BuyRelatedLinks links={relatedLinks} /></div>
-      <div className="mt-15.25"><BuyPagination basePath={cityPath(basePath, city)} page={filters.page} pages={pages} query={filterQuery} /></div>
+      <div className="mt-8 md:mt-12.25"><BuyOffices offices={offices} /></div>
+      <div className="mt-12 md:mt-22.75"><BuyRelatedLinks links={relatedLinks} /></div>
+      <div className="mt-10 md:mt-15.25"><BuyPagination basePath={cityPath(basePath, city)} page={filters.page} pages={pages} query={filterQuery} /></div>
     </div>
   );
 }

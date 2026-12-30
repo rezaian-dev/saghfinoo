@@ -76,7 +76,13 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 export default async function NewsArticlePage({ params }: { params: Params }) {
   const param = (await params).slug;
   const article = await loadArticle(param);
-  if (!article) notFound();
+  if (!article) {
+    // Old links use the bare slug (no id prefix): redirect them to the canonical URL.
+    await connectDB();
+    const bySlug = (await NewsArticle.findOne({ slug: param, ...PUBLISHED_NEWS }, { _id: 0, id: 1, slug: 1 }).lean()) as unknown as { id: number; slug?: string } | null;
+    if (bySlug) permanentRedirect(newsPath(bySlug));
+    notFound();
+  }
   // Old or partial URLs (e.g. /news/1) permanently redirect to the canonical slug.
   if (param !== newsSlug(article)) permanentRedirect(newsPath(article));
   const category = NEWS_CATEGORIES.find((c) => c.value === article.category)?.label;

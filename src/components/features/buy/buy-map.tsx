@@ -45,5 +45,5 @@ export default function BuyMap() {
     };
   }, []);
 
-  return <div ref={ref} role="region" aria-label="نقشه املاک" className="h-198.75 w-full overflow-hidden rounded-xl shadow-border" />;
+  return <div ref={ref} role="region" aria-label="نقشه املاک" className="h-72 w-full overflow-hidden rounded-xl shadow-border md:h-198.75" />;
 }
