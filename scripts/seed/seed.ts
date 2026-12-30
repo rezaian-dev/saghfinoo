@@ -1,4 +1,4 @@
-// 🌱 Repeatable sample seed (50 records total across sections). Run:
+// Repeatable sample seed (500 records per collection; cities from site-content.json). Run:
 //    npm run seed            → upsert every sample by `sampleKey` (safe to re-run)
 //    npm run seed -- --remove → delete only documents with isSample: true
 import { sampleLatLng } from "./geo";
