@@ -2,6 +2,24 @@
 
 وب‌سایت املاک و مستغلات با **Next.js 16 (App Router)**، **React 19**، **MongoDB** و **Better Auth**.
 
+## تصاویر
+
+| صفحه اصلی | خرید و جست‌وجو |
+| --- | --- |
+| ![صفحه اصلی](docs/screenshots/home.jpg) | ![خرید](docs/screenshots/buy.jpg) |
+
+| جزئیات آگهی | نقشه |
+| --- | --- |
+| ![جزئیات آگهی](docs/screenshots/realestate.jpg) | ![نقشه](docs/screenshots/map.jpg) |
+
+| مشاوران املاک | دفاتر املاک |
+| --- | --- |
+| ![مشاوران](docs/screenshots/realators.jpg) | ![دفاتر](docs/screenshots/realestates.jpg) |
+
+| اخبار | درباره ما |
+| --- | --- |
+| ![اخبار](docs/screenshots/news.jpg) | ![درباره ما](docs/screenshots/about.jpg) |
+
 ## قابلیت‌ها
 
 **صفحه‌های عمومی**

@@ -87,7 +87,7 @@ export default function Header({ desktopMenu, mobileMenu }: { desktopMenu: MenuI
         </div>
       </div>
     ) : (
-      <div className={cn(SESSION_SLOT, "animate-in fade-in duration-200")}>
+      <div className={SESSION_SLOT}>
         {user ? (
           <Link href="/profile" className="flex min-w-0 items-center gap-2 text-gray-11">
             {user.image ? (

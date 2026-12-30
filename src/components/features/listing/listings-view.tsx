@@ -72,7 +72,7 @@ export default async function ListingsView({ basePath, transactionType, heading,
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
             {items.map((item, i) => (
               // First row fades in with a short stagger; later cards are revealed on scroll.
-              <Reveal key={item.id} delay={Math.min(i, 4) * 0.06}>
+              <Reveal key={item.id} delay={Math.min(i, 4) * 0.06} className="h-full">
                 <ListingCard item={item} />
               </Reveal>
             ))}

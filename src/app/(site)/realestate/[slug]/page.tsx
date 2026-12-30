@@ -16,6 +16,7 @@ import type { ListingItem } from "@/lib/db/listings";
 import { imageSrc, PROPERTY_LABELS, TRANSACTION_LABELS } from "@/lib/listing/labels";
 import { formatPrice, toPersianDigits } from "@/lib/format";
 import { absoluteUrl, SITE_NAME } from "@/lib/seo/site";
+import { cn } from "@/lib/utils";
 import { listingPath, listingSlug, parseIdParam } from "@/lib/seo/paths";
 
 type Params = Promise<{ slug: string }>;
@@ -78,6 +79,18 @@ const fact = (label: string, value: string | number | boolean | undefined) =>
   );
 
 // Listing detail: gallery, price, facts and the advisor. Signed-in users can save it.
+// Cell classes for the photo grid so every layout fills its 4×2 grid (1–5 photos).
+function galleryCell(count: number, i: number) {
+  if (i === 0) {
+    const hero = count === 1 ? "md:col-span-4" : "md:col-span-2";
+    return `col-span-2 h-72 md:h-full md:row-span-2 ${hero}`;
+  }
+  if (count === 2) return "h-32 md:col-span-2 md:row-span-2 md:h-full";
+  if (count === 3) return "h-32 md:row-span-2 md:h-full";
+  if (count === 4 && i === 1) return "h-32 md:row-span-2 md:h-full";
+  return "h-32 md:h-full";
+}
+
 export default async function ListingDetailPage({ params }: { params: Params }) {
   const param = (await params).slug;
   const item = await loadListing(param);
@@ -132,9 +145,10 @@ export default async function ListingDetailPage({ params }: { params: Params }) 
         </div>
       </div>
 
-      <section aria-label="تصاویر آگهی" className="grid grid-cols-1 gap-3 md:grid-cols-3">
-        {item.images.slice(0, 6).map((img, i) => (
-          <div key={img.id} className={`relative h-55 overflow-hidden rounded-xl bg-gray-2 ${i === 0 ? "md:col-span-2 md:h-90" : ""}`}>
+      {/* Desktop: a 4×2 grid that always fills. The first image takes the left 2×2 block; the rest fill the right side. Mobile: two columns. */}
+      <section aria-label="تصاویر آگهی" className="grid grid-cols-2 gap-3 md:h-105 md:grid-cols-4 md:grid-rows-2">
+        {item.images.slice(0, 5).map((img, i) => (
+          <div key={img.id} className={cn("relative overflow-hidden rounded-xl bg-gray-2", galleryCell(Math.min(item.images.length, 5), i))}>
             <Image src={imageSrc(img.img)} alt={img.alt || title} fill priority={i === 0} sizes="(min-width: 768px) 66vw, 100vw" className="object-cover" />
           </div>
         ))}

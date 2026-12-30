@@ -14,15 +14,15 @@ export default function ListingCard({ item }: { item: ListingItem }) {
   const isRent = item.transactionType === "rent";
   const price = isRent ? item.rent : item.price;
   return (
-    <Card className="gap-0 overflow-hidden rounded-xl border-gray-4 py-0 shadow-border">
-      <Link href={listingPath(item)} className="block">
+    <Card className="h-full gap-0 overflow-hidden rounded-xl border-gray-4 py-0 shadow-border">
+      <Link href={listingPath(item)} className="flex flex-1 flex-col">
         <div className="relative h-45 w-full bg-gray-2">
           {cover && <Image src={imageSrc(cover.img)} alt={cover.alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />}
           {item.releaseTime && (
             <span className="absolute start-3 top-3 rounded-md bg-gray-11/70 px-2 py-1 text-xs text-white">{item.releaseTime}</span>
           )}
         </div>
-        <CardContent className="space-y-2 p-4">
+        <CardContent className="flex-1 space-y-2 p-4">
           <div className="flex items-center justify-between text-xs text-gray-8">
             <span>{isRent ? "اجاره" : "خرید"} {PROPERTY_LABELS[item.propertyType] ?? ""}</span>
             <Bookmark className="size-4" aria-hidden />
