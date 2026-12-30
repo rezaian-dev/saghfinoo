@@ -26,6 +26,7 @@ export default async function ProfilePage() {
       <div className="grid gap-3 sm:grid-cols-2">
         <Link href="/profile/my-ads" className="flex h-12 items-center justify-center rounded-lg border border-gray-4 bg-white text-sm text-gray-12 hover:border-primary hover:text-primary">آگهی‌های من</Link>
         <Link href="/profile/saved-ads" className="flex h-12 items-center justify-center rounded-lg border border-gray-4 bg-white text-sm text-gray-12 hover:border-primary hover:text-primary">آگهی‌های ذخیره‌شده</Link>
+        <Link href="/profile/messages" className="flex h-12 items-center justify-center rounded-lg border border-gray-4 bg-white text-sm text-gray-12 hover:border-primary hover:text-primary">پیام‌های من</Link>
       </div>
     </main>
   );
