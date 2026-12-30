@@ -39,6 +39,7 @@ export default function MapExplorer() {
   const [night, setNight] = useState(false);
   const [selected, setSelected] = useState<number | null>(null);
   const [version, setVersion] = useState(0); // bumps on every map move; drives the fetch effect
+  const [zoomTick, setZoomTick] = useState(0); // bumps on zoom; regroups the pins on screen
 
   // Create the map once, when it is near the viewport.
   useEffect(() => {
@@ -57,6 +58,7 @@ export default function MapExplorer() {
         }).addTo(map);
         layer.current = L.layerGroup().addTo(map);
         map.on("moveend", () => setVersion((v) => v + 1));
+        map.on("zoomend", () => setZoomTick((t) => t + 1));
         instance.current = map;
         setVersion((v) => v + 1);
       });
@@ -103,19 +105,46 @@ export default function MapExplorer() {
     };
   }, [version, filter]);
 
-  // Redraw pins whenever the results change.
+  // Redraw pins whenever the results or the zoom change. Pins that would overlap on screen are grouped into one count bubble.
   useEffect(() => {
     const L = leafletRef.current;
     const group = layer.current;
-    if (!L || !group) return;
+    const map = instance.current;
+    if (!L || !group || !map) return;
     group.clearLayers();
+    const CELL_PX = 46;
+    const clusters: { x: number; y: number; pins: Pin[] }[] = [];
     for (const pin of items) {
-      const price = pin.transactionType === "rent" ? pin.rent : pin.price;
-      const marker = L.marker([pin.lat, pin.lng], { icon: pinIcon(L, shortPrice(price ?? 0) || "—") });
-      marker.on("click", () => setSelected(pin.id));
-      marker.addTo(group);
+      const pt = map.latLngToContainerPoint([pin.lat, pin.lng]);
+      const near = clusters.find((c) => Math.hypot(c.x - pt.x, c.y - pt.y) < CELL_PX);
+      if (near) {
+        near.pins.push(pin);
+        near.x = (near.x * (near.pins.length - 1) + pt.x) / near.pins.length;
+        near.y = (near.y * (near.pins.length - 1) + pt.y) / near.pins.length;
+      } else {
+        clusters.push({ x: pt.x, y: pt.y, pins: [pin] });
+      }
     }
-  }, [items]);
+    for (const c of clusters) {
+      if (c.pins.length === 1) {
+        const pin = c.pins[0];
+        const price = pin.transactionType === "rent" ? pin.rent : pin.price;
+        const marker = L.marker([pin.lat, pin.lng], { icon: pinIcon(L, shortPrice(price ?? 0) || "—") });
+        marker.on("click", () => setSelected(pin.id));
+        marker.addTo(group);
+        continue;
+      }
+      const center = map.containerPointToLatLng([c.x, c.y]);
+      const icon = L.divIcon({
+        className: "",
+        html: `<span class="map-cluster" aria-label="${c.pins.length} آگهی">${toPersianDigits(c.pins.length)}</span>`,
+        iconSize: [0, 0],
+      });
+      L.marker(center, { icon, keyboard: true, title: `${c.pins.length} آگهی` })
+        .on("click", () => map.fitBounds(L.latLngBounds(c.pins.map((p) => [p.lat, p.lng] as [number, number])).pad(0.2), { maxZoom: 17 }))
+        .addTo(group);
+    }
+  }, [items, zoomTick]);
 
   // Re-measure the map when the layout changes size (e.g. night mode toggle, rotation).
   useEffect(() => {
