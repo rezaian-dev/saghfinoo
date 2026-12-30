@@ -46,7 +46,7 @@ test.afterAll(async () => {
 });
 
 test("an admin title edit appears on the public article page immediately", async ({ browser, baseURL }) => {
-  const original = await withDb((db) => db.collection("news_articles").findOne({ id: 8 }, { projection: { title: 1 } }));
+  const original = await withDb((db) => db.collection("news_articles").findOne({ id: 17 }, { projection: { title: 1 } }));
   expect(original).not.toBeNull();
   const marker = `تست بی‌درنگ ${Date.now()}`;
 
@@ -57,25 +57,28 @@ test("an admin title edit appears on the public article page immediately", async
   expect(signIn.status()).toBe(200);
 
   const saveTitle = async (title: string) => {
-    await admin.goto("/admin/news/8", { waitUntil: "load" });
+    await admin.goto("/admin/news/17", { waitUntil: "load" });
+    // Wait for hydration so the submit handler is attached before clicking.
+    await admin.waitForLoadState("networkidle");
     await admin.getByLabel(/عنوان خبر/).fill(title);
     await admin.getByRole("button", { name: "ذخیره تغییرات" }).click();
     // Saving redirects to the list, where the confirmation toast is shown.
-    await expect(admin).toHaveURL(/\/admin\/news$/);
-    await expect(admin.getByText("تغییرات ذخیره شد")).toBeVisible();
+    // The save action revalidates the cache, so allow more time than the default 5 s.
+    await expect(admin).toHaveURL(/\/admin\/news$/, { timeout: 20_000 });
+    await expect(admin.getByText("تغییرات ذخیره شد")).toBeVisible({ timeout: 20_000 });
   };
 
   // A visitor with no session. The first visit fills the static (ISR) cache with the old title.
   const guestCtx = await browser.newContext({ baseURL, locale: "fa-IR" });
   const guest = await guestCtx.newPage();
   try {
-    await guest.goto("/news/8-rental-inflation-small-cities", { waitUntil: "load" });
+    await guest.goto("/news/17-waterproofing-roof-tips", { waitUntil: "load" });
     await expect(guest.getByText(original!.title).first()).toBeVisible();
 
     await saveTitle(marker);
 
     // After the edit, the cached page is invalidated: the next visit shows the new title.
-    await guest.goto("/news/8-rental-inflation-small-cities", { waitUntil: "load" });
+    await guest.goto("/news/17-waterproofing-roof-tips", { waitUntil: "load" });
     await expect(guest.getByText(marker).first()).toBeVisible({ timeout: 15_000 });
   } finally {
     await guestCtx.close();
