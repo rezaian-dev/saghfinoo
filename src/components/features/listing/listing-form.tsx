@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 import QualityChecklist from "@/components/features/listing/quality-checklist";
 import { createUserListing } from "@/lib/user/listing-actions";
 import { listingSchema, type ListingInput } from "@/lib/user/listing-schema";

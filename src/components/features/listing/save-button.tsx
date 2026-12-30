@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useTransition } from "react";
 import { Bookmark } from "lucide-react";
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 import { isListingSaved, toggleSavedListing } from "@/lib/user/saved-listings";
 
 // Save or unsave a listing; guests get a sign-in hint from the action's error.

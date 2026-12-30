@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 import { sendContactMessage } from "@/lib/contact/actions";
 import { contactSchema } from "@/lib/contact/schema";
 

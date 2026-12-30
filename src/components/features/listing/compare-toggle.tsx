@@ -1,7 +1,7 @@
 "use client";
 
 // Adds or removes a listing from the comparison list.
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { MAX_COMPARE } from "@/lib/compare/limits";
 import { toggleCompare, useIsCompared } from "@/lib/compare/store";

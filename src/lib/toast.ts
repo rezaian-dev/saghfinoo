@@ -1,19 +1,10 @@
-import { toast, type ToastOptions } from "react-toastify";
+import { toast } from "sonner";
 
-// Shared toast options: RTL, centered on small screens.
-const baseOptions = (onClose?: () => void): ToastOptions => ({
-  position: window.innerWidth < 480 ? "top-center" : "top-right",
-  autoClose: 3000,
-  hideProgressBar: false,
-  closeOnClick: true,
-  pauseOnHover: false,
-  draggable: true,
-  rtl: true,
-  onClose,
-});
-
-// Success toast. `onClose` runs when it is dismissed (used to close the auth modal).
+// Shared toast helpers (shadcn Sonner). `onClose` runs when the toast is dismissed or times out,
+// e.g. to close the auth modal after a successful sign-in.
 export const notifySuccess = (message: string, onClose?: () => void) =>
-  toast.success(message, baseOptions(onClose));
+  toast.success(message, { onDismiss: onClose, onAutoClose: onClose });
 
-export const notifyError = (message: string) => toast.error(message, baseOptions());
+export const notifyError = (message: string) => toast.error(message);
+
+export { toast };

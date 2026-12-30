@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm, useWatch, type Control } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { toast } from "react-toastify";
+import { toast } from "sonner";
 import { createCatalogRow, updateCatalogRow } from "@/lib/admin/actions";
 import type { Resource, ResourceField } from "@/lib/admin/resources";
 import { rowSchema } from "@/lib/admin/row-schema";
