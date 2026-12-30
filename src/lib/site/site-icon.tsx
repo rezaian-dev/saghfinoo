@@ -16,7 +16,7 @@ const Instagram = ({ size = 24, color }: { size?: number; color?: string }) => (
 const renderers: Record<SiteIconKey, (size?: number) => ReactNode> = {
   CirclePlus: (s = 20) => <CirclePlus size={s} />,
   ReceiptText: (s = 20) => <ReceiptText size={s} />,
-  archiveMinus: (s = 20) => <NextImage src="/svgs/icons/archive-minus(bg-gray-11).svg" width={s} height={s} alt="archiveMenu" />,
+  archiveMinus: (s = 20) => <NextImage src="/svgs/icons/archive-minus.svg" width={s} height={s} alt="archiveMenu" />,
   House: (s = 20) => <House size={s} />,
   KeyRound: (s = 20) => <KeyRound size={s} />,
   Users: (s = 20) => <Users size={s} />,

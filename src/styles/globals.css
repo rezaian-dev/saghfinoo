@@ -1,7 +1,7 @@
 /* Global styles: Tailwind v4 entry and the project theme (tokens from the former tailwind.config.js). */
 @layer theme, base, legacy, components, utilities;
 @import "tailwindcss";
-@import "./final.css" layer(legacy); /* legacy CSS, removed in the Tailwind port */
+@import "./legacy.css" layer(legacy); /* Legacy layout rules; port to Tailwind is pending */
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 

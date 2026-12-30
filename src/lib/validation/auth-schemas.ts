@@ -37,7 +37,6 @@ export const phoneNumberSchema = z.object({
     .regex(IRAN_MOBILE, "*.شماره موبایل معتبر نیست"),
 });
 
-export type RegistrationValues = z.infer<typeof registrationSchema>;
 export type PhoneNumberValues = z.infer<typeof phoneNumberSchema>;
 
 // Recovery: the mobile number identifies the account; the answer and new password reset it.
@@ -62,8 +61,6 @@ export const signUpSchema = z.object({
   securityAnswer: z.string().trim().min(2, "پاسخ را وارد کنید").max(100),
 });
 
-export type RecoveryPhoneValues = z.infer<typeof recoveryPhoneSchema>;
-export type RecoveryResetValues = z.infer<typeof recoveryResetSchema>;
 export type SignUpValues = z.infer<typeof signUpSchema>;
 
 // Login step: password for the account identified by the mobile number.

@@ -17,7 +17,7 @@ const SECTIONS: { file: string; model: Model<CatalogDoc>; prefix: string }[] = [
   { file: "news-articles.json", model: NewsArticle, prefix: "news" },
 ];
 
-// 🖼️ Source records used paths relative to the old src/data folder; the app serves public/ at "/".
+// Seed records reference images with relative paths; rewrite them to public/ URLs ("/").
 function normalizeAssets<T>(value: T): T {
   return JSON.parse(
     JSON.stringify(value).replace(/(\.\.\/)+images\//g, "/images/"),

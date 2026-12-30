@@ -37,7 +37,7 @@ function BrandBlock() {
   return (
     <div className="flex flex-col gap-4">
       <Link href="/" className="w-fit">
-        <Image src="/images/logos/Logo-footer.png" alt="سقفینو" width={150} height={71} className="h-auto w-37.5" />
+        <Image src="/images/logos/logo-footer.png" alt="سقفینو" width={150} height={71} className="h-auto w-37.5" />
       </Link>
       <div className="flex flex-col gap-2 text-sm text-gray-11">
         <span className="font-bold text-gray-12">تجربه لذت خانه‌دار شدن سریع و آسان</span>
@@ -115,7 +115,7 @@ export default async function Footer() {
 
       {/* 🌆 City graphic */}
       <div className="relative mx-auto mt-12 h-30 w-full max-w-306 md:mt-16 md:h-45">
-        <Image src="/images/footer_graphic_city.png" alt="" fill sizes="100vw" className="object-contain" />
+        <Image src="/images/footer-graphic-city.png" alt="" fill sizes="100vw" className="object-contain" />
       </div>
     </footer>
   );

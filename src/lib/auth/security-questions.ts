@@ -6,4 +6,3 @@ export const SECURITY_QUESTIONS = [
   "نام کوچک بهترین دوست دوران کودکی شما چیست؟",
 ] as const;
 
-export type SecurityQuestion = (typeof SECURITY_QUESTIONS)[number];

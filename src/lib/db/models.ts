@@ -30,4 +30,3 @@ export const Agent = catalogModel("Agent", "agents");
 export const RealestateCard = catalogModel("RealestateCard", "realestate_cards");
 export const NewsArticle = catalogModel("NewsArticle", "news_articles");
 
-export const SECTION_MODELS = { listings: Listing, agents: Agent, realestate_cards: RealestateCard, news_articles: NewsArticle } as const;

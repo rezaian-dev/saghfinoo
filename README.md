@@ -9,7 +9,7 @@
 | هسته | Next.js 16 (Server Components و Route Handlers)، React 19، TypeScript |
 | داده | MongoDB با Mongoose؛ محتوای سایت (منو، فوتر، شهرها) و کاتالوگ در دیتابیس |
 | احراز هویت | Better Auth با افزونه username (شماره موبایل به‌عنوان نام کاربری) |
-| استایل | Tailwind CSS v4 و فونت شبنم؛ `src/styles/final.css` هنوز بارگذاری می‌شود (در حال حذف) |
+| استایل | Tailwind CSS v4 و فونت شبنم؛ `src/styles/legacy.css` هنوز به‌عنوان لایه‌ی قدیمی بارگذاری می‌شود |
 | فرم و اعتبارسنجی | react-hook-form، zod، `@hookform/resolvers` |
 | وضعیت سمت کلاینت | Zustand |
 
@@ -39,19 +39,36 @@
 
 ```
 src/
-  app/                 مسیرها: (home)، (site)، و Route Handlers در api/
-    api/auth/          Better Auth
-    api/listings, agents, realestate-cards, news, health
-  components/          کامپوننت‌ها (features، layout، ui)
-  hooks/               هوک‌های مشترک (مثلاً use-auth-flow)
+  app/                    مسیرهای App Router
+    (home)/ (site)/       صفحه‌های عمومی (گروه‌بندی با پرانتز، بدون اثر روی URL)
+    admin/                پنل ادمین (فقط برای ادمین)
+    api/                  Route Handlers: احراز هویت و API فقط‌خواندنی
+    sitemap.ts, robots.ts سئو
+  components/
+    features/             بخش‌های صفحه: admin, auth, buy, contact, home, listing, news
+    layout/               هدر و فوتر مشترک همه‌ی صفحه‌ها
+    seo/                  JSON-LD
+    ui/                   اجزای پایه (بر پایه shadcn، Reveal، CountUp)
+  hooks/                  هوک‌های سمت کلاینت
   lib/
-    auth/              تنظیمات Better Auth، کلاینت، اقدام‌های بازیابی رمز
-    db/                اتصال MongoDB، مدل‌ها، خواننده محتوای سایت، هندلرهای کاتالوگ
-    site/              نوع‌های محتوا و نگاشت آیکون‌ها
-    validation/        اسکیماهای zod
-  stores/              Zustand
-scripts/seed/          داده‌های نمونه کاتالوگ و محتوای سایت برای دیتابیس
-public/                فایل‌های استاتیک
+    admin/                گارد دسترسی، منابع و اقدام‌های ادمین
+    auth/                 Better Auth، کلاینت و بازیابی رمز
+    cache/                بازسازی کش صفحه‌های عمومی پس از تغییر ادمین
+    contact/              فرم تماس
+    db/                   اتصال MongoDB، مدل‌ها و خواننده‌ها
+    listing/, site/       برچسب‌ها و نوع‌های محتوای سایت
+    seo/                  مسیرها و متادیتای سئو
+    user/                 نشست کاربر، آگهی‌های ذخیره‌شده و اقدام‌های آگهی
+    validation/           اسکیماهای zod
+  stores/                 وضعیت سراسری (Zustand)
+  styles/                 استایل سراسری و لایه‌ی قدیمی
+  assets/fonts/           فونت شبنم
+scripts/
+  admin/                  دادن نقش ادمین به یک حساب
+  seed/                   داده‌های نمونه و محتوای سایت برای MongoDB
+tests/
+  unit/, api/, e2e/       تست‌های واحد، HTTP و مرورگری
+public/                   فایل‌های استاتیک (تصویر، آیکون، فاویکون)
 ```
 
 ## احراز هویت
@@ -84,7 +101,7 @@ public/                فایل‌های استاتیک
 
 ## وضعیت پروژه
 
-- پنل ادمین فعلاً مشاهده جدول‌ها و حذف ردیف را دارد؛ ایجاد و ویرایش هنوز نیست.
-- `src/styles/final.css` به‌عنوان لایه‌ی قدیمی استایل باقی مانده، چون چیدمان بسیاری از صفحه‌ها به آن وابسته است. پورت آن به Tailwind مرحله‌ی جداگانه است.
+- پنل ادمین: مشاهده، ایجاد، ویرایش و حذف ردیف‌های جدول‌ها، و مدیریت اخبار با انتشار پیش‌نویس.
+- `src/styles/legacy.css` به‌عنوان لایه‌ی قدیمی استایل باقی مانده، چون چیدمان بسیاری از صفحه‌ها به آن وابسته است. پورت آن به Tailwind مرحله‌ی جداگانه است.
 - صفحه‌ی `/buy` از نظر ترتیب و فاصله‌ی بخش‌ها با طرح هم‌خوان است، ولی تطابق پیکسلی کامل ندارد (داده‌ی دفاتر املاک و تصاویر طرح در مخزن نیست).
 - تست‌های E2E با Playwright در `tests/e2e/` هستند (با تأیید شما اضافه شد).

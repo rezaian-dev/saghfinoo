@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 const structured = [
-  { "@context": "https://schema.org", "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/"), logo: absoluteUrl("/images/logos/Logo.png") },
+  { "@context": "https://schema.org", "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/"), logo: absoluteUrl("/images/logos/logo.png") },
   { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: absoluteUrl("/"), inLanguage: "fa-IR" },
 ];
 

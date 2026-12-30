@@ -77,7 +77,7 @@ const PhoneNumberStepMobile = memo(function PhoneNumberStepMobile({ setShowVerif
             unoptimized
               width={16}
               height={16}
-              src={isAccept ? "/svgs/icons/checked.svg" : "/svgs/icons/checkBox.svg"}
+              src={isAccept ? "/svgs/icons/checked.svg" : "/svgs/icons/check-box.svg"}
              
               alt="tickSquare"
             />

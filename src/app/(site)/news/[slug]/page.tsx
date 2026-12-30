@@ -95,7 +95,7 @@ export default async function NewsArticlePage({ params }: { params: Params }) {
       datePublished: published ? new Date(published).toISOString() : undefined,
       dateModified: article.updatedAt ? new Date(article.updatedAt).toISOString() : undefined,
       mainEntityOfPage: absoluteUrl(newsPath(article)),
-      publisher: { "@type": "Organization", name: SITE_NAME, logo: { "@type": "ImageObject", url: absoluteUrl("/images/logos/Logo.png") } },
+      publisher: { "@type": "Organization", name: SITE_NAME, logo: { "@type": "ImageObject", url: absoluteUrl("/images/logos/logo.png") } },
     },
     {
       "@context": "https://schema.org",

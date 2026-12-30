@@ -8,4 +8,3 @@ export const deleteRowSchema = z.object({
   id: z.coerce.number().int("شناسه نامعتبر است").positive("شناسه نامعتبر است"),
 });
 
-export type DeleteRowInput = z.infer<typeof deleteRowSchema>;
