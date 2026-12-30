@@ -21,10 +21,12 @@ export default function AuthModal({ open, onOpenChange }: { open: boolean; onOpe
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="max-md:inset-x-0 max-md:top-auto max-md:bottom-0 max-md:w-full max-md:max-w-none max-md:translate-x-0 max-md:translate-y-0 max-md:rounded-b-none max-md:rounded-t-2xl sm:max-w-md">
+      <DialogContent className="gap-0 overflow-hidden border-0 p-0 shadow-2xl max-md:inset-x-0 max-md:top-auto max-md:bottom-0 max-md:w-full max-md:max-w-none max-md:translate-x-0 max-md:translate-y-0 max-md:rounded-b-none max-md:rounded-t-3xl sm:max-w-[420px] sm:rounded-3xl">
+        <div className="pb-6">
         {step.name === "phone" && <PhoneStep onNext={(phone, exists) => setStep({ name: exists ? "login" : "register", phone })} />}
         {step.name === "login" && <LoginStep phone={step.phone} onBack={() => setStep({ name: "phone" })} onDone={close} />}
         {step.name === "register" && <RegisterStep phone={step.phone} onBack={() => setStep({ name: "phone" })} onDone={close} />}
+        </div>
       </DialogContent>
     </Dialog>
   );

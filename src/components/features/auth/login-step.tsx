@@ -4,8 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { KeyRound } from "lucide-react";
-import { DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { KeyRound, LockKeyhole } from "lucide-react";
+import AuthHeader from "@/components/features/auth/auth-header";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import PasswordInput from "@/components/features/auth/password-input";
@@ -52,11 +52,8 @@ export default function LoginStep({ phone, onBack, onDone }: { phone: string; on
   if (question) {
     return (
       <>
-        <DialogHeader className="text-center sm:text-center">
-          <DialogTitle className="text-xl">بازیابی رمز عبور</DialogTitle>
-          <DialogDescription>{question}</DialogDescription>
-        </DialogHeader>
-        <form onSubmit={onReset} className="flex flex-col gap-4">
+        <AuthHeader icon={KeyRound} title="بازیابی رمز عبور" step={2}>{question}</AuthHeader>
+        <form onSubmit={onReset} className="mt-6 flex flex-col gap-4 px-6">
           <div className="relative">
             <KeyRound className="pointer-events-none absolute start-3 top-1/2 size-5 -translate-y-1/2 text-gray-8" />
             <Input placeholder="پاسخ سؤال امنیتی" aria-label="پاسخ سؤال امنیتی" className="h-12 rounded-lg ps-10 text-sm" {...reset.register("answer")} />
@@ -74,14 +71,13 @@ export default function LoginStep({ phone, onBack, onDone }: { phone: string; on
 
   return (
     <>
-      <DialogHeader className="text-center sm:text-center">
-        <DialogTitle className="text-xl">ورود با رمز عبور</DialogTitle>
-        <DialogDescription>
-          رمز عبور حساب {phone} را وارد کنید
-        </DialogDescription>
-        <Button type="button" variant="link" className="mx-auto h-auto p-0" onClick={onBack}>ویرایش شماره موبایل</Button>
-      </DialogHeader>
-      <form onSubmit={onLogin} className="flex flex-col gap-4">
+      <AuthHeader icon={LockKeyhole} title="ورود با رمز عبور" step={2}>
+        رمز عبور حساب <span dir="ltr" className="font-bold text-white">{phone}</span> را وارد کنید
+      </AuthHeader>
+      <div className="mt-5 flex justify-center px-6">
+        <Button type="button" variant="link" className="h-auto p-0 text-sm" onClick={onBack}>ویرایش شماره موبایل</Button>
+      </div>
+      <form onSubmit={onLogin} className="mt-4 flex flex-col gap-4 px-6">
         <PasswordInput placeholder="رمز عبور" aria-label="رمز عبور" aria-invalid={!!login.formState.errors.password} {...login.register("password")} />
         <p className="min-h-5 text-xs text-destructive" role="alert">{login.formState.errors.password?.message}</p>
         <Button type="button" variant="link" className="h-auto justify-start p-0 text-sm" onClick={openRecovery}>فراموشی رمز</Button>

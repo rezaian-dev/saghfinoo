@@ -4,8 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { KeyRound, User } from "lucide-react";
-import { DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { KeyRound, User, UserPlus } from "lucide-react";
+import AuthHeader from "@/components/features/auth/auth-header";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -44,16 +44,11 @@ export default function RegisterStep({ phone, onBack, onDone }: { phone: string;
 
   return (
     <>
-      <DialogHeader className="text-center sm:text-center">
-        <DialogTitle className="text-xl">ثبت نام</DialogTitle>
-        <DialogDescription>
-          با این موبایل حساب کاربری وجود ندارد
-          <br />
-          برای ثبت‌نام اطلاعات زیر را تکمیل نمایید
-        </DialogDescription>
-      </DialogHeader>
+      <AuthHeader icon={UserPlus} title="ثبت‌نام" step={2}>
+        با این شماره حساب کاربری وجود ندارد. برای ثبت‌نام اطلاعات زیر را کامل کنید.
+      </AuthHeader>
 
-      <form onSubmit={onSubmit} className="flex flex-col gap-4">
+      <form onSubmit={onSubmit} className="mt-6 flex flex-col gap-4 px-6">
         <div className="relative">
           <User className="pointer-events-none absolute start-3 top-1/2 size-5 -translate-y-1/2 text-gray-8" />
           <Input placeholder="نام و نام خانوادگی" aria-label="نام و نام خانوادگی" disabled={submitting} className="h-12 rounded-lg ps-10 text-sm" {...register("name")} />

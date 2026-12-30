@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Smartphone } from "lucide-react";
+import AuthHeader from "@/components/features/auth/auth-header";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Field, FieldLabel } from "@/components/ui/field";
@@ -28,17 +28,11 @@ export default function PhoneStep({ onNext }: { onNext: (phone: string, exists: 
 
   return (
     <>
-      <Image src="/images/logos/logo.png" alt="سقفینو" width={80} height={38} className="mx-auto h-auto w-20 md:hidden" />
-      <DialogHeader className="text-center sm:text-center">
-        <DialogTitle className="text-xl">ورود</DialogTitle>
-        <DialogDescription>
-          به سقفینو خوش آمدید
-          <br />
-          لطفا برای ورود شماره موبایل خود را وارد کنید
-        </DialogDescription>
-      </DialogHeader>
+      <AuthHeader icon={Smartphone} title="ورود یا ثبت‌نام" step={1}>
+        به سقفینو خوش آمدید. شماره موبایل خود را وارد کنید.
+      </AuthHeader>
 
-      <form onSubmit={onSubmit} className="flex flex-col gap-4">
+      <form onSubmit={onSubmit} className="mt-6 flex flex-col gap-4 px-6">
         <Field data-invalid={!!errors.mobileNumber}>
           <Input
             id="mobile-number"
