@@ -1,5 +1,7 @@
-import { Search, SlidersHorizontal } from "lucide-react";
 import ListingCard from "@/components/features/listing/listing-card";
+import ListingFilters from "@/components/features/listing/listing-filters";
+import CityPicker from "@/components/features/listing/city-picker";
+import ListingSort from "@/components/features/listing/listing-sort";
 import Reveal from "@/components/ui/reveal";
 import BuyMap from "@/components/features/buy/buy-map";
 import BuyOffices from "@/components/features/buy/buy-offices";
@@ -12,61 +14,52 @@ import { findListings } from "@/lib/db/listings";
 import { getSiteContent } from "@/lib/db/site-content";
 import { toPersianDigits } from "@/lib/format";
 import { cityPath } from "@/lib/seo/paths";
+import { filtersToQuery, type ListingFilters as Filters } from "@/lib/listing/filters";
 
 const PAGE_SIZE = 20;
-const FILTER_CHIPS = ["منطقه", "نوع ملک", "قیمت", "متراژ", "فیلترهای بیشتر"];
 
 type Props = {
   basePath: "/buy" | "/rent";
   transactionType: "buy" | "rent";
   heading: string;
   city: string;
-  propertyType?: string;
-  page: number;
+  filters: Filters;
 };
 
-// Listings page shared by buy and rent: city in the path, filters and page in the query, plus offices and related links from the database.
-export default async function ListingsView({ basePath, transactionType, heading, city, propertyType, page }: Props) {
-  const pageNumber = Math.max(1, page);
+// Listings page shared by buy and rent. City is in the path; every filter, the sort and the page are in the query string.
+export default async function ListingsView({ basePath, transactionType, heading, city, filters }: Props) {
   const [{ items, total }, relatedLinks, cities] = await Promise.all([
-    findListings({ city, transactionType, propertyType }, pageNumber, PAGE_SIZE),
+    findListings({ ...filters, city, transactionType }, filters.page, PAGE_SIZE),
     getSiteContent("buy_related_links"),
     getSiteContent("cities"),
   ]);
-  const cityName = cities.find((c) => c.slug === city)?.name;
+  const cityName = cities.find((c) => c.slug === city)?.name ?? city;
 
   await connectDB();
-  const offices = JSON.parse(JSON.stringify(await RealestateCard.find({ location: /تهران/ }, { _id: 0, __v: 0, ownerId: 0 }).sort({ id: 1 }).limit(4).lean()));
+  const offices = JSON.parse(JSON.stringify(await RealestateCard.find({ city }, { _id: 0, __v: 0, ownerId: 0 }).sort({ id: 1 }).limit(4).lean()));
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
-  const query = propertyType ? `propertyType=${encodeURIComponent(propertyType)}` : "";
+  const filterQuery = filtersToQuery(filters); // without page; used by the pickers, sort and pagination
 
   return (
     <div className="container flex flex-col gap-6 pb-10 pt-23.25">
-      <div className="flex flex-col gap-3 md:flex-row md:items-center">
+      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-wrap gap-2">
-          {FILTER_CHIPS.map((chip) => (
-            <span key={chip} className="flex h-11 items-center gap-1 rounded-lg border border-gray-4 bg-white px-3 text-sm text-gray-12">
-              {chip === FILTER_CHIPS[FILTER_CHIPS.length - 1] && <SlidersHorizontal className="size-4" aria-hidden />}
-              {chip}
-            </span>
-          ))}
+          <CityPicker basePath={basePath} cityName={cityName} query={filterQuery} />
+          <ListingFilters transactionType={transactionType} initial={filters} />
         </div>
-        <div className="flex h-11 flex-1 items-center gap-2 rounded-lg border border-gray-4 bg-white px-4 text-sm text-gray-8">
-          <Search className="size-4" aria-hidden />
-          {cityName ?? "شهر مورد نظر را اضافه کنید"}
-        </div>
-        <SaveSearchButton transactionType={transactionType} city={city} propertyType={propertyType} />
+        <SaveSearchButton transactionType={transactionType} city={city} propertyType={filters.propertyType} />
       </div>
 
-      <div className="mt-14.25"><BuyMap /></div>
+      {/* Own stacking context: Leaflet panes must not sit above the filter and city dialogs. */}
+      <div className="isolate relative z-0 mt-14.25"><BuyMap /></div>
 
       <section className="mt-16.5">
-        <div className="mb-4 flex items-start justify-between gap-4">
+        <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-gray-12 md:text-[32px]">{heading}</h1>
-            <p className="mt-1 text-sm text-primary">{toPersianDigits(total)} مورد یافت شد</p>
+            <h1 className="text-2xl font-bold text-gray-12 md:text-[32px]">{heading} در {cityName}</h1>
+            <p className="mt-1 text-sm text-primary" aria-live="polite">{toPersianDigits(total)} مورد یافت شد</p>
           </div>
-          <span className="flex h-9 items-center gap-1 rounded-lg border border-gray-4 bg-white px-3 text-sm text-gray-12">جدیدترین</span>
+          <ListingSort value={filters.sort} query={filterQuery} />
         </div>
         {items.length > 0 ? (
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
@@ -78,13 +71,16 @@ export default async function ListingsView({ basePath, transactionType, heading,
             ))}
           </div>
         ) : (
-          <p className="py-16 text-center text-gray-8">موردی با این مشخصات پیدا نشد.</p>
+          <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-gray-4 bg-white py-16 text-center">
+            <p className="text-base font-bold text-gray-12">موردی با این مشخصات پیدا نشد</p>
+            <p className="text-sm text-gray-8">فیلترها را کم‌تر کنید یا شهر دیگری را انتخاب کنید.</p>
+          </div>
         )}
       </section>
 
       <div className="mt-12.25"><BuyOffices offices={offices} /></div>
       <div className="mt-22.75"><BuyRelatedLinks links={relatedLinks} /></div>
-      <div className="mt-15.25"><BuyPagination basePath={cityPath(basePath, city)} page={pageNumber} pages={pages} query={query} /></div>
+      <div className="mt-15.25"><BuyPagination basePath={cityPath(basePath, city)} page={filters.page} pages={pages} query={filterQuery} /></div>
     </div>
   );
 }
