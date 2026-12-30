@@ -1,6 +1,7 @@
 // 🌱 Repeatable sample seed (50 records total across sections). Run:
 //    npm run seed            → upsert every sample by `sampleKey` (safe to re-run)
 //    npm run seed -- --remove → delete only documents with isSample: true
+import { sampleLatLng } from "./geo";
 import { readFileSync } from "node:fs";
 import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -32,6 +33,8 @@ async function seed() {
     for (const record of records) {
       const sampleKey = `${prefix}-${record.id}`;
       const doc = normalizeAssets({ ...record, isSample: true, sampleKey });
+      // Listings get map coordinates (real when the record has them, city centre otherwise).
+      if (prefix === "listing") Object.assign(doc, sampleLatLng(record));
       // Dates in the JSON are strings; store them as Date so sorting works across seeded and admin records.
       if (typeof doc.publishedAt === "string") doc.publishedAt = new Date(doc.publishedAt);
       // Replace, not merge: old fields from earlier seeds must not survive.

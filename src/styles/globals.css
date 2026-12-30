@@ -213,3 +213,21 @@
     display: none;
   }
 }
+
+/* Map explorer: price pins and night tiles (CSS filter on the tile layer). */
+.map-pin {
+  display: inline-block;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  border-radius: 9999px;
+  background: #fff;
+  color: #212121;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+  border: 1px solid #cb1b1b;
+}
+.map-night .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9);
+}

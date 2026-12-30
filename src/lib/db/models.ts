@@ -12,7 +12,7 @@ export type CatalogDoc = {
   [key: string]: unknown;
 };
 
-function catalogModel(name: string, collection: string): Model<CatalogDoc> {
+function catalogModel(name: string, collection: string, extraIndexes: Record<string, 1 | -1>[] = []): Model<CatalogDoc> {
   const schema = new Schema<CatalogDoc>(
     {
       id: { type: Number, required: true, index: true },
@@ -22,10 +22,11 @@ function catalogModel(name: string, collection: string): Model<CatalogDoc> {
     { ...catalogOptions, collection },
   );
   schema.index({ city: 1 });
+  extraIndexes.forEach((index) => schema.index(index));
   return (mongoose.models[name] as Model<CatalogDoc>) ?? mongoose.model<CatalogDoc>(name, schema);
 }
 
-export const Listing = catalogModel("Listing", "listings");
+export const Listing = catalogModel("Listing", "listings", [{ lat: 1, lng: 1 }]); // lat/lng: map viewport queries
 export const Agent = catalogModel("Agent", "agents");
 export const RealestateCard = catalogModel("RealestateCard", "realestate_cards");
 export const NewsArticle = catalogModel("NewsArticle", "news_articles");
