@@ -4,24 +4,24 @@ import { useCallback } from "react";
 import { authClient } from "@/lib/auth/auth-client";
 import { getSecurityQuestion, resetPasswordWithAnswer, type ActionResult } from "@/lib/auth/recovery-actions";
 import type { SignUpValues } from "@/lib/validation/auth-schemas";
-import { useAppStore } from "@/stores/app-store";
+import { useSession } from "@/hooks/use-session";
 
 // Better Auth needs an email column; the value is an internal id built from the mobile number and is never sent.
 const internalEmail = (phone: string) => `${phone}@users.saghfinoo.invalid`;
 
-// Shared auth actions used by the desktop and mobile steps.
+// Shared auth actions for the login dialog steps.
 export function useAuthFlow() {
-  const setUser = useAppStore((s) => s.setUser);
+  const { setUser } = useSession();
 
   // True when an account exists for this mobile number.
   const lookupPhone = useCallback(async (phone: string) => (await getSecurityQuestion({ phone })).ok, []);
 
-  // Password sign-in; saves the user for the header and protected pages.
+  // Password sign-in; updates the header session.
   const signIn = useCallback(
     async (phone: string, password: string): Promise<ActionResult> => {
       const { data, error } = await authClient.signIn.username({ username: phone, password });
       if (error || !data) return { ok: false, error: "شماره موبایل یا رمز عبور اشتباه است" };
-      setUser({ id: data.user.id, mobile: phone, fullName: data.user.name });
+      setUser({ id: data.user.id, name: data.user.name, image: data.user.image });
       return { ok: true };
     },
     [setUser],
@@ -39,7 +39,7 @@ export function useAuthFlow() {
         securityAnswer: values.securityAnswer,
       } as never);
       if (error || !data) return { ok: false, error: error?.message ?? "ثبت نام انجام نشد" };
-      setUser({ id: data.user.id, mobile: values.phone, fullName: values.name });
+      setUser({ id: data.user.id, name: values.name, image: null });
       return { ok: true };
     },
     [setUser],

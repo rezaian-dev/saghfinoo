@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Header from "@/components/layout/header/header";
-import SiteFooter from "@/components/layout/footer/site-footer";
+import Footer from "@/components/layout/footer/footer";
 import CompareBar from "@/components/features/listing/compare-bar";
 import { getSiteContent } from "@/lib/db/site-content";
 
@@ -13,7 +13,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
         <Header desktopMenu={desktopMenu} mobileMenu={mobileMenu} />
       </div>
       <main className="pb-16">{children}</main>
-      <SiteFooter />
+      <Footer />
       <CompareBar />
     </>
   );

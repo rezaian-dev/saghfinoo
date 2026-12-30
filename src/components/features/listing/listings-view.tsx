@@ -5,6 +5,7 @@ import BuyMap from "@/components/features/buy/buy-map";
 import BuyOffices from "@/components/features/buy/buy-offices";
 import BuyRelatedLinks from "@/components/features/buy/buy-related-links";
 import BuyPagination from "@/components/features/buy/buy-pagination";
+import SaveSearchButton from "@/components/features/alerts/save-search-button";
 import { connectDB } from "@/lib/db/mongo";
 import { RealestateCard } from "@/lib/db/models";
 import { findListings } from "@/lib/db/listings";
@@ -54,6 +55,7 @@ export default async function ListingsView({ basePath, transactionType, heading,
           <Search className="size-4" aria-hidden />
           {cityName ?? "شهر مورد نظر را اضافه کنید"}
         </div>
+        <SaveSearchButton transactionType={transactionType} city={city} propertyType={propertyType} />
       </div>
 
       <div className="mt-14.25"><BuyMap /></div>

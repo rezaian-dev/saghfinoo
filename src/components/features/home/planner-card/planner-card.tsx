@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
-import { useAppStore } from "@/stores/app-store";
+import { useSession } from "@/hooks/use-session";
 import { notifyError } from "@/lib/toast";
 
 type HousingInfoBoxProps = {
@@ -23,7 +23,7 @@ const REGISTER_LINK = "/register";
 // The register button requires a logged-in user.
 export default function PlannerCard({ title, caption, img, alt, btnContent, link }: HousingInfoBoxProps) {
   const router = useRouter();
-  const user = useAppStore((s) => s.user);
+  const { user } = useSession();
   const isRegister = link === REGISTER_LINK;
 
   const handleRegister = () => {

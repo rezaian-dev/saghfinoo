@@ -16,3 +16,7 @@ export const TRANSACTION_LABELS: Record<string, string> = { buy: "فروش", ren
 
 // Seed rows store relative paths like "../../images/x.webp"; keep the part from "images/" on.
 export const imageSrc = (path: string) => (path.startsWith("/") || path.startsWith("http") ? path : `/${path.slice(path.indexOf("images/"))}`);
+
+// One-line listing title used in lists (chat, visits, alerts).
+export const listingTitle = (l: { size?: number; labelCity?: string }, fallbackId?: number) =>
+  l.size && l.labelCity ? `${l.size} متر در ${l.labelCity}` : `آگهی ${fallbackId ?? ""}`.trim();

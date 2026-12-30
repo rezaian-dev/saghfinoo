@@ -28,10 +28,10 @@ test("five wrong answers lock recovery", async ({ page, request, baseURL }) => {
 
   await page.goto("/", { waitUntil: "load" });
   await page.getByRole("button", { name: "ورود" }).first().click();
-  await page.locator('input[type="tel"]').first().fill(phone);
-  await page.locator('label:has(input[type="checkbox"]) img').first().click({ force: true }).catch(() => {});
-  await page.locator('form button[type="submit"]').first().click({ force: true });
-  await page.getByText("فراموشی رمز", { exact: true }).click();
+  await page.getByRole("textbox", { name: "شماره موبایل" }).fill(phone);
+  await page.getByRole("checkbox").click();
+  await page.getByRole("button", { name: "ورود یا ثبت نام در سقفینو" }).click();
+  await page.getByRole("button", { name: "فراموشی رمز" }).click();
 
   const answer = page.getByPlaceholder("پاسخ سؤال امنیتی");
   await expect(answer).toBeVisible();
@@ -39,7 +39,7 @@ test("five wrong answers lock recovery", async ({ page, request, baseURL }) => {
   const attempt = async (value: string) => {
     await answer.fill(value);
     await page.getByPlaceholder("رمز عبور جدید (حداقل ۸ حرف انگلیسی و عدد)").fill("NewPass123");
-    await page.getByRole("button", { name: "تغییر رمز عبور" }).click({ force: true });
+    await page.getByRole("button", { name: "تغییر رمز عبور" }).click();
     // Let the server action settle before the next attempt.
     await page.waitForTimeout(1500);
   };

@@ -2,7 +2,7 @@
 
 // Icon keys; rendered by <SiteIcon /> (see site-icon.tsx).
 export const SITE_ICON_KEYS = [
-  "CirclePlus", "ReceiptText", "archiveMinus", "House", "KeyRound", "Users", "Receipt", "LogOut", "Phone", "FaInstagram", "telegram",
+  "CirclePlus", "ReceiptText", "archiveMinus", "House", "KeyRound", "Users", "Receipt", "LogOut", "Phone", "FaInstagram", "telegram", "MapPin",
 ] as const;
 export type SiteIconKey = (typeof SITE_ICON_KEYS)[number];
 

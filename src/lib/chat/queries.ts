@@ -3,6 +3,7 @@ import { ObjectId } from "mongodb";
 import mongoose from "mongoose";
 import { connectDB } from "@/lib/db/mongo";
 import { Listing } from "@/lib/db/models";
+import { listingTitle } from "@/lib/listing/labels";
 
 export type ChatMessage = { id: string; senderId: string; text: string; createdAt: string };
 export type ConversationSummary = { id: string; listingId: number; listingTitle: string; role: "buyer" | "seller"; updatedAt: string };
@@ -28,7 +29,7 @@ export async function listConversations(userId: string): Promise<ConversationSum
     return {
       id: String(r._id),
       listingId: r.listingId as number,
-      listingTitle: l ? `${l.size} متر در ${l.labelCity}` : `آگهی ${r.listingId}`,
+      listingTitle: listingTitle(l ?? {}, r.listingId as number),
       role: r.buyerId === userId ? "buyer" : "seller",
       updatedAt: (r.updatedAt as Date).toISOString(),
     };

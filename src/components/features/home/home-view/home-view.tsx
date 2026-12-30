@@ -1,7 +1,7 @@
 
 import Header from "@/components/layout/header/header";
 import { getSiteContent } from "@/lib/db/site-content";
-import SiteFooter from "@/components/layout/footer/site-footer";
+import Footer from "@/components/layout/footer/footer";
 import Hero from "@/components/features/home/hero/hero";
 import Reveal from "@/components/ui/reveal";
 import Planner from "@/components/features/home/planner/planner";
@@ -59,7 +59,7 @@ export default async function HomeView() {
       </main>
 
       {/* 🦶 Footer with copyright */}
-      <SiteFooter />
+      <Footer />
     </>
   );
 }

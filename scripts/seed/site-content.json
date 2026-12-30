@@ -8937,6 +8937,11 @@
       "id": 5,
       "name": "اخبار روز",
       "path": "/news"
+    },
+    {
+      "id": 6,
+      "name": "نقشه",
+      "path": "/map"
     }
   ],
   "menu_mobile": [
@@ -8994,6 +8999,12 @@
       "path": "",
       "icon": "LogOut",
       "type": "logout"
+    },
+    {
+      "id": 10,
+      "label": "نقشه آگهی‌ها",
+      "path": "/map",
+      "icon": "MapPin"
     }
   ],
   "footer_categories": [

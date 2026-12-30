@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { ADMIN_MODELS, nextId } from "@/lib/db/admin-queries";
 import { connectDB } from "@/lib/db/mongo";
 import { getSiteContent } from "@/lib/db/site-content";
+import { notifyMatchingSearches } from "@/lib/user/notifications";
 import { listingSchema } from "@/lib/user/listing-schema";
 import { getCurrentUser } from "@/lib/user/session";
 
@@ -42,6 +43,8 @@ export async function createUserListing(input: unknown): Promise<RegisterResult>
     releaseTime: "همین امروز",
     ...price,
   });
+  // Alerts are best-effort: a notification failure must not undo the saved ad.
+  await notifyMatchingSearches(id).catch((err) => console.error("[alerts] notify failed", err));
   revalidatePath("/buy");
   revalidatePath("/rent");
   revalidatePath("/profile/my-ads");

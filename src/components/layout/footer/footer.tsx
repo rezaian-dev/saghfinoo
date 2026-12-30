@@ -71,6 +71,7 @@ export default async function Footer() {
   const mobileFooterSections = withIcons(mobileSections);
 
   return (
+    <div className="bg-gray-2">
     <footer className="mx-auto w-full max-w-306 px-4 pb-10 pt-12 md:px-8 xl:px-0">
       <h3 className="mb-10 text-center text-2xl font-bold text-gray-12 md:text-[32px]">
         سقفینو؛ سقفی ایده‌آل برای زندگی
@@ -118,5 +119,7 @@ export default async function Footer() {
         <Image src="/images/footer-graphic-city.png" alt="" fill sizes="100vw" className="object-contain" />
       </div>
     </footer>
+      <p className="hidden bg-gray-3 py-4 text-center text-xs text-gray-8 md:block">حقوق این سایت متعلق به سقفینو است</p>
+    </div>
   );
 }

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import NextImage from "next/image";
-import { CirclePlus, House, KeyRound, LogOut, Phone, Receipt, ReceiptText, Users } from "lucide-react";
+import { CirclePlus, House, KeyRound, LogOut, MapPin, Phone, Receipt, ReceiptText, Users } from "lucide-react";
 import type { SiteIconKey } from "./site-content-types";
 
 // Instagram glyph (not in lucide-react); same stroke style as the other icons.
@@ -20,6 +20,7 @@ const renderers: Record<SiteIconKey, (size?: number) => ReactNode> = {
   House: (s = 20) => <House size={s} />,
   KeyRound: (s = 20) => <KeyRound size={s} />,
   Users: (s = 20) => <Users size={s} />,
+  MapPin: (s = 20) => <MapPin size={s} />,
   Receipt: (s = 20) => <Receipt size={s} />,
   LogOut: (s = 20) => <LogOut size={s} />,
   Phone: (s = 24) => <Phone size={s} color="#CB1B1B" />,
