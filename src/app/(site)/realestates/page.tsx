@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { Star, BadgeCheck } from "lucide-react";
 import { connectDB } from "@/lib/db/mongo";
 import { RealestateCard } from "@/lib/db/models";
@@ -32,7 +33,7 @@ export default async function RealestatesPage() {
               </div>
               <div className="min-w-0 space-y-2">
                 <h2 className="flex items-center gap-1 font-bold text-gray-12">
-                  <span className="truncate">{o.title}</span>
+                  <Link href={`/realestates/${o.id}`} className="truncate hover:text-primary hover:underline">{o.title}</Link>
                   {o.tikBlue && <BadgeCheck className="size-4 shrink-0 text-primary" aria-label="دفتر تأییدشده" />}
                 </h2>
                 <p className="text-sm text-gray-8">{o.location}</p>
@@ -41,6 +42,7 @@ export default async function RealestatesPage() {
                   <span>· {o.activeAd} آگهی فعال</span>
                   <span>{o.comment}</span>
                 </p>
+                <Link href={`/realestates/${o.id}`} className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline">مشاهده دفتر</Link>
               </div>
             </li>
           ))}

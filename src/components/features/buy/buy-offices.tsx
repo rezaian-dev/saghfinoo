@@ -22,7 +22,7 @@ export default function BuyOffices({ offices }: { offices: OfficeCard[] }) {
       </div>
       <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-4">
         {offices.slice(0, 4).map((office) => (
-          <Link key={String(office.id)} href="/realators" className="group block rounded-xl outline-offset-4">
+          <Link key={String(office.id)} href={`/realestates/${office.id}`} className="group block rounded-xl outline-offset-4">
           <Card className="h-full gap-3 rounded-xl border-gray-4 p-5 text-center shadow-border transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-lg">
             <div className="relative mx-auto h-17.5 w-25">
               {office.image ? (
