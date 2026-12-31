@@ -47,7 +47,7 @@ export default function SaveButton({ listingId, iconOnly = false, className }: {
     );
   }
   return (
-    <button type="button" onClick={onClick} disabled={pending || saved === null} aria-pressed={saved === true} className={cn("inline-flex h-11 items-center gap-2 rounded-lg border border-gray-5 bg-white px-4 text-sm text-gray-12 transition-colors hover:border-primary hover:text-primary disabled:opacity-60", className)}>
+    <button type="button" onClick={onClick} disabled={pending || saved === null} aria-pressed={saved === true} className={cn("inline-flex h-11 items-center gap-2 whitespace-nowrap rounded-lg border border-gray-5 bg-white px-4 text-sm text-gray-12 transition-colors hover:border-primary hover:text-primary disabled:opacity-60", className)}>
       <Bookmark className={`size-4 ${saved ? "fill-primary text-primary" : ""}`} aria-hidden />
       {saved ? "ذخیره شده" : "ذخیره آگهی"}
     </button>

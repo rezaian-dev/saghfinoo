@@ -200,6 +200,21 @@
   }
 }
 
+/* Entrance motion: fade in while rising and tilting out of depth. Used for suggestions, cards and panels. */
+@keyframes reveal-3d {
+  from {
+    opacity: 0;
+    transform: perspective(900px) translate3d(0, 1.5rem, 0) rotateX(12deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(900px) translate3d(0, 0, 0) rotateX(0);
+  }
+}
+@utility animate-reveal-3d {
+  animation: reveal-3d 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* Hide the scrollbar but keep the element scrollable (carousels). */
 @utility no-scrollbar {
   scrollbar-width: none;

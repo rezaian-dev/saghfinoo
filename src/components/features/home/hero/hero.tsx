@@ -148,7 +148,7 @@ const Hero = ({ cities }: { cities: City[] }) => {
             <ul
               id="city-suggestions"
               role="listbox"
-              className="animate-in fade-in-0 slide-in-from-top-1 duration-150 absolute inset-x-3 top-full z-30 mt-2 max-h-72 overflow-y-auto rounded-xl border border-gray-4 bg-white py-1 text-start shadow-xl md:inset-x-4"
+              className="animate-reveal-3d absolute inset-x-3 top-full z-30 mt-2 max-h-72 origin-top overflow-y-auto rounded-xl border border-gray-4 bg-white py-1 text-start shadow-xl md:inset-x-4"
             >
               {citiesFounded.map((city) => (
                 <li key={city.id} role="option" aria-selected={selectedCity?.id === city.id}>

@@ -15,7 +15,7 @@ export default function CompareToggle({ listingId, className }: { listingId: num
   };
 
   return (
-    <Button type="button" variant="outline" size="sm" aria-pressed={selected} onClick={onClick} className={cn("bg-white", className)}>
+    <Button type="button" variant="outline" size="sm" aria-pressed={selected} onClick={onClick} className={cn("h-10 whitespace-nowrap bg-white px-4", className)}>
       {selected ? "حذف از مقایسه" : "افزودن به مقایسه"}
     </Button>
   );
