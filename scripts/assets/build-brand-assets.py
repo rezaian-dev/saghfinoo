@@ -102,6 +102,10 @@ def article_cover(article):
     logo_badge(img, (70, 70), 170)
     img.convert("RGB").save(os.path.join(PUB, "articles", f"{article['id']}.webp"), "WEBP", quality=82, method=6)
 
+def alt_for(title):
+    base = title if len(title) <= 100 else title[:100].rsplit(" ", 1)[0] + "…"
+    return f"{base} - سقفینو"
+
 def main():
     agents = json.load(open(os.path.join(DATA, "agents.json"), encoding="utf-8"))
     listings = json.load(open(os.path.join(DATA, "listings.json"), encoding="utf-8"))
@@ -147,7 +151,7 @@ def main():
     for n in news:
         article_cover(n)
         n["image"] = f"images/articles/{n['id']}.webp"
-        n["alt"] = f"{n['title']} - سقفینو"
+        n["alt"] = alt_for(n["title"])  # the admin form caps alt text at 120 characters
 
     for name, data in [("agents.json", agents), ("listings.json", listings), ("news-articles.json", news)]:
         with open(os.path.join(DATA, name), "w", encoding="utf-8") as f:

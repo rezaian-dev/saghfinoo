@@ -92,7 +92,8 @@ test("admin creates a news item and deletes it", async ({ page, context, baseURL
   try {
     await page.goto("/admin/news/new", { waitUntil: "load" });
     await page.getByLabel(/عنوان خبر/).fill(marker);
-    await page.locator("select[name=category]").selectOption({ index: 0 });
+    await page.getByRole("combobox", { name: /دسته/ }).click();
+    await page.getByRole("option").first().click();
     await page.getByLabel(/مسیر تصویر/).fill("images/news/housing-news-4.webp");
     await page.getByLabel(/نشانی انگلیسی/).fill(`test-news-${Date.now()}`);
     await page.getByRole("button", { name: "ثبت", exact: true }).click();
@@ -116,8 +117,10 @@ test("admin publishes an article with a Markdown body and sees it on the public 
   try {
     await page.goto("/admin/news/new", { waitUntil: "load" });
     await page.getByLabel(/عنوان خبر/).fill(marker);
-    await page.getByLabel(/وضعیت انتشار/).selectOption("published");
-    await page.locator("select[name=category]").selectOption("housing");
+    await page.getByRole("combobox", { name: /وضعیت انتشار/ }).click();
+    await page.getByRole("option", { name: "منتشر شده", exact: true }).click();
+    await page.getByRole("combobox", { name: /دسته/ }).click();
+    await page.getByRole("option", { name: "مسکن", exact: true }).click();
     await page.getByLabel(/مسیر تصویر/).fill("images/news/housing-news-4.webp");
     await page.getByLabel(/نشانی انگلیسی/).fill(`test-news-${Date.now()}`);
     await page.getByLabel(/خلاصه/).fill("خلاصه مقاله تست");
