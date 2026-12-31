@@ -120,18 +120,45 @@ export default function MapExplorer({ transactionType, center, zoom, compact = f
     const map = instance.current;
     if (!L || !group || !map) return;
     group.clearLayers();
-    const CELL_PX = 46;
-    const clusters: { x: number; y: number; pins: Pin[] }[] = [];
+    // Group pins whose on-screen boxes would overlap. A price pin is as wide as its label; a count bubble is a 44px square.
+    type Box = { x: number; y: number; pins: Pin[]; w: number; h: number };
+    const labelOf = (pin: Pin) => shortPrice((pin.transactionType === "rent" ? pin.rent : pin.price) ?? 0) || "—";
+    const boxFor = (c: { pins: Pin[] }) =>
+      c.pins.length > 1 ? { w: 44, h: 44 } : { w: Math.min(140, 24 + labelOf(c.pins[0]).length * 9), h: 30 };
+    const overlaps = (a: Box, b: Box) =>
+      Math.abs(a.x - b.x) < (a.w + b.w) / 2 && Math.abs(a.y - b.y) < (a.h + b.h) / 2;
+    const clusters: Box[] = [];
     for (const pin of items) {
       const pt = map.latLngToContainerPoint([pin.lat, pin.lng]);
-      const near = clusters.find((c) => Math.hypot(c.x - pt.x, c.y - pt.y) < CELL_PX);
+      const single = { x: pt.x, y: pt.y, pins: [pin], w: 0, h: 0 };
+      Object.assign(single, boxFor(single));
+      const near = clusters.find((c) => overlaps(c, single));
       if (near) {
         near.pins.push(pin);
         near.x = (near.x * (near.pins.length - 1) + pt.x) / near.pins.length;
         near.y = (near.y * (near.pins.length - 1) + pt.y) / near.pins.length;
+        Object.assign(near, boxFor(near));
       } else {
-        clusters.push({ x: pt.x, y: pt.y, pins: [pin] });
+        clusters.push(single);
       }
+    }
+    // Merging can move a cluster onto a neighbour, so repeat until nothing overlaps (bounded passes).
+    for (let pass = 0; pass < 8; pass++) {
+      let merged = false;
+      for (let i = 0; i < clusters.length && !merged; i++) {
+        for (let j = i + 1; j < clusters.length && !merged; j++) {
+          if (!overlaps(clusters[i], clusters[j])) continue;
+          const a = clusters[i];
+          const b = clusters[j];
+          const pins = [...a.pins, ...b.pins];
+          const next = { x: (a.x * a.pins.length + b.x * b.pins.length) / pins.length, y: (a.y * a.pins.length + b.y * b.pins.length) / pins.length, pins, w: 0, h: 0 };
+          Object.assign(next, boxFor(next));
+          clusters.splice(j, 1);
+          clusters[i] = next;
+          merged = true;
+        }
+      }
+      if (!merged) break;
     }
     for (const c of clusters) {
       if (c.pins.length === 1) {
