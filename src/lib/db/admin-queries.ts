@@ -17,15 +17,21 @@ export async function nextId(model: Model<CatalogDoc>): Promise<number> {
   return (top?.id ?? 0) + 1;
 }
 
-export async function pageCatalog(model: Model<CatalogDoc>, { q, city, searchKeys = [], page, sortKey = "id", dir = "asc" }: CatalogQuery) {
-  await connectDB();
-  const skip = (page - 1) * ADMIN_PAGE_SIZE;
+// Same search rules for the list page and the CSV export: city match, and a case-insensitive text match on search keys.
+export function catalogFilter({ q, city, searchKeys = [] }: { q?: string; city?: string; searchKeys?: string[] }) {
   const filter: Record<string, unknown> = {};
   if (city) filter.city = city;
   if (q) {
     const pattern = new RegExp(q.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
     filter.$or = searchKeys.map((key) => ({ [key]: pattern }));
   }
+  return filter;
+}
+
+export async function pageCatalog(model: Model<CatalogDoc>, { q, city, searchKeys = [], page, sortKey = "id", dir = "asc" }: CatalogQuery) {
+  await connectDB();
+  const skip = (page - 1) * ADMIN_PAGE_SIZE;
+  const filter = catalogFilter({ q, city, searchKeys });
   const [items, total] = await Promise.all([
     model.find(filter).sort({ [sortKey]: dir === "desc" ? -1 : 1, id: 1 }).skip(skip).limit(ADMIN_PAGE_SIZE).lean(),
     model.countDocuments(filter),

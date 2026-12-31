@@ -49,8 +49,8 @@ export default async function AdminCollectionPage({ params, searchParams }: { pa
           <p className="mt-1 text-sm text-gray-8">{toPersianDigits(total)} مورد</p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <a href={`/admin/${resource.table}/export`} className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-gray-5 bg-white px-4 text-sm font-medium text-gray-12 hover:border-primary hover:text-primary">
-            خروجی CSV
+          <a href={`/admin/${resource.table}/export${query.toString() ? `?${query.toString()}` : ""}`} className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-gray-5 bg-white px-4 text-sm font-medium text-gray-12 hover:border-primary hover:text-primary">
+            {q || city ? "خروجی نتایج فیلتر شده" : "خروجی CSV"}
           </a>
           <Link href={`/admin/${resource.table}/new`} className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-medium text-white">
             <Plus className="size-4" aria-hidden /> افزودن {resource.singular}
