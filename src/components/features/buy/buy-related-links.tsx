@@ -9,7 +9,7 @@ export default function BuyRelatedLinks({ links }: { links: RelatedLink[] }) {
       <ul className="flex flex-wrap gap-x-4 gap-y-2">
         {links.map((link) => (
           <li key={link.id}>
-            <Link href={link.path} className="rounded bg-white px-2 py-1 text-base text-gray-12 hover:text-primary md:text-2xl">
+            <Link href={link.path} className="inline-flex rounded-lg border border-gray-4 bg-white px-3 py-1.5 text-sm text-gray-12 transition-colors hover:border-primary hover:bg-primary hover:text-white md:text-base">
               {link.label}
             </Link>
           </li>

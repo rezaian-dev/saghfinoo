@@ -1,3 +1,4 @@
+import Image from "next/image";
 import ListingCard from "@/components/features/listing/listing-card";
 import ListingFilters from "@/components/features/listing/listing-filters";
 import CityPicker from "@/components/features/listing/city-picker";
@@ -51,6 +52,15 @@ export default async function ListingsView({ basePath, transactionType, heading,
           <ListingFilters transactionType={transactionType} city={city} initial={filters} />
         </div>
         <SaveSearchButton transactionType={transactionType} city={city} propertyType={filters.propertyType} />
+      </div>
+
+      <div className="relative -mt-2 h-40 overflow-hidden rounded-2xl bg-gray-2 md:h-56">
+        <Image src={transactionType === "buy" ? "/images/generated/townhouse-facade.jpg" : "/images/generated/balcony-city-view.jpg"} alt="" fill priority sizes="(min-width: 1280px) 1100px, 100vw" className="object-cover" />
+        <div aria-hidden className="absolute inset-0 bg-linear-to-l from-black/70 via-black/35 to-transparent" />
+        <div className="absolute inset-y-0 end-0 flex max-w-md flex-col justify-center gap-1 p-6 text-white md:p-10">
+          <p className="text-xs font-bold text-white/80">{transactionType === "buy" ? "خرید ملک" : "اجاره ملک"} در {cityName}</p>
+          <p className="text-xl font-extrabold leading-8 md:text-3xl">{transactionType === "buy" ? "خانه‌ای که دوست دارید را پیدا کنید" : "اجاره‌ی آسان با آگهی‌های تأییدشده"}</p>
+        </div>
       </div>
 
       {/* Own stacking context: Leaflet panes must not sit above the filter and city dialogs. */}

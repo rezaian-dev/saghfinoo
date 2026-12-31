@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import ListingGallery from "@/components/features/listing/listing-gallery";
 import SaveButton from "@/components/features/listing/save-button";
+import ShareListing from "@/components/features/listing/share-listing";
 import CompareToggle from "@/components/features/listing/compare-toggle";
 import ListingCalculator from "@/components/features/listing/listing-calculator";
 import PriceInsightNote from "@/components/features/listing/price-insight-note";
@@ -130,6 +131,7 @@ export default async function ListingDetailPage({ params }: { params: Params }) 
             <SaveButton listingId={item.id} />
             <CompareToggle listingId={item.id} />
           </div>
+          <ShareListing title={title} path={listingPath(item)} />
         </div>
       </div>
 
@@ -157,7 +159,7 @@ export default async function ListingDetailPage({ params }: { params: Params }) 
         </dl>
 
         {item.advisor && (
-          <aside className="flex flex-col gap-3 rounded-xl border border-gray-4 bg-white p-5 shadow-border">
+          <aside className="flex h-fit flex-col gap-3 self-start rounded-xl border border-gray-4 bg-white p-5 shadow-border">
             <h2 className="text-lg font-bold text-gray-12">مشاور</h2>
             <p className="text-sm text-gray-12">{item.advisor.name}</p>
             {item.advisor.office && <p className="text-sm text-gray-8">{item.advisor.office}</p>}
@@ -170,7 +172,7 @@ export default async function ListingDetailPage({ params }: { params: Params }) 
         )}
 
         {item.ownerId && (
-          <aside className="flex flex-col gap-3 rounded-xl border border-gray-4 bg-white p-5 shadow-border">
+          <aside className="flex h-fit flex-col gap-3 self-start rounded-xl border border-gray-4 bg-white p-5 shadow-border">
             <h2 className="text-lg font-bold text-gray-12">مالک آگهی</h2>
             <p className="text-sm text-gray-8">پیام شما فقط برای مالک این آگهی ارسال می‌شود.</p>
             <StartChatButton listingId={item.id} />

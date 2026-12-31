@@ -16,6 +16,13 @@ export default async function AdminDashboard() {
     ADMIN_MODELS.listings.find({}, { id: 1, address: 1, city: 1 }).sort({ id: -1 }).limit(4).lean(),
     ADMIN_MODELS.news.find({}, { id: 1, title: 1, category: 1 }).sort({ id: -1 }).limit(4).lean(),
   ]);
+  // Listings per city, largest first: the admin sees where the inventory is concentrated.
+  const byCity = (await ADMIN_MODELS.listings.aggregate([
+    { $group: { _id: "$labelCity", count: { $sum: 1 } } },
+    { $sort: { count: -1 } },
+    { $limit: 6 },
+  ])) as { _id: string; count: number }[];
+  const topMax = Math.max(1, ...byCity.map((c) => c.count));
   const recent = [
     ...recentListings.map((r) => ({ href: `/admin/listings/${r.id}`, title: String(r.address ?? ""), meta: `آگهی · ${String(r.city ?? "")}` })),
     ...recentNews.map((r) => ({ href: `/admin/news/${r.id}`, title: String(r.title ?? ""), meta: `خبر · ${String(r.category ?? "")}` })),
@@ -51,6 +58,24 @@ export default async function AdminDashboard() {
                     </span>
                     <span aria-hidden className="shrink-0 text-gray-7">←</span>
                   </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <div className="rounded-xl border border-gray-4 bg-white p-5 shadow-border xl:col-span-2">
+          <h2 className="mb-4 text-lg font-bold text-gray-12">آگهی‌ها به تفکیک شهر</h2>
+          {byCity.length === 0 ? (
+            <p className="py-6 text-sm text-gray-8">هنوز آگهی‌ای ثبت نشده است.</p>
+          ) : (
+            <ul className="space-y-3">
+              {byCity.map((c) => (
+                <li key={c._id ?? "-"} className="grid grid-cols-[7rem_1fr_3.5rem] items-center gap-3 text-sm">
+                  <span className="truncate text-gray-12">{c._id || "نامشخص"}</span>
+                  <span className="h-2 overflow-hidden rounded-full bg-gray-3" aria-hidden>
+                    <span className="block h-full rounded-full bg-primary transition-[width] duration-700" style={{ width: `${(c.count / topMax) * 100}%` }} />
+                  </span>
+                  <span className="text-end font-medium tabular-nums text-gray-12">{toPersianDigits(c.count)}</span>
                 </li>
               ))}
             </ul>

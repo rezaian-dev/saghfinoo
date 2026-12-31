@@ -9035,15 +9035,18 @@
       "items": [
         {
           "id": 1,
-          "content": "آپارتمان نزدیک مترو"
+          "content": "آپارتمان نزدیک مترو",
+          "link": "/buy/tehran"
         },
         {
           "id": 2,
-          "content": "خانه نزدیک بر اصلی خیابان"
+          "content": "خانه نزدیک بر اصلی خیابان",
+          "link": "/buy/tehran"
         },
         {
           "id": 3,
-          "content": "آپارتمان تک واحده"
+          "content": "آپارتمان تک واحده",
+          "link": "/buy/tehran"
         }
       ]
     },
@@ -9053,15 +9056,18 @@
       "items": [
         {
           "id": 1,
-          "content": "میترا جباری"
+          "content": "میترا جباری",
+          "link": "/realators"
         },
         {
           "id": 2,
-          "content": "حسام‌الدین عزیزی"
+          "content": "حسام‌الدین عزیزی",
+          "link": "/realators"
         },
         {
           "id": 3,
-          "content": "بهرام مشعوف"
+          "content": "بهرام مشعوف",
+          "link": "/realators"
         }
       ]
     }
@@ -9073,15 +9079,18 @@
       "items": [
         {
           "id": 1,
-          "content": "آپارتمان کوچک مترو"
+          "content": "آپارتمان کوچک مترو",
+          "link": "/buy/tehran"
         },
         {
           "id": 2,
-          "content": "خانه ویلایی در اطراف شهر"
+          "content": "خانه ویلایی در اطراف شهر",
+          "link": "/buy/tehran"
         },
         {
           "id": 3,
-          "content": "آپارتمان‌های تازه‌ساز"
+          "content": "آپارتمان‌های تازه‌ساز",
+          "link": "/buy/tehran"
         }
       ]
     },
@@ -9176,7 +9185,7 @@
         {
           "id": 4,
           "content": "پرسش‌های پرتکرار",
-          "link": ""
+          "link": "/contact-us"
         },
         {
           "id": 5,
@@ -9186,12 +9195,12 @@
         {
           "id": 6,
           "content": "حریم شخصی شما",
-          "link": ""
+          "link": "/terms"
         },
         {
           "id": 7,
           "content": "تعهدات ما و شما",
-          "link": ""
+          "link": "/terms"
         }
       ]
     },
@@ -9316,7 +9325,7 @@
         {
           "id": 4,
           "content": "پرسش‌های پرتکرار",
-          "link": ""
+          "link": "/contact-us"
         },
         {
           "id": 5,
@@ -9326,12 +9335,12 @@
         {
           "id": 6,
           "content": "حریم شخصی شما",
-          "link": ""
+          "link": "/terms"
         },
         {
           "id": 7,
           "content": "تعهدات ما و شما",
-          "link": ""
+          "link": "/terms"
         }
       ],
       "mobile": true

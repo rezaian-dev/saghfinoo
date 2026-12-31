@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { BadgeCheck, Star } from "lucide-react";
+import Link from "next/link";
+import { BadgeCheck, ChevronLeft, Star } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { toPersianDigits } from "@/lib/format";
 import type { CatalogDoc } from "@/lib/db/models";
@@ -13,10 +14,16 @@ const imageSrc = (path: string) => `/${path.slice(path.indexOf("images/"))}`;
 export default function BuyOffices({ offices }: { offices: OfficeCard[] }) {
   return (
     <section className="relative rounded-xl bg-gray-2 px-4 py-8 md:px-10 md:py-12.5">
-      <h2 className="mb-6 text-right text-xl font-bold text-gray-12 md:text-[28px]">دفاتر املاک مرتبط</h2>
+      <div className="mb-6 flex items-end justify-between gap-4">
+        <h2 className="text-right text-xl font-bold text-gray-12 md:text-[28px]">دفاتر املاک مرتبط</h2>
+        <Link href="/realators" className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-primary hover:underline">
+          مشاهده همه <ChevronLeft className="size-4" aria-hidden />
+        </Link>
+      </div>
       <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-4">
         {offices.slice(0, 4).map((office) => (
-          <Card key={String(office.id)} className="gap-3 rounded-xl border-gray-4 p-5 text-center shadow-border">
+          <Link key={String(office.id)} href="/realators" className="group block rounded-xl outline-offset-4">
+          <Card className="h-full gap-3 rounded-xl border-gray-4 p-5 text-center shadow-border transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-lg">
             <div className="relative mx-auto h-17.5 w-25">
               {office.image ? (
                 <Image src={imageSrc(office.image)} alt={office.alt ?? office.title} fill sizes="100px" className="object-contain" />
@@ -36,10 +43,9 @@ export default function BuyOffices({ offices }: { offices: OfficeCard[] }) {
             <p className="text-xs text-gray-8">آگهی‌های فعال: {office.activeAd}</p>
             <p className="text-xs text-gray-8">مشاهده نظرات کاربران: {toPersianDigits(office.comment)}</p>
           </Card>
+          </Link>
         ))}
       </div>
-      {/* Carousel arrow (visual; the four offices are shown without sliding) */}
-      <span aria-hidden className="absolute start-6 top-1/2 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow-border xl:flex">‹</span>
     </section>
   );
 }

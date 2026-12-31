@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { motion } from "motion/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import NewsCard from "@/components/features/home/news-card/news-card";
 import { newsPath } from "@/lib/seo/paths";
@@ -33,10 +34,17 @@ export default function News({ articles }: { articles: NewsArticle[] }) {
           aria-label="آخرین اخبار املاک"
           className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth rounded-xl outline-none focus-visible:outline-2 focus-visible:outline-primary"
         >
-          {articles.map((item) => (
-            <li key={item.id} className="flex w-full shrink-0 snap-start sm:w-1/2 lg:w-1/3 xl:w-1/4">
+          {articles.map((item, index) => (
+            <motion.li
+              key={item.id}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.45, delay: Math.min(index, 6) * 0.06, ease: [0.22, 1, 0.36, 1] }}
+              className="flex w-full shrink-0 snap-start sm:w-1/2 lg:w-1/3 xl:w-1/4"
+            >
               <NewsCard caption={item.title} img={item.image} alt={item.alt} link={newsPath(item)} />
-            </li>
+            </motion.li>
           ))}
         </ul>
 

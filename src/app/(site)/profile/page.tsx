@@ -12,7 +12,10 @@ export default async function ProfilePage() {
       <main className="container flex max-w-xl flex-col gap-4 pb-16 pt-23.25">
         <h1 className="text-2xl font-bold text-gray-12">حساب کاربری</h1>
         <p className="text-gray-8">برای دیدن حساب کاربری ابتدا وارد سقفینو شوید.</p>
-        <Link href="/" className="inline-flex h-11 w-fit items-center rounded-lg bg-primary px-6 text-sm text-white">بازگشت به صفحه اصلی</Link>
+        <div className="flex flex-wrap gap-3">
+          <Link href="/login?next=/profile" className="inline-flex h-11 items-center rounded-lg bg-primary px-6 text-sm font-bold text-white transition-colors hover:bg-primary/90">ورود یا ثبت‌نام</Link>
+          <Link href="/" className="inline-flex h-11 items-center rounded-lg border border-gray-4 bg-white px-6 text-sm text-gray-12 transition-colors hover:border-primary hover:text-primary">بازگشت به صفحه اصلی</Link>
+        </div>
       </main>
     );
   }

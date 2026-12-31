@@ -7,6 +7,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { Building2, Car, Check, Ruler, RotateCcw, SlidersHorizontal, Warehouse, Zap } from "lucide-react";
 import SelectField from "@/components/features/shared/select-field";
 import { Button } from "@/components/ui/button";
+import { motion } from "motion/react";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { BATHROOM_OPTIONS, filtersToQuery, hasActiveFilters, type BathroomType, type CountFilter, type ListingFilters } from "@/lib/listing/filters";
@@ -37,13 +38,18 @@ const toCount = (s: string) => (s.trim() === "" || !Number.isFinite(Number(s)) ?
 
 function Section({ icon: Icon, title, children }: { icon: React.ComponentType<{ className?: string }>; title: string; children: React.ReactNode }) {
   return (
-    <section className="space-y-4 rounded-2xl border border-gray-4 bg-white p-4 sm:p-5">
+    <motion.section
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      className="space-y-4 rounded-2xl border border-gray-4 bg-white p-4 sm:p-5"
+    >
       <h3 className="flex items-center gap-2 text-sm font-extrabold text-gray-12">
         <span className="flex size-7 items-center justify-center rounded-lg bg-primary/10 text-primary"><Icon className="size-4" aria-hidden /></span>
         {title}
       </h3>
       {children}
-    </section>
+    </motion.section>
   );
 }
 
@@ -138,7 +144,8 @@ export default function ListingFilters({ transactionType, city, initial }: { tra
           {active && <span className="flex size-5 items-center justify-center rounded-full bg-primary text-[11px] text-white" aria-label="فیلتر فعال است">{toPersianDigits(activeCount || 1)}</span>}
         </Button>
       </DialogTrigger>
-      <DialogContent className="flex max-h-[92vh] flex-col gap-0 overflow-hidden rounded-3xl border-0 bg-gray-2 p-0 shadow-2xl sm:max-w-2xl">
+      <DialogContent className="flex h-dvh max-h-dvh flex-col gap-0 overflow-hidden rounded-none border-0 bg-gray-2 p-0 shadow-2xl sm:h-auto sm:max-h-[92vh] sm:max-w-2xl sm:rounded-3xl">
+        <div aria-hidden className="h-1 w-full bg-linear-to-l from-primary via-primary/70 to-primary/20" />
         <DialogHeader className="flex-row items-start justify-between gap-4 border-b border-gray-4 bg-white px-6 py-5">
           <div className="space-y-1">
             <DialogTitle className="text-lg font-extrabold">فیلترهای جست‌وجو</DialogTitle>

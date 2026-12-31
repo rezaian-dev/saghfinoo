@@ -111,54 +111,77 @@ const Hero = ({ cities }: { cities: City[] }) => {
       </div>
 
       {/* 🔍 Search card: listing type tabs and city search */}
-      <div className="mx-auto mt-18 w-full max-w-204 overflow-hidden rounded-xl border border-gray-7 bg-white shadow-border">
+      <div className="mx-auto mt-14 w-full max-w-208 rounded-2xl border border-white/60 bg-white/95 p-3 shadow-2xl ring-1 ring-black/5 backdrop-blur md:mt-18">
+        {/* Segmented control: a pill track with a clear active state. Rent sits on the right, as in the design. */}
         <Tabs value={listingType} onValueChange={(v) => toggleListingType(v as ListingType)}>
-          <TabsList className="grid h-auto w-full grid-cols-2 rounded-none bg-transparent p-0">
-            {/* Rent first: it sits on the right in RTL, as in the design */}
-            <TabsTrigger
-              value="rent"
-              className="h-12 rounded-none border-0 border-b-2 border-transparent text-base text-gray-11 shadow-none data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-gray-11 data-[state=active]:shadow-none"
-            >
-              اجاره
-            </TabsTrigger>
-            <TabsTrigger
-              value="buy"
-              className="h-12 rounded-none border-0 border-b-2 border-transparent text-base text-gray-11 shadow-none data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-gray-11 data-[state=active]:shadow-none"
-            >
-              خرید
-            </TabsTrigger>
+          <TabsList className="grid h-12 w-full grid-cols-2 gap-1 rounded-xl bg-gray-2 p-1">
+            {(["rent", "buy"] as const).map((type) => (
+              <TabsTrigger
+                key={type}
+                value={type}
+                className="h-full rounded-lg text-base font-bold text-gray-8 shadow-none transition-all duration-200 hover:text-gray-12 data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-md"
+              >
+                {type === "rent" ? "اجاره" : "خرید"}
+              </TabsTrigger>
+            ))}
           </TabsList>
         </Tabs>
 
-        <div className="relative">
-          <Search className="pointer-events-none absolute end-4 top-1/2 size-5 -translate-y-1/2 text-gray-11" aria-hidden />
-          <Input
-            className={clsx(
-              "h-14 rounded-none border-x-0 border-b-0 border-t border-gray-4 ps-4 pe-12 text-base shadow-none focus-visible:ring-0",
-              isInputDisabled && "opacity-60"
-            )}
-            onChange={searchHandler}
-            onKeyDown={handleCitySearchEnter}
-            type="text"
-            placeholder="شهر مورد نظر را جست‌وجو کنید"
-            aria-label="جستجوی شهر"
-            value={selectedCity?.name || searchInput}
+        <div className="relative mt-3 flex items-center gap-2">
+          <div className="relative flex-1">
+            <Search className="pointer-events-none absolute end-4 top-1/2 size-5 -translate-y-1/2 text-gray-8" aria-hidden />
+            <Input
+              className={clsx(
+                "h-14 rounded-xl border-gray-4 bg-white ps-4 pe-12 text-base shadow-none focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20",
+                isInputDisabled && "opacity-60"
+              )}
+              onChange={searchHandler}
+              onKeyDown={handleCitySearchEnter}
+              type="text"
+              placeholder="شهر مورد نظر را جست‌وجو کنید"
+              aria-label="جستجوی شهر"
+              value={selectedCity?.name || searchInput}
+              disabled={isInputDisabled}
+            />
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              if (selectedCity?.slug) return navigateToPropertyPage(selectedCity.slug);
+              const matched = cities.find((city) => normalizeFa(city.name).startsWith(normalizeFa(searchInput)));
+              if (matched && searchInput.trim()) return navigateToPropertyPage(matched.slug);
+              notifyError("شهر مورد نظر یافت نشد!");
+            }}
             disabled={isInputDisabled}
-          />
+            className="inline-flex h-14 shrink-0 items-center gap-2 rounded-xl bg-primary px-5 text-base font-bold text-white shadow-md transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60"
+          >
+            <Search className="size-5" aria-hidden />
+            <span className="hidden sm:inline">جست‌وجو</span>
+          </button>
         </div>
 
-        {/* 📋 City suggestions */}
+        {/* 📋 City suggestions: real buttons, so they work with the keyboard too */}
         {citiesFounded.length > 0 && !isInputDisabled && (
-          <ul className="border-t border-gray-4">
+          <ul className="mt-2 max-h-72 overflow-y-auto rounded-xl border border-gray-4 bg-white py-1" role="list">
             {citiesFounded.map((city) => (
-              <li
-                className="cursor-pointer px-12 py-2 text-gray-8 hover:bg-gray-2"
-                key={city.id}
-                onClick={() => selectCityHandler(city)}
-              >
-                <span className="text-gray-11">{city.name.substring(0, searchInput.length)}</span>
-                {city.name.substring(searchInput.length)}
-                {city.province && <span className="ms-2 text-xs text-gray-7">{city.province}</span>}
+              <li key={city.id}>
+                <button
+                  type="button"
+                  onClick={() => selectCityHandler(city)}
+                  className="flex w-full items-center justify-between gap-3 px-4 py-2.5 text-start text-gray-8 transition-colors hover:bg-gray-2 hover:text-gray-12 focus-visible:bg-gray-2 focus-visible:outline-none"
+                >
+                  <span>
+                    {normalizeFa(city.name).startsWith(normalizeFa(searchInput)) ? (
+                      <>
+                        <span className="font-bold text-gray-12">{city.name.substring(0, searchInput.length)}</span>
+                        {city.name.substring(searchInput.length)}
+                      </>
+                    ) : (
+                      city.name
+                    )}
+                  </span>
+                  {city.province && <span className="text-xs text-gray-7">{city.province}</span>}
+                </button>
               </li>
             ))}
           </ul>
@@ -166,7 +189,7 @@ const Hero = ({ cities }: { cities: City[] }) => {
 
         {/* ⚠️ Temporary disable message */}
         {isInputDisabled && (
-          <p className="px-4 py-2 text-primary">جستجو موقتاً غیرفعال شده است. لطفاً چند ثانیه صبر کنید.</p>
+          <p className="px-4 py-2 text-sm text-primary">جستجو موقتاً غیرفعال شده است. لطفاً چند ثانیه صبر کنید.</p>
         )}
       </div>
     </>

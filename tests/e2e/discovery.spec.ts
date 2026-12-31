@@ -12,7 +12,8 @@ test("compare: pick two listings, see the bar, open the table", async ({ page })
   await page.goto("/buy");
   await page.waitForLoadState("networkidle");
   // Toggles keep aria-pressed in every state, so the index stays stable after each pick.
-  const toggles = page.locator("button[aria-pressed]");
+  // Select by text: the buy page also has pressed buttons (e.g. the map night mode), so position is not stable.
+  const toggles = page.locator("button[aria-pressed]", { hasText: "مقایسه" });
   // Retry each click until hydration has attached the handler and aria-pressed flips.
   const pick = (index: number) =>
     expect(async () => {
