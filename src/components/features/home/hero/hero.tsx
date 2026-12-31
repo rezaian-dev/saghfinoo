@@ -2,7 +2,6 @@
 
 import { useState, useCallback, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { AnimatePresence, motion } from "motion/react";
 import { ArrowLeft, Search } from "lucide-react";
 import clsx from "clsx";
 import Typewriter from "./typewriter";
@@ -145,16 +144,11 @@ const Hero = ({ cities }: { cities: City[] }) => {
           </button>
         </div>
 
-        <AnimatePresence>
-          {citiesFounded.length > 0 && !isInputDisabled && (
-            <motion.ul
+        {citiesFounded.length > 0 && !isInputDisabled && (
+            <ul
               id="city-suggestions"
               role="listbox"
-              initial={{ opacity: 0, y: -4 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.15 }}
-              className="absolute inset-x-3 top-full z-30 mt-2 max-h-72 overflow-y-auto rounded-xl border border-gray-4 bg-white py-1 text-start shadow-xl md:inset-x-4"
+              className="animate-in fade-in-0 slide-in-from-top-1 duration-150 absolute inset-x-3 top-full z-30 mt-2 max-h-72 overflow-y-auto rounded-xl border border-gray-4 bg-white py-1 text-start shadow-xl md:inset-x-4"
             >
               {citiesFounded.map((city) => (
                 <li key={city.id} role="option" aria-selected={selectedCity?.id === city.id}>
@@ -178,9 +172,8 @@ const Hero = ({ cities }: { cities: City[] }) => {
                   </button>
                 </li>
               ))}
-            </motion.ul>
-          )}
-        </AnimatePresence>
+            </ul>
+        )}
 
         {isInputDisabled && (
           <p role="status" className="px-4 py-2 text-sm text-primary">جستجو موقتاً غیرفعال شده است. لطفاً چند ثانیه صبر کنید.</p>

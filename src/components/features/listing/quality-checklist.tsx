@@ -1,5 +1,3 @@
-"use client";
-
 // Live completeness meter for the ad form. Scoring lives in lib/listing/quality.
 import type { Quality } from "@/lib/listing/quality";
 import { toPersianDigits } from "@/lib/format";

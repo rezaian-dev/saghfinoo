@@ -1,5 +1,3 @@
-"use client";
-
 import type { ReactNode } from "react";
 import { SessionProvider } from "@/hooks/use-session";
 import { Toaster } from "@/components/ui/sonner";

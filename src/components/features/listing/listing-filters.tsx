@@ -7,7 +7,6 @@ import { usePathname, useRouter } from "next/navigation";
 import { Building2, Car, Check, Ruler, RotateCcw, SlidersHorizontal, Warehouse, Zap } from "lucide-react";
 import SelectField from "@/components/features/shared/select-field";
 import { Button } from "@/components/ui/button";
-import { motion } from "motion/react";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { BATHROOM_OPTIONS, filtersToQuery, hasActiveFilters, type BathroomType, type CountFilter, type ListingFilters } from "@/lib/listing/filters";
@@ -38,10 +37,7 @@ const toCount = (s: string) => (s.trim() === "" || !Number.isFinite(Number(s)) ?
 
 function Section({ icon: Icon, title, children }: { icon: React.ComponentType<{ className?: string }>; title: string; children: React.ReactNode }) {
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+    <section
       className="space-y-4 rounded-2xl border border-gray-4 bg-white p-4 sm:p-5"
     >
       <h3 className="flex items-center gap-2 text-sm font-extrabold text-gray-12">
@@ -49,7 +45,7 @@ function Section({ icon: Icon, title, children }: { icon: React.ComponentType<{ 
         {title}
       </h3>
       {children}
-    </motion.section>
+    </section>
   );
 }
 

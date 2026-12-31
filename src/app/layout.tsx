@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Providers from "./providers";
+import { shabnam } from "./fonts";
 import "@/styles/globals.css";
 import { SITE_NAME, SITE_URL } from "@/lib/seo/site";
 
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
 // Root layout: Persian RTL document shell, shared by every route.
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="fa" dir="rtl">
+    <html lang="fa" dir="rtl" className={shabnam.variable}>
       <body>
         <Providers>{children}</Providers>
       </body>

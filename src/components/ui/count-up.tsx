@@ -2,19 +2,22 @@
 
 import { useEffect, useLayoutEffect, useRef } from "react";
 
-type CountUpProps = { end: number; format: (n: number) => string; duration?: number; className?: string };
+type CountUpProps = { end: number; duration?: number; className?: string };
+
+// Persian digits with a dot as the thousands separator.
+const format = (num: number) => num.toLocaleString("fa-IR").replace(/٬/g, ".");
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // Counts from 0 up to `end` once the value scrolls into view (eased, one animation frame at a time).
 // The server renders the final value; before paint the client resets the text to 0, so it never flashes at its end.
 // The text is written straight to the DOM, so React does not re-render during the count.
-export default function CountUp({ end, format, duration = 2, className }: CountUpProps) {
+export default function CountUp({ end, duration = 2, className }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
 
   useLayoutEffect(() => {
     if (ref.current && !reducedMotion()) ref.current.textContent = format(0);
-  }, [end, format]);
+  }, [end]);
 
   useEffect(() => {
     const el = ref.current;
@@ -40,7 +43,7 @@ export default function CountUp({ end, format, duration = 2, className }: CountU
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [end, duration, format]);
+  }, [end, duration]);
 
   return (
     <span ref={ref} className={className}>

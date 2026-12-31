@@ -26,7 +26,6 @@
     "lucide-react": "^1.96.0",
     "mongodb": "^7.10.1",
     "mongoose": "^9.13.7",
-    "motion": "^15.0.4",
     "next": "^16.5.3",
     "radix-ui": "^1.10.1",
     "react": "^19.3.1",

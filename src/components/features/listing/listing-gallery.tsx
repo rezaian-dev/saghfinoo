@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
 import { ChevronLeft, ChevronRight, ZoomIn, ZoomOut } from "lucide-react";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "@/components/ui/carousel";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
@@ -128,21 +127,16 @@ export default function ListingGallery({ images }: { images: GalleryImage[] }) {
             </div>
           </div>
           <div className="relative flex-1 overflow-hidden rounded-xl">
-            <AnimatePresence mode="wait" initial={false}>
-              {active && (
-                <motion.div
-                  key={active.id}
-                  initial={{ opacity: 0, x: 24 }}
-                  animate={{ opacity: 1, x: 0, scale: zoom }}
-                  exit={{ opacity: 0, x: -24 }}
-                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                  className="absolute inset-0 cursor-zoom-in"
-                  onDoubleClick={() => setZoom((z) => (z > 1 ? 1 : 2))}
-                >
-                  <Image src={active.src} alt={active.alt} fill sizes="95vw" className="object-contain" priority />
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {active && (
+              <div
+                key={active.id}
+                className="absolute inset-0 animate-in fade-in-0 slide-in-from-right-6 duration-300 cursor-zoom-in"
+                style={{ transform: `scale(${zoom})` }}
+                onDoubleClick={() => setZoom((z) => (z > 1 ? 1 : 2))}
+              >
+                <Image src={active.src} alt={active.alt} fill sizes="95vw" className="object-contain" priority />
+              </div>
+            )}
             {images.length > 1 && (
               <>
                 <button type="button" aria-label="تصویر بعدی" onClick={() => move(1)} className="absolute start-2 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/30">

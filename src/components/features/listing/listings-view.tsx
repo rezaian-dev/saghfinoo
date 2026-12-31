@@ -4,7 +4,7 @@ import ListingFilters from "@/components/features/listing/listing-filters";
 import CityPicker from "@/components/features/listing/city-picker";
 import ListingSort from "@/components/features/listing/listing-sort";
 import Reveal from "@/components/ui/reveal";
-import MapExplorer from "@/components/features/map/map-explorer";
+import MapOnView from "@/components/features/map/map-on-view";
 import BuyOffices from "@/components/features/buy/buy-offices";
 import BuyRelatedLinks from "@/components/features/buy/buy-related-links";
 import ListPagination from "@/components/features/shared/list-pagination";
@@ -68,7 +68,7 @@ export default async function ListingsView({ basePath, transactionType, heading,
       {/* Own stacking context: Leaflet panes must not sit above the filter and city dialogs. */}
       {/* Map limited to this city and this deal type. Pins are approximate; exact addresses are never shown. */}
       <div className="isolate relative z-0 mt-6 md:mt-14.25">
-        <MapExplorer compact transactionType={transactionType} center={center ?? IRAN_CENTER} zoom={center ? 13 : 5} />
+        <MapOnView compact transactionType={transactionType} center={center ?? IRAN_CENTER} zoom={center ? 13 : 5} />
       </div>
 
       <section className="mt-8 md:mt-16.5">

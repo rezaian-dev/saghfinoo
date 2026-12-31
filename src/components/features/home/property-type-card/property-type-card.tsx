@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 import { Card, CardContent } from "@/components/ui/card";
 import CountUp from "@/components/ui/count-up";
@@ -11,9 +9,6 @@ type HousingScoutBoxProps = {
   caption: string;
 };
 
-// Persian digits and grouping for the count-up value.
-const formatNumber = (num: number) => num.toLocaleString("fa-IR").replace(/٬/g, ".");
-
 // Card whose count runs up once it scrolls into view.
 export default function PropertyTypeCard({ img, alt, price, caption }: HousingScoutBoxProps) {
   return (
@@ -22,7 +17,7 @@ export default function PropertyTypeCard({ img, alt, price, caption }: HousingSc
         <Image src={img} alt={alt} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover" />
       </div>
       <CardContent className="flex flex-col items-center gap-1 px-4 py-6 text-center">
-        <CountUp end={price} format={formatNumber} className="text-xl font-bold text-gray-12" />
+        <CountUp end={price} className="text-xl font-bold text-gray-12" />
         <span className="text-sm text-gray-11">{caption}</span>
       </CardContent>
     </Card>

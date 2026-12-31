@@ -5,11 +5,6 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@font-face { font-family: shabnam; src: url("../assets/fonts/shabnam/shabnam-thin.woff2") format("woff2"); font-weight: 100; font-style: normal; font-display: swap; }
-@font-face { font-family: shabnam; src: url("../assets/fonts/shabnam/shabnam-light.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
-@font-face { font-family: shabnam; src: url("../assets/fonts/shabnam/shabnam-regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: shabnam; src: url("../assets/fonts/shabnam/shabnam-medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
-@font-face { font-family: shabnam; src: url("../assets/fonts/shabnam/shabnam-bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 
 @custom-variant child (& > *);
 @custom-variant child-hover (& *:hover);
@@ -64,7 +59,7 @@
   --color-info: #2f80ed;
 
   /* 🔤 Font */
-  --font-shabnam: "shabnam", sans-serif;
+  --font-sans: var(--font-app), sans-serif;
 
   /* 🖼️ Background images */
   --background-image-home-desktop: url("/images/backgrounds/background.webp");
@@ -82,8 +77,7 @@
 }
 
 @theme inline {
-  --font-heading: var(--font-shabnam);
-  --font-sans: var(--font-shabnam);
+  --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -250,4 +244,16 @@
 /* Reserve the scrollbar width so opening a dialog (which locks scroll) never shifts the page. */
 html {
   scrollbar-gutter: stable;
+}
+
+/* Respect the visitor's motion setting: CSS animations and transitions end almost immediately. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
