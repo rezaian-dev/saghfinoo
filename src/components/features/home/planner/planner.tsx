@@ -38,7 +38,7 @@ const CARDS = [
 const Planner = memo(() => (
   <>
     <h3 className="title leading-11.25">سقفینو چطور به خانه‌دار شدن شما کمک می‌کند</h3>
-    <div className="grid gap-6 md:grid-cols-3">
+    <div className="grid gap-6 xl:grid-cols-3">
       {CARDS.map((item) => (
         <PlannerCard key={item.id} {...item} />
       ))}

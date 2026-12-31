@@ -41,7 +41,7 @@ const ROW = "flex w-full items-center gap-3 border-b px-4 py-4 text-gray-11";
 // Fixed box for the session area: wide enough for avatar, name and the login button.
 const SESSION_SLOT = "flex h-10 w-44 shrink-0 items-center justify-end";
 
-// Top bar for every visitor. Desktop and mobile bars share one tree; CSS `md:` decides which one shows.
+// Top bar for every visitor. Desktop and mobile bars share one tree; CSS `xl:` decides which one shows.
 export default function Header({ desktopMenu, mobileMenu }: { desktopMenu: MenuItem[]; mobileMenu: MenuItem[] }) {
   const pathname = usePathname();
   const router = useRouter();
@@ -106,7 +106,7 @@ export default function Header({ desktopMenu, mobileMenu }: { desktopMenu: MenuI
   return (
     <>
       {/* Desktop bar */}
-      <div className="hidden h-28.75 items-center justify-between rounded-2xl bg-white px-9 shadow-md md:flex">
+      <div className="hidden h-24 items-center justify-between rounded-2xl bg-white px-8 shadow-md xl:flex">
         <nav className="flex min-w-0 items-center gap-12">
           <Link href="/" aria-label="صفحه اصلی">
             <Image src="/images/logos/logo.png" alt="سقفینو" width={131} height={63} className="h-auto w-32.75" priority />
@@ -116,7 +116,12 @@ export default function Header({ desktopMenu, mobileMenu }: { desktopMenu: MenuI
               <li key={id}>
                 <Link
                   href={path}
-                  className={cn("text-base text-gray-11 transition-colors hover:text-primary", pathname.includes(path) && "text-primary")}
+                  className={cn(
+                    "relative inline-block py-1 text-base text-gray-11 transition-colors duration-200 hover:text-primary",
+                    // Underline that grows from the start edge on hover and stays on the current section.
+                    "after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-right after:rounded-full after:bg-primary after:transition-transform after:duration-300 after:ease-out",
+                    pathname.includes(path) ? "text-primary after:scale-x-100" : "after:scale-x-0 hover:after:scale-x-100",
+                  )}
                 >
                   {name}
                 </Link>
@@ -134,7 +139,7 @@ export default function Header({ desktopMenu, mobileMenu }: { desktopMenu: MenuI
       </div>
 
       {/* Mobile bar */}
-      <div className="flex h-14.5 items-center justify-between rounded-2xl bg-white px-4 shadow-md md:hidden">
+      <div className="flex h-14.5 items-center justify-between rounded-2xl bg-white px-4 shadow-md xl:hidden">
         <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
           <SheetTrigger asChild>
             <Button variant="ghost" size="icon" aria-label="باز کردن منو">

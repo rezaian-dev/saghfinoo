@@ -49,11 +49,12 @@ export default function News({ articles }: { articles: NewsArticle[] }) {
         </ul>
 
         {/* Arrows sit inside the track below 1400px and outside it on wide screens. */}
-        <button type="button" aria-label="خبر قبلی" onClick={() => scrollPage(-1)} className={`${arrowClass} end-2 min-[1400px]:-end-12`}>
-          <ChevronRight size={20} />
+        {/* RTL: "previous" sits on the right and points right; "next" sits on the left and points left. */}
+        <button type="button" aria-label="خبر قبلی" onClick={() => scrollPage(-1)} className={`${arrowClass} start-2 min-[1400px]:-start-12`}>
+          <ChevronRight size={20} aria-hidden />
         </button>
-        <button type="button" aria-label="خبر بعدی" onClick={() => scrollPage(1)} className={`${arrowClass} start-2 min-[1400px]:-start-12`}>
-          <ChevronLeft size={20} />
+        <button type="button" aria-label="خبر بعدی" onClick={() => scrollPage(1)} className={`${arrowClass} end-2 min-[1400px]:-end-12`}>
+          <ChevronLeft size={20} aria-hidden />
         </button>
       </div>
     </>
