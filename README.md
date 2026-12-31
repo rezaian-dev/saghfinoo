@@ -2,8 +2,6 @@
 
 ![معرفی سقفینو](docs/hero.png)
 
-🔗 **نسخه‌ی زنده (Arena):** https://saghfinoo-flame.vercel.app
-
 وب‌سایت املاک و مستغلات با **Next.js 16 (App Router)**، **React 19**، **MongoDB** و **Better Auth**.
 
 ## قابلیت‌ها
