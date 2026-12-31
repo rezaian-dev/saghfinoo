@@ -8897,19 +8897,19 @@
       "id": 1,
       "text": "تلفن",
       "icon": "Phone",
-      "link": "tel:02141067000"
+      "link": "tel:02112345678"
     },
     {
       "id": 2,
       "text": "اینستاگرام",
       "icon": "FaInstagram",
-      "link": "https://www.instagram.com/"
+      "link": "https://www.instagram.com/saqfino"
     },
     {
       "id": 3,
       "text": "تلگرام",
       "icon": "telegram",
-      "link": "https://telegram.org/"
+      "link": "https://t.me/saqfino"
     }
   ],
   "menu_desktop": [
