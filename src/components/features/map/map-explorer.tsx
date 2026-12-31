@@ -28,18 +28,26 @@ const pinIcon = (L: typeof Leaflet, price: string) =>
     iconSize: [0, 0],
   });
 
-export default function MapExplorer() {
+export type MapExplorerProps = {
+  transactionType?: "buy" | "rent"; // fixed when the map sits on a buy or rent page
+  center?: [number, number]; // city centre; default is Tehran
+  zoom?: number;
+  compact?: boolean; // map only, no result list (the page already lists the results)
+};
+
+export default function MapExplorer({ transactionType, center, zoom, compact = false }: MapExplorerProps = {}) {
   const mapRef = useRef<HTMLDivElement>(null);
   const instance = useRef<Leaflet.Map | null>(null);
   const layer = useRef<Leaflet.LayerGroup | null>(null);
   const leafletRef = useRef<typeof Leaflet | null>(null);
   const [items, setItems] = useState<Pin[]>([]);
   const [status, setStatus] = useState<"idle" | "loading" | "error" | "too-wide">("idle");
-  const [filter, setFilter] = useState<Filter>("");
+  const [filter, setFilter] = useState<Filter>(transactionType ?? "");
   const [night, setNight] = useState(false);
   const [selected, setSelected] = useState<number | null>(null);
   const [version, setVersion] = useState(0); // bumps on every map move; drives the fetch effect
   const [zoomTick, setZoomTick] = useState(0); // bumps on zoom; regroups the pins on screen
+  const initialView = useRef({ center, zoom }); // the map is created once; later prop changes do not rebuild it
 
   // Create the map once, when it is near the viewport.
   useEffect(() => {
@@ -52,7 +60,7 @@ export default function MapExplorer() {
       void import("leaflet").then((L) => {
         if (cancelled || !mapRef.current) return;
         leafletRef.current = L;
-        const map = L.map(mapRef.current, { zoomControl: true }).setView(TEHRAN, 12);
+        const map = L.map(mapRef.current, { zoomControl: true }).setView(initialView.current.center ?? TEHRAN, initialView.current.zoom ?? (initialView.current.center ? 13 : 12));
         L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
           attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
         }).addTo(map);
@@ -162,8 +170,9 @@ export default function MapExplorer() {
   return (
     <section className="flex flex-col gap-4 lg:flex-row">
       <div className={`relative isolate min-w-0 flex-1 overflow-hidden rounded-xl shadow-border ${night ? "map-night" : ""}`}>
-        <div ref={mapRef} role="region" aria-label="نقشه املاک" className="h-150 w-full min-h-96" />
+        <div ref={mapRef} role="region" aria-label="نقشه املاک" className={`w-full min-h-96 ${compact ? "h-112 md:h-130" : "h-150"}`} />
         <div className="absolute start-3 top-3 z-10 flex flex-wrap gap-2">
+          {!transactionType && (
           <div role="group" aria-label="نوع معامله" className="flex rounded-lg bg-white p-1 shadow-border">
             {FILTERS.map((f) => (
               <button key={f.value || "all"} type="button" aria-pressed={filter === f.value}
@@ -171,6 +180,7 @@ export default function MapExplorer() {
                 className={`h-8 rounded-md px-3 text-xs ${filter === f.value ? "bg-primary text-white" : "text-gray-12"}`}>{f.label}</button>
             ))}
           </div>
+          )}
           <button type="button" onClick={() => setNight((n) => !n)} aria-pressed={night}
             className="h-10 rounded-lg bg-white px-3 text-xs text-gray-12 shadow-border">{night ? "حالت روز" : "حالت شب"}</button>
           <button type="button" onClick={locate} className="h-10 rounded-lg bg-white px-3 text-xs text-gray-12 shadow-border">موقعیت من</button>
@@ -183,7 +193,7 @@ export default function MapExplorer() {
         </p>
       </div>
 
-      <aside aria-label="فهرست آگهی‌های محدوده" className="flex flex-col gap-3 lg:h-150 lg:w-96 lg:shrink-0 lg:overflow-y-auto">
+      {!compact && <aside aria-label="فهرست آگهی‌های محدوده" className="flex flex-col gap-3 lg:h-150 lg:w-96 lg:shrink-0 lg:overflow-y-auto">
         {chosen && (
           <div className="rounded-xl border border-primary bg-white p-4 shadow-border">
             <p className="text-xs text-gray-8">{PROPERTY_LABELS[chosen.propertyType] ?? "ملک"} · {chosen.labelCity}</p>
@@ -203,7 +213,7 @@ export default function MapExplorer() {
             </span>
           </button>
         ))}
-      </aside>
+      </aside>}
     </section>
   );
 }

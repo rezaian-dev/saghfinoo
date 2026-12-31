@@ -3,20 +3,22 @@ import ListingFilters from "@/components/features/listing/listing-filters";
 import CityPicker from "@/components/features/listing/city-picker";
 import ListingSort from "@/components/features/listing/listing-sort";
 import Reveal from "@/components/ui/reveal";
-import BuyMap from "@/components/features/buy/buy-map";
+import MapExplorer from "@/components/features/map/map-explorer";
 import BuyOffices from "@/components/features/buy/buy-offices";
 import BuyRelatedLinks from "@/components/features/buy/buy-related-links";
 import ListPagination from "@/components/features/shared/list-pagination";
 import SaveSearchButton from "@/components/features/alerts/save-search-button";
 import { connectDB } from "@/lib/db/mongo";
 import { RealestateCard } from "@/lib/db/models";
-import { findListings } from "@/lib/db/listings";
+import { cityCenter, findListings } from "@/lib/db/listings";
 import { getSiteContent } from "@/lib/db/site-content";
 import { toPersianDigits } from "@/lib/format";
 import { cityPath } from "@/lib/seo/paths";
 import { filtersToQuery, type ListingFilters as Filters } from "@/lib/listing/filters";
 
 const PAGE_SIZE = 20;
+
+const IRAN_CENTER: [number, number] = [32.5, 53.7]; // used when the city has no located listings yet
 
 type Props = {
   basePath: "/buy" | "/rent";
@@ -28,10 +30,11 @@ type Props = {
 
 // Listings page shared by buy and rent. City is in the path; every filter, the sort and the page are in the query string.
 export default async function ListingsView({ basePath, transactionType, heading, city, filters }: Props) {
-  const [{ items, total }, relatedLinks, cities] = await Promise.all([
+  const [{ items, total }, relatedLinks, cities, center] = await Promise.all([
     findListings({ ...filters, city, transactionType }, filters.page, PAGE_SIZE),
     getSiteContent("buy_related_links"),
     getSiteContent("cities"),
+    cityCenter(city),
   ]);
   const cityName = cities.find((c) => c.slug === city)?.name ?? city;
 
@@ -51,7 +54,10 @@ export default async function ListingsView({ basePath, transactionType, heading,
       </div>
 
       {/* Own stacking context: Leaflet panes must not sit above the filter and city dialogs. */}
-      <div className="isolate relative z-0 mt-6 md:mt-14.25"><BuyMap /></div>
+      {/* Map limited to this city and this deal type. Pins are approximate; exact addresses are never shown. */}
+      <div className="isolate relative z-0 mt-6 md:mt-14.25">
+        <MapExplorer compact transactionType={transactionType} center={center ?? IRAN_CENTER} zoom={center ? 13 : 5} />
+      </div>
 
       <section className="mt-8 md:mt-16.5">
         <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">

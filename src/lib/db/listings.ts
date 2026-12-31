@@ -68,3 +68,14 @@ export async function findListings(filter: ListingFilter, page = 1, limit = 20) 
   ]);
   return { items: JSON.parse(JSON.stringify(items)) as ListingItem[], total };
 }
+
+// Map centre for a city: the average position of its listings (server-only, never sent as exact addresses).
+// Returns null when the city has no located listings, so the caller can show a wider view instead.
+export async function cityCenter(city: string): Promise<[number, number] | null> {
+  await connectDB();
+  const [row] = await Listing.aggregate([
+    { $match: { city, lat: { $type: "number" }, lng: { $type: "number" } } },
+    { $group: { _id: null, lat: { $avg: "$lat" }, lng: { $avg: "$lng" } } },
+  ]);
+  return row ? [row.lat, row.lng] : null;
+}
