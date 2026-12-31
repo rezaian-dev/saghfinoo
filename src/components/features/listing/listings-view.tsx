@@ -75,7 +75,7 @@ export default async function ListingsView({ basePath, transactionType, heading,
         <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <h1 className="text-2xl font-bold text-gray-12 md:text-[32px]">{heading} در {cityName}</h1>
-            <p className="mt-1 text-sm text-primary" aria-live="polite">{toPersianDigits(total)} مورد یافت شد</p>
+            <p className="mt-2 inline-flex items-center gap-2 rounded-full bg-gray-2 px-3 py-1 text-xs text-gray-11" aria-live="polite"><span aria-hidden className="size-1.5 rounded-full bg-primary" />{toPersianDigits(total)} مورد یافت شد</p>
           </div>
           <ListingSort value={filters.sort} query={filterQuery} />
         </div>
