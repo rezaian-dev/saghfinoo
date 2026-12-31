@@ -2,6 +2,7 @@
 import Header from "@/components/layout/header/header";
 import { getSiteContent } from "@/lib/db/site-content";
 import Footer from "@/components/layout/footer/footer";
+import MobileNav from "@/components/layout/mobile-nav/mobile-nav";
 import Hero from "@/components/features/home/hero/hero";
 import Reveal from "@/components/ui/reveal";
 import Planner from "@/components/features/home/planner/planner";
@@ -60,6 +61,7 @@ export default async function HomeView() {
 
       {/* 🦶 Footer with copyright */}
       <Footer />
+      <MobileNav />
     </>
   );
 }

@@ -144,7 +144,8 @@ export default function ListingFilters({ transactionType, city, initial }: { tra
           {active && <span className="flex size-5 items-center justify-center rounded-full bg-primary text-[11px] text-white" aria-label="فیلتر فعال است">{toPersianDigits(activeCount || 1)}</span>}
         </Button>
       </DialogTrigger>
-      <DialogContent className="flex h-dvh max-h-dvh flex-col gap-0 overflow-hidden rounded-none border-0 bg-gray-2 p-0 shadow-2xl sm:h-auto sm:max-h-[92vh] sm:max-w-2xl sm:rounded-3xl">
+      <DialogContent className="max-sm:inset-x-0 max-sm:start-0 max-sm:end-0 max-sm:top-auto max-sm:bottom-0 max-sm:h-[88dvh] max-sm:max-h-[88dvh] max-sm:max-w-none max-sm:translate-x-0 max-sm:translate-y-0 max-sm:rtl:translate-x-0 max-sm:rounded-t-3xl max-sm:rounded-b-none flex flex-col gap-0 overflow-hidden border-0 bg-gray-2 p-0 shadow-2xl sm:h-auto sm:max-h-[92vh] sm:max-w-2xl sm:rounded-3xl">
+        <div aria-hidden className="mx-auto mt-2 h-1.5 w-12 shrink-0 rounded-full bg-gray-5 sm:hidden" />
         <div aria-hidden className="h-1 w-full bg-linear-to-l from-primary via-primary/70 to-primary/20" />
         <DialogHeader className="flex-row items-start justify-between gap-4 border-b border-gray-4 bg-white px-6 py-5">
           <div className="space-y-1">
@@ -186,7 +187,7 @@ export default function ListingFilters({ transactionType, city, initial }: { tra
           </Section>
         </div>
 
-        <DialogFooter className="flex-row items-center gap-3 border-t border-gray-4 bg-white px-6 py-4 sm:justify-between">
+        <DialogFooter className="flex-row items-center gap-3 border-t border-gray-4 bg-white px-4 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:justify-between sm:px-6">
           <Button type="button" variant="outline" className="h-11 rounded-xl" onClick={() => apply({ sort: initial.sort, page: 1 })}>
             <RotateCcw className="size-4" aria-hidden /> حذف فیلترها
           </Button>
