@@ -12,6 +12,7 @@ import { imageSrc } from "@/lib/listing/labels";
 import { toPersianDigits } from "@/lib/format";
 import { SITE_NAME } from "@/lib/seo/site";
 import Breadcrumb from "@/components/features/shared/breadcrumb";
+import ContactForm from "@/components/features/contact/contact-form";
 
 // Office profile inside the site: logo, rating, reviews and the active listings in its city.
 export const revalidate = 300;
@@ -132,6 +133,14 @@ export default async function OfficePage({ params }: { params: Params }) {
         ) : (
           <p className="rounded-xl bg-gray-2 p-6 text-center text-gray-8">آگهی فعالی در این شهر ثبت نشده است.</p>
         )}
+      </section>
+
+      <section aria-labelledby="contact-office-heading" className="grid gap-6 lg:grid-cols-[1fr_1.2fr] lg:items-start">
+        <div className="space-y-2">
+          <h2 id="contact-office-heading" className="text-xl font-bold text-gray-12 md:text-2xl">ارتباط با {office.title}</h2>
+          <p className="text-sm leading-7 text-gray-8">سؤال درباره آگهی یا خدمات این دفتر را بپرسید. پیام شما به تیم دفتر منتقل می‌شود و پاسخ به شماره موبایل ثبت‌شده داده می‌شود.</p>
+        </div>
+        <ContactForm office={{ id: office.id, name: office.title }} />
       </section>
     </main>
   );

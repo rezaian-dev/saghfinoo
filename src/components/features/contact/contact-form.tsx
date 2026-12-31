@@ -8,14 +8,15 @@ import { sendContactMessage } from "@/lib/contact/actions";
 import { contactSchema } from "@/lib/contact/schema";
 
 type Values = { name: string; phone: string; message: string };
+type Office = { id: number; name: string };
 const inputClass = "h-11 w-full rounded-lg border border-gray-5 bg-white px-3 text-sm text-gray-12 outline-none focus:border-primary aria-invalid:border-shade-1";
 
 // Contact form with the same rules as the server action.
-export default function ContactForm() {
+export default function ContactForm({ office }: { office?: Office }) {
   const [done, setDone] = useState(false);
   const { register, handleSubmit, reset, setError, formState: { errors, isSubmitting } } = useForm<Values>({ resolver: zodResolver(contactSchema) });
   const onSubmit = handleSubmit(async (values) => {
-    const res = await sendContactMessage(values);
+    const res = await sendContactMessage(office ? { ...values, officeId: office.id, officeName: office.name } : values);
     if (!res.ok) {
       setError("root", { message: res.error });
       return;
@@ -28,7 +29,8 @@ export default function ContactForm() {
   if (done) return <p role="status" className="rounded-xl border border-gray-4 bg-white p-6 text-gray-12">پیام شما ثبت شد. به‌زودی با شما تماس می‌گیریم.</p>;
 
   return (
-    <form onSubmit={onSubmit} noValidate className="grid gap-4 rounded-xl border border-gray-4 bg-white p-5 shadow-border sm:p-6">
+    <form onSubmit={onSubmit} noValidate className="grid gap-4 rounded-2xl border border-gray-4 bg-white p-5 shadow-border sm:p-6">
+      {office && <p className="text-sm text-gray-8">پیام شما مستقیماً برای <span className="font-bold text-gray-12">{office.name}</span> ارسال می‌شود.</p>}
       <label className="grid gap-1.5 text-sm text-gray-12">نام و نام خانوادگی
         <input className={inputClass} aria-invalid={Boolean(errors.name)} {...register("name")} />
         {errors.name && <span className="text-xs text-shade-1">{errors.name.message}</span>}
