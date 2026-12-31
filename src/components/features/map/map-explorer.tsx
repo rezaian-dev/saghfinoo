@@ -10,6 +10,7 @@ import { shortPrice } from "@/lib/listing/price";
 import { PROPERTY_LABELS, imageSrc } from "@/lib/listing/labels";
 import { formatPrice, toPersianDigits } from "@/lib/format";
 import { listingPath } from "@/lib/seo/paths";
+import { notifyError } from "@/lib/toast";
 
 type Pin = {
   id: number; labelCity: string; shortLocation: string; propertyType: string; transactionType?: "buy" | "rent";
@@ -186,10 +187,17 @@ export default function MapExplorer({ transactionType, center, zoom, compact = f
     instance.current?.invalidateSize();
   }, [night]);
 
+  // Centre the map on the visitor. Every failure gets a message, so the button never looks dead.
   const locate = () => {
-    navigator.geolocation?.getCurrentPosition((pos) => {
-      instance.current?.setView([pos.coords.latitude, pos.coords.longitude], 15);
-    });
+    if (!navigator.geolocation) {
+      notifyError("مرورگر شما امکان تعیین موقعیت را ندارد.");
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => instance.current?.setView([pos.coords.latitude, pos.coords.longitude], 15),
+      () => notifyError("دسترسی به موقعیت شما داده نشد. لطفاً اجازه‌ی مکان‌یابی را در مرورگر فعال کنید."),
+      { timeout: 10000 },
+    );
   };
 
   const chosen = items.find((i) => i.id === selected) ?? null;
