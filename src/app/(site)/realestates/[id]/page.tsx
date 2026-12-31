@@ -11,6 +11,7 @@ import ListingCard from "@/components/features/listing/listing-card";
 import { imageSrc } from "@/lib/listing/labels";
 import { toPersianDigits } from "@/lib/format";
 import { SITE_NAME } from "@/lib/seo/site";
+import Breadcrumb from "@/components/features/shared/breadcrumb";
 
 // Office profile inside the site: logo, rating, reviews and the active listings in its city.
 export const revalidate = 300;
@@ -51,11 +52,7 @@ export default async function OfficePage({ params }: { params: Params }) {
 
   return (
     <main className="container flex flex-col gap-10 pb-16 pt-23.25">
-      <nav aria-label="مسیر صفحه" className="flex items-center gap-1 text-sm text-gray-8">
-        <Link href="/realestates" className="hover:text-primary">دفاتر املاک</Link>
-        <ChevronLeft className="size-3.5" aria-hidden />
-        <span className="text-gray-12">{office.title}</span>
-      </nav>
+      <Breadcrumb items={[{ label: "دفاتر املاک", href: "/realestates" }, { label: office.title }]} />
 
       <header className="flex flex-col gap-6 rounded-2xl border border-gray-4 bg-white p-6 shadow-border md:flex-row md:items-center md:p-8">
         <div className="relative size-24 shrink-0 overflow-hidden rounded-xl bg-gray-2">

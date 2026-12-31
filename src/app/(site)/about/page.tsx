@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import Breadcrumb from "@/components/features/shared/breadcrumb";
 
 export const metadata: Metadata = { title: "درباره ما | سقفینو", description: "درباره سقفینو: پلتفرم خرید، فروش و اجاره ملک با آگهی‌های به‌روز، دفاتر املاک و مشاوران معتبر.", alternates: { canonical: "/about" } };
 
@@ -11,6 +12,7 @@ export const revalidate = 300;
 export default function AboutPage() {
   return (
     <main className="container flex max-w-3xl flex-col gap-6 pb-16 pt-23.25">
+      <Breadcrumb items={[{ label: "داستان سقفینو" }]} />
       <h1 className="text-2xl font-bold text-gray-12 md:text-[32px]">درباره سقفینو</h1>
       <div className="relative aspect-21/9 overflow-hidden rounded-2xl bg-gray-2">
         <Image src="/images/generated/lobby-building.jpg" alt="لابی یک ساختمان مسکونی مدرن با کف مرمری و نورپردازی گرم" fill sizes="(min-width: 768px) 768px, 100vw" className="object-cover" />

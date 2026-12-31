@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import ChatThread from "@/components/features/chat/chat-thread";
 import { getConversationFor, readMessages } from "@/lib/chat/queries";
 import { getCurrentUser } from "@/lib/user/session";
+import Breadcrumb from "@/components/features/shared/breadcrumb";
 
 export const metadata: Metadata = { title: "گفتگو | سقفینو", robots: { index: false, follow: false } };
 
@@ -19,11 +19,7 @@ export default async function ConversationPage({ params }: { params: Params }) {
   const initial = await readMessages(id);
   return (
     <main className="container flex max-w-2xl flex-col gap-4 pb-16 pt-23.25">
-      <nav aria-label="مسیر صفحه" className="text-sm text-gray-8">
-        <Link href="/profile/messages" className="hover:text-primary">پیام‌ها</Link>
-        <span aria-hidden className="mx-2">/</span>
-        <span className="text-gray-12">گفتگوی آگهی {conv.listingId}</span>
-      </nav>
+      <Breadcrumb items={[{ label: "حساب کاربری", href: "/profile" }, { label: "پیام‌ها", href: "/profile/messages" }, { label: `گفتگوی آگهی ${conv.listingId}` }]} />
       <ChatThread conversationId={id} me={user.id} initial={initial} />
     </main>
   );

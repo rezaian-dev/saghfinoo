@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SITE_NAME } from "@/lib/seo/site";
+import Breadcrumb from "@/components/features/shared/breadcrumb";
 
 export const metadata: Metadata = {
   title: `قوانین و مقررات | ${SITE_NAME}`,
@@ -18,6 +19,7 @@ const SECTIONS = [
 export default function TermsPage() {
   return (
     <main className="container flex max-w-3xl flex-col gap-8 pb-16 pt-23.25">
+      <Breadcrumb items={[{ label: "قوانین سقفینو" }]} />
       <header className="space-y-2">
         <h1 className="text-2xl font-extrabold text-gray-12 md:text-3xl">قوانین و مقررات سقفینو</h1>
         <p className="text-sm text-gray-8">استفاده از سقفینو به معنی پذیرش این قوانین است.</p>

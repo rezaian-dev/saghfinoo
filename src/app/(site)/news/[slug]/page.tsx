@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import ArticleBody from "@/components/features/news/article-body";
 import JsonLd from "@/components/seo/json-ld";
@@ -10,6 +9,7 @@ import { NEWS_CATEGORIES, PUBLISHED_NEWS } from "@/lib/db/news";
 import { formatPersianDate, toPersianDigits } from "@/lib/format";
 import { absoluteUrl, SITE_NAME } from "@/lib/seo/site";
 import { newsPath, newsSlug, parseIdParam } from "@/lib/seo/paths";
+import Breadcrumb from "@/components/features/shared/breadcrumb";
 
 type Params = Promise<{ slug: string }>;
 type Article = {
@@ -118,10 +118,7 @@ export default async function NewsArticlePage({ params }: { params: Params }) {
     <main className="container pb-16 pt-23.25">
       {structured.map((data, i) => <JsonLd key={i} data={data} />)}
       <article className="mx-auto flex max-w-3xl flex-col gap-6">
-        <nav aria-label="مسیر صفحه" className="flex flex-wrap items-center gap-2 text-sm text-gray-8">
-          <Link href="/news" className="hover:text-primary">اخبار</Link>
-          {category && <><span aria-hidden>/</span><Link href={`/news?category=${article.category}`} className="hover:text-primary">{category}</Link></>}
-        </nav>
+        <Breadcrumb items={[{ label: "اخبار", href: "/news" }, ...(category ? [{ label: category, href: `/news?category=${article.category}` }] : []), { label: article.title }]} />
         <header className="flex flex-col gap-3">
           <h1 className="text-2xl font-bold leading-10 text-gray-12 md:text-[32px]">{article.title}</h1>
           <p className="flex flex-wrap gap-2 text-sm text-gray-8">

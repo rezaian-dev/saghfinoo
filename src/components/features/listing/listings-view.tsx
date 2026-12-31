@@ -16,6 +16,7 @@ import { getSiteContent } from "@/lib/db/site-content";
 import { toPersianDigits } from "@/lib/format";
 import { cityPath } from "@/lib/seo/paths";
 import { filtersToQuery, type ListingFilters as Filters } from "@/lib/listing/filters";
+import Breadcrumb from "@/components/features/shared/breadcrumb";
 
 const PAGE_SIZE = 20;
 
@@ -46,6 +47,7 @@ export default async function ListingsView({ basePath, transactionType, heading,
 
   return (
     <div className="container flex flex-col gap-6 pb-10 pt-6 md:pt-23.25">
+      <Breadcrumb items={[{ label: transactionType === "buy" ? "خرید ملک" : "اجاره ملک", href: basePath }, { label: cityName }]} />
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-wrap gap-2">
           <CityPicker basePath={basePath} cityName={cityName} query={filterQuery} />

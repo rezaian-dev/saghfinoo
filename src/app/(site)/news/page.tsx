@@ -6,6 +6,7 @@ import { NewsArticle } from "@/lib/db/models";
 import { NEWS_CATEGORIES, NEWS_SORT, PUBLISHED_NEWS } from "@/lib/db/news";
 import { newsPath } from "@/lib/seo/paths";
 import { toPersianDigits } from "@/lib/format";
+import Breadcrumb from "@/components/features/shared/breadcrumb";
 
 export const metadata: Metadata = { title: "اخبار بازار مسکن | سقفینو", description: "آخرین اخبار مسکن، ساخت‌وساز و اجاره در سقفینو؛ تحلیل بازار و قیمت‌ها.", alternates: { canonical: "/news" } };
 
@@ -36,6 +37,7 @@ export default async function NewsPage({ searchParams }: { searchParams: SearchP
 
   return (
     <main className="container flex flex-col gap-8 pb-16 pt-23.25">
+      <Breadcrumb items={[{ label: "اخبار روز املاک" }]} />
       <div>
         <h1 className="text-2xl font-bold text-gray-12 md:text-[32px]">اخبار</h1>
         <p className="mt-1 text-sm text-primary">{toPersianDigits(total)} خبر</p>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Phone, Send } from "lucide-react";
 import ContactForm from "@/components/features/contact/contact-form";
 import { getSiteContent } from "@/lib/db/site-content";
+import Breadcrumb from "@/components/features/shared/breadcrumb";
 
 export const metadata: Metadata = { title: "تماس با ما | سقفینو", description: "راه‌های ارتباط با تیم سقفینو برای پرسش درباره آگهی، ثبت دفتر املاک یا مشاوره.", alternates: { canonical: "/contact-us" } };
 
@@ -14,6 +15,7 @@ export default async function ContactPage() {
   const icon = (text: string) => (text.includes("تلفن") ? Phone : Send);
   return (
     <main className="container grid gap-10 pb-16 pt-23.25 lg:grid-cols-[1fr_1.2fr]">
+      <Breadcrumb items={[{ label: "تماس با ما" }]} className="lg:col-span-2" />
       <section className="flex flex-col gap-6">
         <h1 className="text-2xl font-bold text-gray-12 md:text-[32px]">تماس با ما</h1>
         <p className="leading-8 text-gray-8">برای پرسش درباره آگهی، ثبت دفتر یا مشاوره، از راه‌های زیر یا فرم کنار صفحه با تیم سقفینو در ارتباط باشید.</p>

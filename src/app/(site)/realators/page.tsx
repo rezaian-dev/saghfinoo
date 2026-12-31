@@ -7,6 +7,7 @@ import { Agent } from "@/lib/db/models";
 import { imageSrc } from "@/lib/listing/labels";
 import { toPersianDigits } from "@/lib/format";
 import ListPagination from "@/components/features/shared/list-pagination";
+import Breadcrumb from "@/components/features/shared/breadcrumb";
 
 const PAGE_SIZE = 12;
 
@@ -28,6 +29,7 @@ export default async function RealatorsPage({ searchParams }: { searchParams: Pr
   const agents = (await Agent.find({}, { _id: 0, __v: 0 }).sort({ id: 1 }).skip((page - 1) * PAGE_SIZE).limit(PAGE_SIZE).lean()) as unknown as AgentItem[];
   return (
     <main className="container flex flex-col gap-8 pb-16 pt-23.25">
+      <Breadcrumb items={[{ label: "مشاوران املاک" }]} />
       <div>
         <h1 className="text-2xl font-bold text-gray-12 md:text-[32px]">مشاوران املاک</h1>
         <p className="mt-1 text-sm text-primary">{toPersianDigits(total)} مشاور</p>

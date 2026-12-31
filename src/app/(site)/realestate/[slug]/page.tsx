@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import ListingGallery from "@/components/features/listing/listing-gallery";
 import SaveButton from "@/components/features/listing/save-button";
@@ -18,6 +17,7 @@ import { imageSrc, PROPERTY_LABELS, TRANSACTION_LABELS } from "@/lib/listing/lab
 import { formatPrice, toPersianDigits } from "@/lib/format";
 import { absoluteUrl, SITE_NAME } from "@/lib/seo/site";
 import { listingPath, listingSlug, parseIdParam } from "@/lib/seo/paths";
+import Breadcrumb from "@/components/features/shared/breadcrumb";
 
 type Params = Promise<{ slug: string }>;
 type Detail = ListingItem & {
@@ -114,11 +114,7 @@ export default async function ListingDetailPage({ params }: { params: Params }) 
   return (
     <main className="container flex flex-col gap-8 pb-16 pt-23.25">
       {structured.map((data, i) => <JsonLd key={i} data={data} />)}
-      <nav aria-label="مسیر صفحه" className="flex flex-wrap items-center gap-2 text-sm text-gray-8">
-        <Link href={isRent ? "/rent" : "/buy"} className="hover:text-primary">{isRent ? "اجاره" : "خرید"} ملک</Link>
-        <span aria-hidden>/</span>
-        <span className="text-gray-12">آگهی {toPersianDigits(item.id)}</span>
-      </nav>
+      <Breadcrumb items={[{ label: isRent ? "اجاره ملک" : "خرید ملک", href: isRent ? "/rent" : "/buy" }, { label: `آگهی ${toPersianDigits(item.id)}` }]} />
 
       <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
         <div className="min-w-0">

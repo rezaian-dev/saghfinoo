@@ -7,6 +7,7 @@ import { MAX_COMPARE } from "@/lib/compare/limits";
 import { imageSrc, PROPERTY_LABELS } from "@/lib/listing/labels";
 import { formatPrice, toPersianDigits } from "@/lib/format";
 import { listingPath } from "@/lib/seo/paths";
+import Breadcrumb from "@/components/features/shared/breadcrumb";
 
 export const metadata: Metadata = { title: "مقایسه آگهی‌ها | سقفینو", robots: { index: false, follow: false } };
 
@@ -30,6 +31,7 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
   if (rows.length < 2) {
     return (
       <main className="container flex max-w-xl flex-col gap-4 pb-16 pt-23.25">
+      <Breadcrumb items={[{ label: "مقایسه آگهی‌ها" }]} />
         <h1 className="text-2xl font-bold text-gray-12">مقایسه آگهی‌ها</h1>
         <p className="text-sm text-gray-8">برای مقایسه حداقل دو آگهی را انتخاب کنید. از صفحه‌ی نتایج خرید یا اجاره می‌توانید آگهی‌ها را اضافه کنید.</p>
         <Link href="/buy" className="inline-flex h-11 w-fit items-center rounded-lg bg-primary px-6 text-sm text-white">مشاهده آگهی‌های خرید</Link>
@@ -53,6 +55,7 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
 
   return (
     <main className="container flex flex-col gap-6 pb-24 pt-23.25">
+      <Breadcrumb items={[{ label: "مقایسه آگهی‌ها" }]} />
       <h1 className="text-2xl font-bold text-gray-12">مقایسه آگهی‌ها</h1>
       <div className="overflow-x-auto rounded-xl border border-gray-4 bg-white shadow-border">
         <table className="w-full min-w-150 border-collapse text-sm">

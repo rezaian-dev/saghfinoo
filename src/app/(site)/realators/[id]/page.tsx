@@ -11,6 +11,7 @@ import { toPersianDigits } from "@/lib/format";
 import { listingPath } from "@/lib/seo/paths";
 import { SITE_NAME } from "@/lib/seo/site";
 import { getSiteContent } from "@/lib/db/site-content";
+import Breadcrumb from "@/components/features/shared/breadcrumb";
 
 export const revalidate = 300;
 
@@ -61,15 +62,7 @@ export default async function AdvisorPage({ params }: { params: Params }) {
 
   return (
     <main className="container flex flex-col gap-10 pb-16 pt-23.25">
-      <nav aria-label="مسیر" className="text-sm text-gray-8">
-        <ol className="flex flex-wrap items-center gap-2">
-          <li><Link href="/" className="hover:text-primary">خانه</Link></li>
-          <li aria-hidden>/</li>
-          <li><Link href="/realators" className="hover:text-primary">مشاوران املاک</Link></li>
-          <li aria-hidden>/</li>
-          <li className="text-gray-12" aria-current="page">{agent.name}</li>
-        </ol>
-      </nav>
+      <Breadcrumb items={[{ label: "مشاوران املاک", href: "/realators" }, { label: agent.name }]} />
 
       <section className="grid gap-8 rounded-2xl border border-gray-4 bg-white p-6 shadow-border md:grid-cols-[260px_1fr] md:p-10">
         <div className="relative mx-auto aspect-square w-full max-w-65 overflow-hidden rounded-2xl bg-gray-2">
