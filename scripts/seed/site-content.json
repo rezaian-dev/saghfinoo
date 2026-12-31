@@ -9168,11 +9168,6 @@
       "title": "اطلاعات",
       "items": [
         {
-          "id": 1,
-          "content": "دانلود اپلیکیشن سقفینو",
-          "link": "https://cafebazaar.ir/"
-        },
-        {
           "id": 2,
           "content": "تماس با ما",
           "link": "/contact-us"
@@ -9307,11 +9302,6 @@
       "id": 3,
       "title": "اطلاعات",
       "items": [
-        {
-          "id": 1,
-          "content": "دانلود اپلیکیشن سقفینو",
-          "link": "https://cafebazaar.ir/"
-        },
         {
           "id": 2,
           "content": "تماس با ما",
