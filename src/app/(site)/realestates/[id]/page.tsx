@@ -55,6 +55,12 @@ export default async function OfficePage({ params }: { params: Params }) {
     <main className="container flex flex-col gap-10 pb-16 pt-23.25">
       <Breadcrumb items={[{ label: "دفاتر املاک", href: "/realestates" }, { label: office.title }]} />
 
+      <div className="relative -mt-2 h-56 overflow-hidden rounded-2xl bg-gray-2 md:h-72">
+        <Image src="/images/generated/office-cover.jpg" alt="" fill priority sizes="(min-width: 1280px) 1200px, 100vw" className="object-cover" />
+        <div aria-hidden className="absolute inset-0 bg-linear-to-t from-black/60 via-black/10 to-transparent" />
+        <p className="absolute bottom-5 end-6 rounded-full bg-white/90 px-4 py-1.5 text-sm font-bold text-gray-12 shadow-md backdrop-blur">{cityName}</p>
+      </div>
+
       <header className="flex flex-col gap-6 rounded-2xl border border-gray-4 bg-white p-6 shadow-border md:flex-row md:items-center md:p-8">
         <div className="relative size-24 shrink-0 overflow-hidden rounded-xl bg-gray-2">
           <Image src={imageSrc(office.image)} alt={office.alt || office.title} fill sizes="96px" className="object-contain p-2" />
