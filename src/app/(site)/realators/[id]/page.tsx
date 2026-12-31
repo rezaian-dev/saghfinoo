@@ -81,7 +81,7 @@ export default async function AdvisorPage({ params }: { params: Params }) {
             <p className="mt-2 flex items-center gap-2 text-gray-8"><Building2 className="size-4" aria-hidden />{agent.agency}</p>
             <p className="mt-1 flex items-center gap-2 text-gray-8"><MapPin className="size-4" aria-hidden />{cityName}</p>
           </div>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-3 gap-2 sm:gap-3">
             <div className="rounded-xl bg-gray-2 p-4">
               <p className="flex items-center gap-1 text-sm text-gray-8"><Star className="size-4 text-primary" aria-hidden />امتیاز</p>
               <p className="mt-1 font-bold text-gray-12">{rating}</p>
