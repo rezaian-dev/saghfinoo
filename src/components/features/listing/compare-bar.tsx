@@ -10,7 +10,7 @@ export default function CompareBar() {
   const ids = useCompareIds();
   if (ids.length === 0) return null;
   return (
-    <section aria-label="مقایسه آگهی‌ها" className="fixed inset-x-0 bottom-0 z-40 border-t bg-white/95 backdrop-blur">
+    <section aria-label="مقایسه آگهی‌ها" className="fixed inset-x-0 bottom-[calc(4.0625rem+env(safe-area-inset-bottom))] z-40 border-t bg-white/95 backdrop-blur md:bottom-0">
       <div className="container flex items-center justify-between gap-3 py-3">
         <p className="text-sm text-gray-12">{toPersianDigits(ids.length)} آگهی برای مقایسه</p>
         <div className="flex items-center gap-2">

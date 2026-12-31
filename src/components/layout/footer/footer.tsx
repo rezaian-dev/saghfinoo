@@ -71,7 +71,7 @@ export default async function Footer() {
   const mobileFooterSections = withIcons(mobileSections);
 
   return (
-    <div className="bg-gray-2">
+    <div className="bg-gray-2 pb-16 md:pb-0">
     <footer className="mx-auto w-full max-w-306 px-4 pb-10 pt-12 md:px-8 xl:px-0">
       <h3 className="mb-10 text-center text-2xl font-bold text-gray-12 md:text-[32px]">
         سقفینو؛ سقفی ایده‌آل برای زندگی
