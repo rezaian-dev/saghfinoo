@@ -18,6 +18,7 @@ import { formatPrice, toPersianDigits } from "@/lib/format";
 import { absoluteUrl, SITE_NAME } from "@/lib/seo/site";
 import { listingPath, listingSlug, parseIdParam } from "@/lib/seo/paths";
 import Breadcrumb from "@/components/features/shared/breadcrumb";
+import { Bath, BedDouble, CalendarDays, CarFront, FileText, Hash, Hourglass, Layers, MoveVertical, Ruler, ShowerHead, Warehouse, Wallet, type LucideIcon } from "lucide-react";
 
 type Params = Promise<{ slug: string }>;
 type Detail = ListingItem & {
@@ -73,20 +74,33 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 const display = (value: string | number | boolean) => (typeof value === "boolean" ? (value ? "دارد" : "ندارد") : typeof value === "number" ? toPersianDigits(value) : value);
 
-const fact = (label: string, value: string | number | boolean | undefined) =>
+// Spec icon tile: one relevant lucide icon per property attribute.
+const IconTile = ({ icon: Icon }: { icon: LucideIcon }) => (
+  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-tint-1 text-primary ring-1 ring-primary/10">
+    <Icon className="size-4.5" aria-hidden />
+  </span>
+);
+
+const fact = (label: string, value: string | number | boolean | undefined, icon: LucideIcon) =>
   value === undefined || value === "" ? null : (
-    <div key={label} className="flex items-center justify-between gap-3 py-3.5 text-sm">
-      <dt className="text-gray-8">{label}</dt>
-      <dd className="text-end font-medium text-gray-12">{display(value)}</dd>
+    <div key={label} className="flex items-center justify-between gap-3 py-3">
+      <dt className="flex items-center gap-3 text-sm text-gray-8">
+        <IconTile icon={icon} />
+        {label}
+      </dt>
+      <dd className="text-end text-sm font-bold text-gray-12">{display(value)}</dd>
     </div>
   );
 
 // Key facts shown as tiles above the details: only the ones the listing has.
-const keyFact = (label: string, value: string | number | undefined) =>
+const keyFact = (label: string, value: string | number | undefined, icon: LucideIcon) =>
   value === undefined ? null : (
-    <div key={label} className="flex flex-col gap-1 rounded-xl border border-gray-4 bg-white p-3.5">
-      <dt className="text-xs text-gray-8">{label}</dt>
-      <dd className="text-base font-bold text-gray-12">{display(value)}</dd>
+    <div key={label} className="group flex items-center gap-3 rounded-2xl border border-gray-4 bg-white p-3.5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md">
+      <IconTile icon={icon} />
+      <div className="min-w-0">
+        <dt className="text-xs text-gray-8">{label}</dt>
+        <dd className="truncate text-base font-bold text-gray-12">{display(value)}</dd>
+      </div>
     </div>
   );
 
@@ -155,10 +169,10 @@ export default async function ListingDetailPage({ params }: { params: Params }) 
       <ListingGallery images={item.images.map((img) => ({ id: img.id, src: imageSrc(img.img), alt: img.alt || title }))} />
 
       <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="خلاصه مشخصات">
-        {keyFact("متراژ", item.size ? `${toPersianDigits(item.size)} متر` : undefined)}
-        {keyFact("اتاق خواب", item.bedrooms)}
-        {keyFact("سرویس بهداشتی", item.bathrooms)}
-        {keyFact("طبقه", item.floor !== undefined && item.totalFloors !== undefined ? `${toPersianDigits(item.floor)} از ${toPersianDigits(item.totalFloors)}` : undefined)}
+        {keyFact("متراژ", item.size ? `${toPersianDigits(item.size)} متر` : undefined, Ruler)}
+        {keyFact("اتاق خواب", item.bedrooms, BedDouble)}
+        {keyFact("سرویس بهداشتی", item.bathrooms, ShowerHead)}
+        {keyFact("طبقه", item.floor !== undefined && item.totalFloors !== undefined ? `${toPersianDigits(item.floor)} از ${toPersianDigits(item.totalFloors)}` : undefined, Layers)}
       </dl>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_340px] lg:items-start lg:gap-8">
@@ -166,18 +180,18 @@ export default async function ListingDetailPage({ params }: { params: Params }) 
           <section aria-labelledby="details-title" className="rounded-2xl border border-gray-4 bg-white px-5 shadow-border md:px-6">
             <h2 id="details-title" className="pt-5 text-lg font-bold text-gray-12">مشخصات کامل</h2>
             <dl className="grid divide-y divide-gray-4 md:grid-cols-2 md:gap-x-10 md:divide-y-0 [&>div]:md:border-b [&>div]:md:border-gray-4">
-              {fact("متراژ", `${toPersianDigits(item.size)} متر`)}
-              {fact("اتاق خواب", item.bedrooms)}
-              {fact("سرویس بهداشتی", item.bathrooms)}
-              {fact("طبقه", item.floor !== undefined && item.totalFloors !== undefined ? `${toPersianDigits(item.floor)} از ${toPersianDigits(item.totalFloors)}` : undefined)}
-              {fact("پارکینگ", item.parking)}
-              {fact("انباری", item.storage)}
-              {fact("آسانسور", item.elevator === undefined ? undefined : Boolean(item.elevator))}
-              {fact("سن بنا (سال)", item.ageBuilding)}
-              {fact("رهن (ودیعه)", item.mortgage ? formatPrice(item.mortgage) : undefined)}
-              {fact("نوع سند", item.documentTypeLabel)}
-              {fact("تاریخ ثبت", item.releaseTime)}
-              {fact("کد آگهی", item.propertyCode)}
+              {fact("متراژ", `${toPersianDigits(item.size)} متر`, Ruler)}
+              {fact("اتاق خواب", item.bedrooms, BedDouble)}
+              {fact("سرویس بهداشتی", item.bathrooms, Bath)}
+              {fact("طبقه", item.floor !== undefined && item.totalFloors !== undefined ? `${toPersianDigits(item.floor)} از ${toPersianDigits(item.totalFloors)}` : undefined, Layers)}
+              {fact("پارکینگ", item.parking, CarFront)}
+              {fact("انباری", item.storage, Warehouse)}
+              {fact("آسانسور", item.elevator === undefined ? undefined : Boolean(item.elevator), MoveVertical)}
+              {fact("سن بنا (سال)", item.ageBuilding, Hourglass)}
+              {fact("رهن (ودیعه)", item.mortgage ? formatPrice(item.mortgage) : undefined, Wallet)}
+              {fact("نوع سند", item.documentTypeLabel, FileText)}
+              {fact("تاریخ ثبت", item.releaseTime, CalendarDays)}
+              {fact("کد آگهی", item.propertyCode, Hash)}
             </dl>
             <div className="pb-5" />
           </section>

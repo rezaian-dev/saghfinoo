@@ -125,7 +125,7 @@ export default async function OfficePage({ params }: { params: Params }) {
           </Link>
         </div>
         {items.length > 0 ? (
-          <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
             {items.map((item) => (
               <ListingCard key={item.id} item={item} />
             ))}

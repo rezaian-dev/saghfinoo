@@ -65,8 +65,10 @@ function Chips<T extends string | number>({ label, value, options, onChange }: {
               aria-checked={active}
               onClick={() => onChange(o.value)}
               className={cn(
-                "inline-flex h-9 min-w-12 items-center justify-center gap-1 rounded-full border px-3.5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-primary",
-                active ? "border-primary bg-primary text-white shadow-sm" : "border-gray-4 bg-white text-gray-12 hover:border-gray-6 hover:bg-gray-2",
+                "inline-flex h-9 min-w-12 items-center justify-center gap-1 rounded-full border px-3.5 text-sm font-medium whitespace-nowrap transition-all duration-200 ease-out focus-visible:outline-2 focus-visible:outline-primary active:scale-95",
+                active
+                  ? "border-primary bg-linear-to-b from-primary to-primary/85 text-white shadow-md shadow-primary/25"
+                  : "border-gray-4 bg-white text-gray-12 hover:-translate-y-px hover:border-primary/40 hover:text-primary hover:shadow-sm",
               )}
             >
               {active && o.value !== undefined && <Check className="size-3.5" aria-hidden />}
