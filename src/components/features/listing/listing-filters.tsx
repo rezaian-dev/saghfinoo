@@ -134,7 +134,7 @@ export default function ListingFilters({ transactionType, city, initial }: { tra
   const footerLabel = count === null ? "در حال محاسبه…" : count === 0 ? "نتیجه‌ای نیست" : `نمایش ${toPersianDigits(count)} آگهی`;
 
   return (
-    <Dialog open={open} onOpenChange={(v) => { setOpen(v); if (v) { setDraft(initial); setCount(null); } }}>
+    <Dialog open={open} modal={false} onOpenChange={(v) => { setOpen(v); if (v) { setDraft(initial); setCount(null); } }}>
       <DialogTrigger asChild>
         <Button variant="outline" className="h-11 gap-2 rounded-xl border-gray-5 bg-white px-4 text-sm font-bold shadow-sm">
           <SlidersHorizontal className="size-4" aria-hidden />
