@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Bookmark } from "lucide-react";
+import { Bookmark, ImageOff } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { imageSrc, PROPERTY_LABELS } from "@/lib/listing/labels";
 import { formatPrice, toPersianDigits } from "@/lib/format";
@@ -17,7 +17,14 @@ export default function ListingCard({ item }: { item: ListingItem }) {
     <Card className="h-full gap-0 overflow-hidden rounded-xl border-gray-4 py-0 shadow-border">
       <Link href={listingPath(item)} className="flex flex-1 flex-col">
         <div className="relative h-45 w-full bg-gray-2">
-          {cover && <Image src={imageSrc(cover.img)} alt={cover.alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />}
+          {cover ? (
+            <Image src={imageSrc(cover.img)} alt={cover.alt} fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
+          ) : (
+            <div className="flex h-full items-center justify-center gap-2 text-sm text-gray-11" aria-label="بدون تصویر">
+              <ImageOff className="size-5" aria-hidden />
+              بدون تصویر
+            </div>
+          )}
           {item.releaseTime && (
             <span className="absolute start-3 top-3 rounded-md bg-gray-11/70 px-2 py-1 text-xs text-white">{item.releaseTime}</span>
           )}
