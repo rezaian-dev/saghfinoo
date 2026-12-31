@@ -4,7 +4,7 @@ import JsonLd from "@/components/seo/json-ld";
 import { absoluteUrl, SITE_NAME } from "@/lib/seo/site";
 
 export const metadata: Metadata = {
-  title: "خرید، فروش و اجاره ملک در ایران",
+  title: { absolute: "سقفینو | خرید، فروش و اجاره ملک در ایران" },
   description: "سقفینو؛ جست‌وجوی آگهی خرید، فروش و اجاره آپارتمان، ویلا، دفتر و مغازه در شهرهای ایران، به همراه دفاتر املاک، مشاوران و آخرین اخبار بازار مسکن.",
   alternates: { canonical: "/" },
 };

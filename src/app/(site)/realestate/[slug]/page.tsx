@@ -71,11 +71,22 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   };
 }
 
+const display = (value: string | number | boolean) => (typeof value === "boolean" ? (value ? "دارد" : "ندارد") : typeof value === "number" ? toPersianDigits(value) : value);
+
 const fact = (label: string, value: string | number | boolean | undefined) =>
   value === undefined || value === "" ? null : (
-    <div key={label} className="flex items-center justify-between gap-3 border-b border-gray-4 py-3 text-sm">
+    <div key={label} className="flex items-center justify-between gap-3 py-3.5 text-sm">
       <dt className="text-gray-8">{label}</dt>
-      <dd className="font-medium text-gray-12">{typeof value === "boolean" ? (value ? "دارد" : "ندارد") : typeof value === "number" ? toPersianDigits(value) : value}</dd>
+      <dd className="text-end font-medium text-gray-12">{display(value)}</dd>
+    </div>
+  );
+
+// Key facts shown as tiles above the details: only the ones the listing has.
+const keyFact = (label: string, value: string | number | undefined) =>
+  value === undefined ? null : (
+    <div key={label} className="flex flex-col gap-1 rounded-xl border border-gray-4 bg-white p-3.5">
+      <dt className="text-xs text-gray-8">{label}</dt>
+      <dd className="text-base font-bold text-gray-12">{display(value)}</dd>
     </div>
   );
 
@@ -112,70 +123,95 @@ export default async function ListingDetailPage({ params }: { params: Params }) 
   ];
 
   return (
-    <main className="container flex flex-col gap-8 pb-16 pt-23.25">
+    <main className="container flex flex-col gap-6 pb-16 pt-23.25 md:gap-8">
       {structured.map((data, i) => <JsonLd key={i} data={data} />)}
       <Breadcrumb items={[{ label: isRent ? "اجاره ملک" : "خرید ملک", href: isRent ? "/rent" : "/buy" }, { label: `آگهی ${toPersianDigits(item.id)}` }]} />
 
-      <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-        <div className="min-w-0">
-          <h1 className="text-2xl font-bold text-gray-12 md:text-[32px]">{title}</h1>
-          <p className="mt-1 text-sm text-gray-8">{item.address ?? item.shortLocation}</p>
+      <header className="flex flex-col gap-5 rounded-2xl border border-gray-4 bg-white p-5 shadow-border md:flex-row md:items-start md:justify-between md:p-7">
+        <div className="min-w-0 space-y-2">
+          <p className="text-xs font-bold text-primary">{isRent ? "اجاره" : "فروش"} · آگهی {toPersianDigits(item.id)}</p>
+          <h1 className="text-2xl font-extrabold leading-snug text-gray-12 md:text-[30px]">{title}</h1>
+          <p className="flex items-center gap-1.5 text-sm text-gray-8">
+            <span aria-hidden className="size-1.5 rounded-full bg-gray-6" />
+            {item.address ?? item.shortLocation}
+          </p>
         </div>
-        <div className="flex flex-col items-start gap-3 md:items-end">
-          {price !== undefined && <p className="text-xl font-bold text-primary">{formatPrice(price)}{isRent ? " ماهانه" : ""}</p>}
-          <div className="flex flex-wrap gap-2">
-            <SaveButton listingId={item.id} />
-            <CompareToggle listingId={item.id} />
+        <div className="flex flex-col gap-4 md:items-end">
+          {price !== undefined && (
+            <p className="rounded-xl bg-primary/5 px-4 py-2.5 text-xl font-extrabold text-primary md:text-2xl">
+              {formatPrice(price)}{isRent ? " ماهانه" : ""}
+            </p>
+          )}
+          <div className="flex flex-col gap-3">
+            <div className="grid grid-cols-2 gap-2 md:flex md:justify-end">
+              <SaveButton listingId={item.id} className="h-11 w-full justify-center rounded-xl" />
+              <CompareToggle listingId={item.id} className="h-11 w-full justify-center rounded-xl" />
+            </div>
+            <ShareListing title={title} path={listingPath(item)} />
           </div>
-          <ShareListing title={title} path={listingPath(item)} />
         </div>
-      </div>
+      </header>
 
       <ListingGallery images={item.images.map((img) => ({ id: img.id, src: imageSrc(img.img), alt: img.alt || title }))} />
 
-      <div className="grid gap-4 md:grid-cols-2">
-        <ListingCalculator transactionType={isRent ? "rent" : "buy"} price={item.price} rent={item.rent} />
-        {insight && <PriceInsightNote insight={insight} />}
-      </div>
+      <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="خلاصه مشخصات">
+        {keyFact("متراژ", item.size ? `${toPersianDigits(item.size)} متر` : undefined)}
+        {keyFact("اتاق خواب", item.bedrooms)}
+        {keyFact("سرویس بهداشتی", item.bathrooms)}
+        {keyFact("طبقه", item.floor !== undefined && item.totalFloors !== undefined ? `${toPersianDigits(item.floor)} از ${toPersianDigits(item.totalFloors)}` : undefined)}
+      </dl>
 
-      <div className="grid gap-8 lg:grid-cols-[1fr_320px]">
-        <dl className="rounded-xl border border-gray-4 bg-white px-5 shadow-border">
-          {fact("متراژ", `${toPersianDigits(item.size)} متر`)}
-          {fact("اتاق خواب", item.bedrooms)}
-          {fact("سرویس بهداشتی", item.bathrooms)}
-          {fact("طبقه", item.floor !== undefined && item.totalFloors !== undefined ? `${toPersianDigits(item.floor)} از ${toPersianDigits(item.totalFloors)}` : undefined)}
-          {fact("پارکینگ", item.parking)}
-          {fact("انباری", item.storage)}
-          {fact("آسانسور", item.elevator === undefined ? undefined : Boolean(item.elevator))}
-          {fact("سن بنا (سال)", item.ageBuilding)}
-          {fact("رهن (ودیعه)", item.mortgage ? formatPrice(item.mortgage) : undefined)}
-          {fact("نوع سند", item.documentTypeLabel)}
-          {fact("تاریخ ثبت", item.releaseTime)}
-          {fact("کد آگهی", item.propertyCode)}
-        </dl>
+      <div className="grid gap-6 lg:grid-cols-[1fr_340px] lg:items-start lg:gap-8">
+        <div className="flex flex-col gap-6">
+          <section aria-labelledby="details-title" className="rounded-2xl border border-gray-4 bg-white px-5 shadow-border md:px-6">
+            <h2 id="details-title" className="pt-5 text-lg font-bold text-gray-12">مشخصات کامل</h2>
+            <dl className="grid divide-y divide-gray-4 md:grid-cols-2 md:gap-x-10 md:divide-y-0 [&>div]:md:border-b [&>div]:md:border-gray-4">
+              {fact("متراژ", `${toPersianDigits(item.size)} متر`)}
+              {fact("اتاق خواب", item.bedrooms)}
+              {fact("سرویس بهداشتی", item.bathrooms)}
+              {fact("طبقه", item.floor !== undefined && item.totalFloors !== undefined ? `${toPersianDigits(item.floor)} از ${toPersianDigits(item.totalFloors)}` : undefined)}
+              {fact("پارکینگ", item.parking)}
+              {fact("انباری", item.storage)}
+              {fact("آسانسور", item.elevator === undefined ? undefined : Boolean(item.elevator))}
+              {fact("سن بنا (سال)", item.ageBuilding)}
+              {fact("رهن (ودیعه)", item.mortgage ? formatPrice(item.mortgage) : undefined)}
+              {fact("نوع سند", item.documentTypeLabel)}
+              {fact("تاریخ ثبت", item.releaseTime)}
+              {fact("کد آگهی", item.propertyCode)}
+            </dl>
+            <div className="pb-5" />
+          </section>
 
-        {item.advisor && (
-          <aside className="flex h-fit flex-col gap-3 self-start rounded-xl border border-gray-4 bg-white p-5 shadow-border">
-            <h2 className="text-lg font-bold text-gray-12">مشاور</h2>
-            <p className="text-sm text-gray-12">{item.advisor.name}</p>
-            {item.advisor.office && <p className="text-sm text-gray-8">{item.advisor.office}</p>}
-            {item.advisor.mobileNumber && (
-              <a href={`tel:${item.advisor.mobileNumber}`} className="inline-flex h-11 items-center justify-center rounded-lg bg-primary text-sm font-medium text-white">
-                تماس با مشاور
-              </a>
-            )}
-          </aside>
-        )}
+          <div className="grid gap-4 md:grid-cols-2">
+            <ListingCalculator transactionType={isRent ? "rent" : "buy"} price={item.price} rent={item.rent} />
+            {insight && <PriceInsightNote insight={insight} />}
+          </div>
+        </div>
 
-        {item.ownerId && (
-          <aside className="flex h-fit flex-col gap-3 self-start rounded-xl border border-gray-4 bg-white p-5 shadow-border">
-            <h2 className="text-lg font-bold text-gray-12">مالک آگهی</h2>
-            <p className="text-sm text-gray-8">پیام شما فقط برای مالک این آگهی ارسال می‌شود.</p>
-            <StartChatButton listingId={item.id} />
-          </aside>
-        )}
+        <aside className="flex flex-col gap-4 lg:sticky lg:top-28">
+          {item.advisor && (
+            <section aria-labelledby="advisor-title" className="flex flex-col gap-3 rounded-2xl border border-gray-4 bg-white p-5 shadow-border">
+              <h2 id="advisor-title" className="text-xs font-bold text-gray-8">مشاور این آگهی</h2>
+              <p className="text-base font-bold text-gray-12">{item.advisor.name}</p>
+              {item.advisor.office && <p className="text-sm text-gray-8">{item.advisor.office}</p>}
+              {item.advisor.mobileNumber && (
+                <a href={`tel:${item.advisor.mobileNumber}`} className="inline-flex h-11 items-center justify-center rounded-xl bg-primary text-sm font-bold text-white transition-colors hover:bg-primary/90">
+                  تماس با مشاور
+                </a>
+              )}
+            </section>
+          )}
 
-        {item.ownerId && <VisitRequestPanel listingId={item.id} />}
+          {item.ownerId && (
+            <section aria-labelledby="owner-title" className="flex flex-col gap-3 rounded-2xl border border-gray-4 bg-white p-5 shadow-border">
+              <h2 id="owner-title" className="text-base font-bold text-gray-12">مالک آگهی</h2>
+              <p className="text-sm text-gray-8">پیام شما فقط برای مالک این آگهی ارسال می‌شود.</p>
+              <StartChatButton listingId={item.id} />
+            </section>
+          )}
+
+          {item.ownerId && <VisitRequestPanel listingId={item.id} />}
+        </aside>
       </div>
     </main>
   );
