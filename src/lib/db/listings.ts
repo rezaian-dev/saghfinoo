@@ -17,6 +17,8 @@ export type ListingItem = {
   shortLocation: string;
   propertyType: string;
   size: number;
+  bedrooms?: number;
+  bathrooms?: number;
   price?: number;
   rent?: number;
   transactionType?: "buy" | "rent";
