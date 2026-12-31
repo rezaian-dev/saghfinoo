@@ -9015,17 +9015,17 @@
         {
           "id": 1,
           "content": "بازار املاک و مستغلات تهران",
-          "link": "/buy?city=tehran"
+          "link": "/buy/tehran"
         },
         {
           "id": 2,
           "content": "بازار املاک و مستغلات اصفهان",
-          "link": "/buy?city=isfahan"
+          "link": "/buy/isfahan"
         },
         {
           "id": 3,
           "content": "بازار املاک و مستغلات شمال",
-          "link": "/buy?city=shomal"
+          "link": "/buy/shomal"
         }
       ]
     },
@@ -9340,32 +9340,32 @@
     {
       "id": 1,
       "label": "املاک در نارمک",
-      "path": "/buy?city=tehran"
+      "path": "/buy/tehran"
     },
     {
       "id": 2,
       "label": "املاک در پونک",
-      "path": "/buy?city=tehran"
+      "path": "/buy/tehran"
     },
     {
       "id": 3,
       "label": "املاک در ولنجک",
-      "path": "/buy?city=tehran"
+      "path": "/buy/tehran"
     },
     {
       "id": 4,
       "label": "املاک در فرمانیه",
-      "path": "/buy?city=tehran"
+      "path": "/buy/tehran"
     },
     {
       "id": 5,
       "label": "املاک در نیاوران",
-      "path": "/buy?city=tehran"
+      "path": "/buy/tehran"
     },
     {
       "id": 6,
       "label": "املاک در امانیه",
-      "path": "/buy?city=tehran"
+      "path": "/buy/tehran"
     }
   ]
 }

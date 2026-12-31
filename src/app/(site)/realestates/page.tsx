@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Star, BadgeCheck } from "lucide-react";
 import { connectDB } from "@/lib/db/mongo";
 import { RealestateCard } from "@/lib/db/models";
+import { getSiteContent } from "@/lib/db/site-content";
 import { imageSrc } from "@/lib/listing/labels";
 import { toPersianDigits } from "@/lib/format";
 
@@ -15,13 +16,17 @@ type Office = { id: number; title: string; location: string; popularity: string;
 // ISR: content pages are regenerated at most every 5 minutes, and immediately after admin edits (on-demand).
 export const revalidate = 300;
 
-export default async function RealestatesPage() {
+// Optional ?city=<slug> narrows the list (footer and city links use it).
+export default async function RealestatesPage({ searchParams }: { searchParams: Promise<{ city?: string }> }) {
+  const { city } = await searchParams;
   await connectDB();
-  const offices = (await RealestateCard.find({}, { _id: 0, __v: 0 }).sort({ id: 1 }).lean()) as unknown as Office[];
+  const cities = await getSiteContent("cities");
+  const cityName = city ? cities.find((c) => c.slug === city)?.name : undefined;
+  const offices = (await RealestateCard.find(city ? { city } : {}, { _id: 0, __v: 0 }).sort({ id: 1 }).lean()) as unknown as Office[];
   return (
     <main className="container flex flex-col gap-8 pb-16 pt-23.25">
       <div>
-        <h1 className="text-2xl font-bold text-gray-12 md:text-[32px]">دفاتر املاک</h1>
+        <h1 className="text-2xl font-bold text-gray-12 md:text-[32px]">{cityName ? `دفاتر املاک ${cityName}` : "دفاتر املاک"}</h1>
         <p className="mt-1 text-sm text-primary">{toPersianDigits(offices.length)} دفتر</p>
       </div>
       {offices.length > 0 ? (
