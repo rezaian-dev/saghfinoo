@@ -10,6 +10,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "seed": "node --env-file=.env.local --import tsx scripts/seed/seed.ts",
+    "seed:users": "node --env-file=.env.local --import tsx scripts/seed/demo-users.ts",
     "test:unit": "node --env-file=.env.local --import tsx --test tests/unit/*.test.ts",
     "test:api": "node --env-file=.env.local --import tsx --test tests/api/*.test.ts",
     "admin:promote": "node --env-file=.env.local --import tsx scripts/admin/promote-admin.ts",

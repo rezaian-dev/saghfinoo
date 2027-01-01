@@ -70,6 +70,8 @@
 | `npm run typecheck` | بررسی تایپ‌ها با TypeScript |
 | `npm run seed` | ورود داده‌های نمونه و محتوای سایت (تکرارپذیر) |
 | `npm run seed -- --remove` | حذف فقط داده‌های نمونه (`isSample: true`) |
+| `npm run seed:users` | ۳۰۰ کاربر نمونه بدون رمز عبور (فقط برای نمایش در پنل مدیریت؛ امکان ورود ندارند) |
+| `npm run seed:users -- --remove` | حذف کاربران نمونه |
 | `npm run admin:promote -- 0912...` | دادن نقش ادمین به یک حساب موجود |
 | `npm run test:unit` | تست‌های واحد (`tests/unit`) |
 | `npm run test:api` | تست HTTP؛ اپ باید در `BASE_URL` (پیش‌فرض `http://localhost:3000`) اجرا باشد |
