@@ -1,7 +1,7 @@
 // SEO contract: canonical URLs and redirects, one h1 per page, metadata, structured data, robots and sitemap.
 import { test, expect } from "@playwright/test";
 
-const PUBLIC_ROUTES = ["/", "/buy", "/buy/tehran", "/rent", "/rent/tehran", "/news", "/news/8-rental-inflation-small-cities", "/realestates", "/realators", "/about", "/contact-us"];
+const PUBLIC_ROUTES = ["/", "/buy", "/buy/tehran", "/rent", "/rent/tehran", "/news", "/news/8-rental-inflation-small-cities", "/offices", "/agents", "/about", "/contact-us"];
 
 test("old numeric and query URLs permanently redirect to canonical URLs", async ({ request, baseURL }) => {
   const news = await request.get(`${baseURL}/news/8`, { maxRedirects: 0 });
@@ -19,16 +19,16 @@ test("old numeric and query URLs permanently redirect to canonical URLs", async 
 test("unknown content returns 404 instead of a soft page", async ({ request, baseURL }) => {
   expect((await request.get(`${baseURL}/news/999999`)).status()).toBe(404);
   expect((await request.get(`${baseURL}/buy/no-such-city`)).status()).toBe(404);
-  expect((await request.get(`${baseURL}/realestate/999999-x`)).status()).toBe(404);
+  expect((await request.get(`${baseURL}/listings/999999-x`)).status()).toBe(404);
 });
 
 test("a listing detail URL redirects from its id and is canonical", async ({ page, request, baseURL }) => {
   const sitemap = await (await request.get(`${baseURL}/sitemap.xml`)).text();
-  const url = sitemap.match(/<loc>([^<]*\/realestate\/[^<]+)<\/loc>/)?.[1];
+  const url = sitemap.match(/<loc>([^<]*\/listings\/[^<]+)<\/loc>/)?.[1];
   expect(url, "a listing URL in the sitemap").toBeTruthy();
   const path = new URL(url!).pathname;
-  const id = path.match(/\/realestate\/(\d+)-/)?.[1];
-  const numeric = await request.get(`${baseURL}/realestate/${id}`, { maxRedirects: 0 });
+  const id = path.match(/\/listings\/(\d+)-/)?.[1];
+  const numeric = await request.get(`${baseURL}/listings/${id}`, { maxRedirects: 0 });
   expect(numeric.status()).toBe(308);
   await page.goto(path, { waitUntil: "load" });
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", new RegExp(`${path.replace(/[/.]/g, "\\$&")}$`));

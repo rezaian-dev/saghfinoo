@@ -65,7 +65,7 @@ test("a city with no listings returns an empty list, not an error", async () => 
 test("listings accept a Persian city slug from the full city list", async () => {
   const { status, body } = await getJson(`/api/listings?city=${encodeURIComponent("گلسار")}`);
   assert.equal(status, 200);
-  assert.equal((body as ListBody).total, 0);
+  assert.ok((body as ListBody).total > 0, "every city in the list has sample listings");
 });
 
 test("news filters by category", async () => {

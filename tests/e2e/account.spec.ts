@@ -72,7 +72,7 @@ test("a signed-in user registers an ad, finds it in my ads, saves it and sees it
   expect(api.status()).toBe(200);
   expect(JSON.stringify(await api.json())).not.toContain("ownerId");
 
-  await page.goto(`/realestate/${created!.id}`, { waitUntil: "load" });
+  await page.goto(`/listings/${created!.id}`, { waitUntil: "load" });
   await expect(page.getByRole("heading", { level: 1 })).toContainText("فروش");
   await page.getByRole("button", { name: "ذخیره آگهی" }).click();
   await expect(page.getByRole("button", { name: "ذخیره شده" })).toBeVisible();

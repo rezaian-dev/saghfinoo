@@ -114,7 +114,7 @@ export default async function ListingDetailPage({ params }: { params: Params }) 
   const param = (await params).slug;
   const item = await loadListing(param);
   if (!item) notFound();
-  // Old numeric URLs (e.g. /realestate/3) permanently redirect to the descriptive slug.
+  // Old numeric URLs (e.g. /listings/3) permanently redirect to the descriptive slug.
   if (param !== listingSlug(item)) permanentRedirect(listingPath(item));
   const isRent = item.transactionType === "rent";
   const price = isRent ? item.rent : item.price;

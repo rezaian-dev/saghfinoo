@@ -11,7 +11,7 @@ import Breadcrumb from "@/components/features/shared/breadcrumb";
 
 const PAGE_SIZE = 12;
 
-export const metadata: Metadata = { title: "مشاوران املاک | سقفینو", description: "مشاوران املاک سقفینو؛ گفتگو با مشاوران معتبر برای خرید، فروش و اجاره ملک.", alternates: { canonical: "/realators" } };
+export const metadata: Metadata = { title: "مشاوران املاک | سقفینو", description: "مشاوران املاک سقفینو؛ گفتگو با مشاوران معتبر برای خرید، فروش و اجاره ملک.", alternates: { canonical: "/agents" } };
 
 type AgentItem = { id: number; name: string; agency: string; ratingText: string; listingCount: number; image: string; alt: string; contactNumbers?: { href: string; display: string }[] };
 
@@ -40,7 +40,7 @@ export default async function RealatorsPage({ searchParams }: { searchParams: Pr
             const phone = a.contactNumbers?.find((c) => c.href.startsWith("tel:"));
             return (
               <li key={a.id} className="flex flex-col items-center gap-3 rounded-xl border border-gray-4 bg-white p-5 text-center shadow-border">
-                <Link href={`/realators/${a.id}`} className="flex flex-col items-center gap-3 rounded-xl outline-offset-4 hover:text-primary">
+                <Link href={`/agents/${a.id}`} className="flex flex-col items-center gap-3 rounded-xl outline-offset-4 hover:text-primary">
                   <span className="relative block size-24 overflow-hidden rounded-full bg-gray-2">
                     <Image src={imageSrc(a.image)} alt={a.alt || a.name} fill sizes="96px" className="object-cover" />
                   </span>
@@ -60,7 +60,7 @@ export default async function RealatorsPage({ searchParams }: { searchParams: Pr
       ) : (
         <p className="py-16 text-center text-gray-8">مشاوری ثبت نشده است.</p>
       )}
-      <ListPagination basePath="/realators" page={page} pages={pages} />
+      <ListPagination basePath="/agents" page={page} pages={pages} />
     </main>
   );
 }

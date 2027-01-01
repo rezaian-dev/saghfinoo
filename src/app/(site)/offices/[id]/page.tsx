@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return {
     title: `${office.title} | ${SITE_NAME}`,
     description: `${office.title} در ${office.location}: امتیاز، نظرات کاربران و آگهی‌های فعال در سقفینو.`,
-    alternates: { canonical: `/realestates/${office.id}` },
+    alternates: { canonical: `/offices/${office.id}` },
   };
 }
 
@@ -53,7 +53,7 @@ export default async function OfficePage({ params }: { params: Params }) {
 
   return (
     <main className="container flex flex-col gap-10 pb-16 pt-23.25">
-      <Breadcrumb items={[{ label: "دفاتر املاک", href: "/realestates" }, { label: office.title }]} />
+      <Breadcrumb items={[{ label: "دفاتر املاک", href: "/offices" }, { label: office.title }]} />
 
       <div className="relative -mt-2 h-56 overflow-hidden rounded-2xl bg-gray-2 md:h-72">
         <Image src="/images/generated/office-cover.jpg" alt="" fill priority sizes="(min-width: 1280px) 1200px, 100vw" className="object-cover" />

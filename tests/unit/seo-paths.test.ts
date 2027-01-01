@@ -5,7 +5,7 @@ import { listingPath, listingSlug, newsPath, newsSlug, parseIdParam, cityPath } 
 
 test("listing slugs are descriptive and include the id", () => {
   assert.equal(listingSlug({ id: 3, propertyType: "farm", transactionType: "buy" }), "3-apartment-for-sale");
-  assert.equal(listingPath({ id: 7, propertyType: "villa", transactionType: "rent" }), "/realestate/7-villa-for-rent");
+  assert.equal(listingPath({ id: 7, propertyType: "villa", transactionType: "rent" }), "/listings/7-villa-for-rent");
   assert.equal(listingSlug({ id: 9 }), "9-property-for-sale");
 });
 

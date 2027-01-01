@@ -32,6 +32,6 @@ test("compare: pick two listings, see the bar, open the table", async ({ page })
 
 test("a purchase listing shows the loan calculator", async ({ page }) => {
   await page.goto("/buy");
-  await page.locator('a[href^="/realestate/"]').first().click();
+  await page.locator('a[href^="/listings/"]').first().click();
   await expect(page.getByRole("region", { name: "ماشین‌حساب وام" })).toBeVisible();
 });

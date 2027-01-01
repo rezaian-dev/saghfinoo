@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return {
     title: `${agent.name} - مشاور املاک | ${SITE_NAME}`,
     description: `${agent.name}، ${agent.agency} در ${cityName}. ${agent.ratingText} و ${toPersianDigits(agent.listingCount)} آگهی فعال.`,
-    alternates: { canonical: `/realators/${agent.id}` },
+    alternates: { canonical: `/agents/${agent.id}` },
     openGraph: { images: [imageSrc(agent.image)] },
   };
 }
@@ -62,7 +62,7 @@ export default async function AdvisorPage({ params }: { params: Params }) {
 
   return (
     <main className="container flex flex-col gap-10 pb-16 pt-23.25">
-      <Breadcrumb items={[{ label: "مشاوران املاک", href: "/realators" }, { label: agent.name }]} />
+      <Breadcrumb items={[{ label: "مشاوران املاک", href: "/agents" }, { label: agent.name }]} />
 
       <section className="grid gap-8 rounded-2xl border border-gray-4 bg-white p-6 shadow-border md:grid-cols-[260px_1fr] md:p-10">
         <div className="relative mx-auto aspect-square w-full max-w-65 overflow-hidden rounded-2xl bg-gray-2">

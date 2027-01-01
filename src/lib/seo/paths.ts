@@ -15,7 +15,7 @@ const TRANSACTION_SLUG: Record<string, string> = { buy: "for-sale", rent: "for-r
 
 export const listingSlug = (item: { id: number; propertyType?: string; transactionType?: string }) =>
   `${item.id}-${PROPERTY_SLUG[item.propertyType ?? ""] ?? "property"}-${TRANSACTION_SLUG[item.transactionType ?? "buy"] ?? "for-sale"}`;
-export const listingPath = (item: { id: number; propertyType?: string; transactionType?: string }) => `/realestate/${listingSlug(item)}`;
+export const listingPath = (item: { id: number; propertyType?: string; transactionType?: string }) => `/listings/${listingSlug(item)}`;
 
 export const newsSlug = (item: { id: number; slug?: string }) => (item.slug ? `${item.id}-${item.slug}` : String(item.id));
 export const newsPath = (item: { id: number; slug?: string }) => `/news/${newsSlug(item)}`;

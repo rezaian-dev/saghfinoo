@@ -72,6 +72,6 @@ test("admins see the dashboard and a table; unknown tables return 404", async ()
   const table = await fetch(`${BASE}/admin/agents?page=1`, { headers: { cookie } });
   assert.equal(table.status, 200);
 
-  const unknown = await fetch(`${BASE}/admin/users`, { headers: { cookie } });
+  const unknown = await fetch(`${BASE}/admin/no-such-table`, { headers: { cookie } });
   assert.equal(unknown.status, 404);
 });

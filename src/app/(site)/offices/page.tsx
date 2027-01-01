@@ -9,7 +9,7 @@ import { imageSrc } from "@/lib/listing/labels";
 import { toPersianDigits } from "@/lib/format";
 import Breadcrumb from "@/components/features/shared/breadcrumb";
 
-export const metadata: Metadata = { title: "دفاتر املاک | سقفینو", description: "فهرست دفاتر معتبر املاک در سقفینو به همراه امتیاز و تعداد آگهی‌های فعال.", alternates: { canonical: "/realestates" } };
+export const metadata: Metadata = { title: "دفاتر املاک | سقفینو", description: "فهرست دفاتر معتبر املاک در سقفینو به همراه امتیاز و تعداد آگهی‌های فعال.", alternates: { canonical: "/offices" } };
 
 type Office = { id: number; title: string; location: string; popularity: string; activeAd: string; comment: string; image: string; alt: string; tikBlue?: boolean };
 
@@ -26,7 +26,7 @@ export default async function RealestatesPage({ searchParams }: { searchParams: 
   const offices = (await RealestateCard.find(city ? { city } : {}, { _id: 0, __v: 0 }).sort({ id: 1 }).lean()) as unknown as Office[];
   return (
     <main className="container flex flex-col gap-8 pb-16 pt-23.25">
-      <Breadcrumb items={city ? [{ label: "دفاتر املاک", href: "/realestates" }, { label: cityName ?? city }] : [{ label: "دفاتر املاک" }]} />
+      <Breadcrumb items={city ? [{ label: "دفاتر املاک", href: "/offices" }, { label: cityName ?? city }] : [{ label: "دفاتر املاک" }]} />
       <div>
         <h1 className="text-2xl font-bold text-gray-12 md:text-[32px]">{cityName ? `دفاتر املاک ${cityName}` : "دفاتر املاک"}</h1>
         <p className="mt-1 text-sm text-primary">{toPersianDigits(offices.length)} دفتر</p>
@@ -40,7 +40,7 @@ export default async function RealestatesPage({ searchParams }: { searchParams: 
               </div>
               <div className="min-w-0 space-y-2">
                 <h2 className="flex items-center gap-1 font-bold text-gray-12">
-                  <Link href={`/realestates/${o.id}`} className="truncate hover:text-primary hover:underline">{o.title}</Link>
+                  <Link href={`/offices/${o.id}`} className="truncate hover:text-primary hover:underline">{o.title}</Link>
                   {o.tikBlue && <BadgeCheck className="size-4 shrink-0 text-primary" aria-label="دفتر تأییدشده" />}
                 </h2>
                 <p className="text-sm text-gray-8">{o.location}</p>
@@ -49,7 +49,7 @@ export default async function RealestatesPage({ searchParams }: { searchParams: 
                   <span>· {o.activeAd} آگهی فعال</span>
                   <span>{o.comment}</span>
                 </p>
-                <Link href={`/realestates/${o.id}`} className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline">مشاهده دفتر</Link>
+                <Link href={`/offices/${o.id}`} className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline">مشاهده دفتر</Link>
               </div>
             </li>
           ))}

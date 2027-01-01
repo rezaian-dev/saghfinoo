@@ -33,16 +33,16 @@ test("numeric news and listing URLs redirect to the slug URL", async () => {
   assert.equal(newsRes.status, 308);
   assert.match(newsRes.location, new RegExp(`/news/${news[1]}-${news[2]}$`));
 
-  const listing = sitemap.match(/<loc>[^<]*\/realestate\/(\d+)-([^<]+)<\/loc>/);
+  const listing = sitemap.match(/<loc>[^<]*\/listings\/(\d+)-([^<]+)<\/loc>/);
   assert.ok(listing, "a listing URL in the sitemap");
-  const listingRes = await raw(`/realestate/${listing[1]}`);
+  const listingRes = await raw(`/listings/${listing[1]}`);
   assert.equal(listingRes.status, 308);
-  assert.match(listingRes.location, new RegExp(`/realestate/${listing[1]}-${listing[2]}$`));
+  assert.match(listingRes.location, new RegExp(`/listings/${listing[1]}-${listing[2]}$`));
 });
 
 test("unknown ids and cities return 404", async () => {
   assert.equal((await raw("/news/999999")).status, 404);
-  assert.equal((await raw("/realestate/999999-x")).status, 404);
+  assert.equal((await raw("/listings/999999-x")).status, 404);
   assert.equal((await raw("/buy/no-such-city")).status, 404);
   assert.equal((await raw("/rent/no-such-city")).status, 404);
 });

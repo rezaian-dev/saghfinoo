@@ -8926,12 +8926,12 @@
     {
       "id": 3,
       "name": "املاک و مستغلات",
-      "path": "/realestates"
+      "path": "/offices"
     },
     {
       "id": 4,
       "name": "مشاورین املاک",
-      "path": "/realators"
+      "path": "/agents"
     },
     {
       "id": 5,
@@ -8978,13 +8978,13 @@
     {
       "id": 6,
       "label": "املاک و مستغلات",
-      "path": "/realestates",
+      "path": "/offices",
       "icon": "House"
     },
     {
       "id": 7,
       "label": "مشاورین املاک",
-      "path": "/realators",
+      "path": "/agents",
       "icon": "Users"
     },
     {
@@ -9057,17 +9057,17 @@
         {
           "id": 1,
           "content": "میترا جباری",
-          "link": "/realators"
+          "link": "/agents"
         },
         {
           "id": 2,
           "content": "حسام‌الدین عزیزی",
-          "link": "/realators"
+          "link": "/agents"
         },
         {
           "id": 3,
           "content": "بهرام مشعوف",
-          "link": "/realators"
+          "link": "/agents"
         }
       ]
     }
@@ -9101,17 +9101,17 @@
         {
           "id": 1,
           "content": "بازار املاک و مستغلات تهران",
-          "link": "/realestates?city=tehran"
+          "link": "/offices?city=tehran"
         },
         {
           "id": 2,
           "content": "بازار املاک و مستغلات اصفهان",
-          "link": "/realestates?city=isfahan"
+          "link": "/offices?city=isfahan"
         },
         {
           "id": 3,
           "content": "بازار املاک و مستغلات شمال",
-          "link": "/realestates?city=shomal"
+          "link": "/offices?city=shomal"
         }
       ]
     }
@@ -9139,12 +9139,12 @@
         {
           "id": 4,
           "content": "املاک و مستغلات",
-          "link": "/realestates"
+          "link": "/offices"
         },
         {
           "id": 5,
           "content": "مشاورین املاک",
-          "link": "/realators"
+          "link": "/agents"
         },
         {
           "id": 6,
@@ -9249,12 +9249,12 @@
         {
           "id": 4,
           "content": "املاک و مستغلات",
-          "link": "/realestates"
+          "link": "/offices"
         },
         {
           "id": 5,
           "content": "مشاورین املاک",
-          "link": "/realators"
+          "link": "/agents"
         },
         {
           "id": 6,
