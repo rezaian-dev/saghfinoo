@@ -30,6 +30,9 @@
 
 ## فناوری‌ها
 
+دلیل هر وابستگی و مستند رسمی آن در [docs/DEPENDENCIES.md](docs/DEPENDENCIES.md) آمده است.
+
+
 | بخش | فناوری |
 |---|---|
 | هسته | Next.js 16 (Server Components، Server Actions، Route Handlers)، React 19، TypeScript |
