@@ -33,8 +33,6 @@ import { cn } from "@/lib/utils";
 import { SiteIcon } from "@/lib/site/site-icon";
 import type { MenuItem } from "@/lib/site/site-content-types";
 
-// The login dialog loads only when first opened, so its code stays out of the shared bundle.
-
 // Items hidden from the mobile menu outside the profile pages (ids from the menu data).
 const HIDDEN_OUTSIDE_PROFILE = new Set([2, 3, 9]);
 const ROW = "flex w-full items-center gap-3 border-b px-4 py-4 text-gray-11";
@@ -52,7 +50,7 @@ export default function Header({ desktopMenu, mobileMenu }: { desktopMenu: MenuI
   const isProfilePage = pathname.startsWith("/profile");
   const mobileItems = isProfilePage ? mobileMenu : mobileMenu.filter((item) => !HIDDEN_OUTSIDE_PROFILE.has(item.id));
 
-  // Register an ad only when logged in.
+  // Listing registration requires a signed-in user.
   const handleRegister = () => {
     if (user) {
       setMenuOpen(false);

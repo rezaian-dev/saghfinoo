@@ -9,7 +9,7 @@ import { requireAdmin } from "@/lib/admin/guard";
 import { connectDB } from "@/lib/db/mongo";
 import { Listing } from "@/lib/db/models";
 
-export type ModerationResult = { ok: true } | { ok: false; error: string };
+type ModerationResult = { ok: true } | { ok: false; error: string };
 
 const schema = z.object({ id: z.number().int().positive(), status: z.enum(["approved", "hidden"]) });
 

@@ -9,7 +9,7 @@ import { notifyMatchingSearches } from "@/lib/user/notifications";
 import { listingSchema } from "@/lib/user/listing-schema";
 import { getCurrentUser } from "@/lib/user/session";
 
-export type RegisterResult = { ok: true; id: number } | { ok: false; error: string };
+type RegisterResult = { ok: true; id: number } | { ok: false; error: string };
 
 export async function createUserListing(input: unknown): Promise<RegisterResult> {
   const user = await getCurrentUser();

@@ -4,7 +4,7 @@ import type { Ref } from "react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 
-export type SelectOption = { value: string; label: string; disabled?: boolean };
+type SelectOption = { value: string; label: string; disabled?: boolean };
 
 // Radix Select cannot use an empty string as an item value, so "" (the "all" choice) maps to a sentinel.
 const EMPTY = "__empty__";

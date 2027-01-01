@@ -2,7 +2,6 @@
 
 // Visit requests: a buyer asks to visit a listing on a day and slot; the owner accepts or declines.
 import { revalidatePath } from "next/cache";
-import { ObjectId } from "mongodb";
 import { connectDB } from "@/lib/db/mongo";
 import { Listing } from "@/lib/db/models";
 import { VisitRequest } from "@/lib/db/user-models";
@@ -11,10 +10,10 @@ import { visitRequestSchema } from "@/lib/user/alert-schemas";
 import { notifyUser } from "@/lib/user/notifications";
 import { isVisitDayAllowed } from "@/lib/user/visit-dates";
 import { getCurrentUser } from "@/lib/user/session";
+import { toObjectId } from "@/lib/db/object-id";
 
-export type VisitResult = { ok: true } | { ok: false; error: string };
+type VisitResult = { ok: true } | { ok: false; error: string };
 
-const toObjectId = (id: string) => (/^[a-f\d]{24}$/i.test(id) ? new ObjectId(id) : null);
 const DUPLICATE_KEY = 11000;
 
 export async function createVisitRequest(input: unknown): Promise<VisitResult> {

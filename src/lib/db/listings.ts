@@ -4,7 +4,7 @@ import { Listing, PUBLIC_LISTING } from "./models";
 import type { ListingFilters } from "@/lib/listing/filters";
 
 // Filters for the buy and rent pages. Price is the sale price for buy and the monthly rent for rent.
-export type ListingFilter = Partial<Omit<ListingFilters, "page" | "sort">> & {
+type ListingFilter = Partial<Omit<ListingFilters, "page" | "sort">> & {
   city?: string;
   transactionType?: "buy" | "rent";
   sort?: ListingFilters["sort"];

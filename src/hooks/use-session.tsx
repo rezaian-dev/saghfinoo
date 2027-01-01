@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
-export type SessionUser = { id: string; name: string; image?: string | null };
+type SessionUser = { id: string; name: string; image?: string | null };
 type SessionValue = { status: "loading" | "guest" | "user"; user: SessionUser | null; setUser: (user: SessionUser | null) => void };
 
 const SessionContext = createContext<SessionValue | null>(null);

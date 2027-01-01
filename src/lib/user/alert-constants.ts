@@ -12,7 +12,6 @@ export const VISIT_SLOTS = {
 export type VisitSlot = keyof typeof VISIT_SLOTS;
 
 export const VISIT_STATUSES = ["pending", "accepted", "declined", "cancelled"] as const;
-export type VisitStatus = (typeof VISIT_STATUSES)[number];
 
 export const PROPERTY_TYPE_KEYS = Object.keys(PROPERTY_LABELS) as [string, ...string[]];
 

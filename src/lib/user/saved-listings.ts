@@ -5,7 +5,7 @@ import { connectDB } from "@/lib/db/mongo";
 import { getCurrentUser } from "@/lib/user/session";
 import mongoose from "mongoose";
 
-export type SaveResult = { ok: true; saved: boolean } | { ok: false; error: string };
+type SaveResult = { ok: true; saved: boolean } | { ok: false; error: string };
 
 const collection = () => mongoose.connection.db!.collection("saved_listings");
 

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ChevronLeft, Home } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export type Crumb = { label: string; href?: string };
+type Crumb = { label: string; href?: string };
 
 // Breadcrumb trail used on every inner page. The home icon comes first, the last item is the current page
 // (not a link, marked with aria-current), and the chevrons point in the reading direction (RTL: left).

@@ -4,8 +4,8 @@ import { Notification, SavedSearch, VisitRequest } from "@/lib/db/user-models";
 import { connectDB } from "@/lib/db/mongo";
 import { listingTitle, PROPERTY_LABELS, TRANSACTION_LABELS } from "@/lib/listing/labels";
 
-export type SavedSearchItem = { id: string; label: string; transactionType: string; city: string; propertyType: string | null };
-export type NotificationItem = { id: string; kind: string; title: string; body: string; href: string; unread: boolean; createdAt: string };
+type SavedSearchItem = { id: string; label: string; transactionType: string; city: string; propertyType: string | null };
+type NotificationItem = { id: string; kind: string; title: string; body: string; href: string; unread: boolean; createdAt: string };
 export type VisitItem = { id: string; status: string; date: string; slot: string; note: string; listingTitle: string; listingId: number; createdAt: string };
 
 export async function listSavedSearches(userId: string): Promise<SavedSearchItem[]> {

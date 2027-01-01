@@ -6,7 +6,7 @@ import { Agent, Listing, NewsArticle, RealestateCard, type CatalogDoc } from "@/
 export const ADMIN_PAGE_SIZE = 20;
 
 // Pages through one catalog collection; returns plain objects for the client-safe table.
-export type CatalogQuery = { q?: string; city?: string; searchKeys?: string[]; page: number; sortKey?: string; dir?: "asc" | "desc" };
+type CatalogQuery = { q?: string; city?: string; searchKeys?: string[]; page: number; sortKey?: string; dir?: "asc" | "desc" };
 
 // Sort keys a list may use; anything else falls back to id.
 export const SORTABLE = ["id", "title", "name", "address", "city", "category", "location", "agency"] as const;

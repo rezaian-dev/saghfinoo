@@ -1,8 +1,8 @@
 // Map viewport bounds. Pure, shared by the map API route and the map client.
-export type Bbox = { south: number; west: number; north: number; east: number };
+type Bbox = { south: number; west: number; north: number; east: number };
 
 // Largest span (degrees) the API serves, so one request cannot scan the whole country.
-export const MAX_BBOX_SPAN = 3;
+const MAX_BBOX_SPAN = 3;
 
 // Inside Iran's bounding box: user-entered coordinates must fall here.
 export const isIranCoordinate = (lat: number, lng: number) => lat >= 25 && lat <= 40 && lng >= 44 && lng <= 64;

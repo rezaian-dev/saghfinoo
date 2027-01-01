@@ -1,17 +1,16 @@
 // Read side of chat for server pages and the stream route. Server only; every read checks participation.
-import { ObjectId } from "mongodb";
 import mongoose from "mongoose";
 import { connectDB } from "@/lib/db/mongo";
 import { Listing } from "@/lib/db/models";
 import { listingTitle } from "@/lib/listing/labels";
+import { toObjectId } from "@/lib/db/object-id";
 
 export type ChatMessage = { id: string; senderId: string; text: string; createdAt: string };
-export type ConversationSummary = { id: string; listingId: number; listingTitle: string; role: "buyer" | "seller"; updatedAt: string };
+type ConversationSummary = { id: string; listingId: number; listingTitle: string; role: "buyer" | "seller"; updatedAt: string };
 
 const conversations = () => mongoose.connection.db!.collection("conversations");
 const messages = () => mongoose.connection.db!.collection("messages");
 
-export const toObjectId = (id: string) => (/^[a-f\d]{24}$/i.test(id) ? new ObjectId(id) : null);
 
 // The user's conversations, most recently active first, with the listing title.
 export async function listConversations(userId: string): Promise<ConversationSummary[]> {

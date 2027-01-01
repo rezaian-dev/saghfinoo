@@ -7,7 +7,7 @@ function userModel<T>(name: string, schema: Schema<T>): Model<T> {
   return (mongoose.models[name] as Model<T>) ?? mongoose.model<T>(name, schema);
 }
 
-export type SavedSearchDoc = { userId: string; label: string; transactionType: "buy" | "rent"; city: string; propertyType?: string | null; createdAt: Date };
+type SavedSearchDoc = { userId: string; label: string; transactionType: "buy" | "rent"; city: string; propertyType?: string | null; createdAt: Date };
 const savedSearchSchema = new Schema<SavedSearchDoc>(
   {
     userId: { type: String, required: true },
@@ -22,7 +22,7 @@ const savedSearchSchema = new Schema<SavedSearchDoc>(
 savedSearchSchema.index({ userId: 1, createdAt: -1 });
 export const SavedSearch = userModel("SavedSearch", savedSearchSchema);
 
-export type NotificationDoc = { userId: string; kind: string; title: string; body: string; href: string; readAt: Date | null; createdAt: Date };
+type NotificationDoc = { userId: string; kind: string; title: string; body: string; href: string; readAt: Date | null; createdAt: Date };
 const notificationSchema = new Schema<NotificationDoc>(
   {
     userId: { type: String, required: true },
@@ -38,7 +38,7 @@ const notificationSchema = new Schema<NotificationDoc>(
 notificationSchema.index({ userId: 1, createdAt: -1 });
 export const Notification = userModel("Notification", notificationSchema);
 
-export type VisitRequestDoc = {
+type VisitRequestDoc = {
   listingId: number;
   ownerId: string;
   buyerId: string;

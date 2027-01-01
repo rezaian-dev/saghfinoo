@@ -2,7 +2,7 @@
 import { headers } from "next/headers";
 import { auth } from "@/lib/auth/auth";
 
-export type CurrentUser = { id: string; name: string; username?: string | null; role?: string | null };
+type CurrentUser = { id: string; name: string; username?: string | null; role?: string | null };
 
 // Returns the signed-in user, or null for guests (pages decide how to show that).
 export async function getCurrentUser(): Promise<CurrentUser | null> {

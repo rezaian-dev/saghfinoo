@@ -11,7 +11,7 @@ import { ADMIN_MODELS, nextId } from "@/lib/db/admin-queries";
 import { connectDB } from "@/lib/db/mongo";
 import { getSiteContent } from "@/lib/db/site-content";
 
-export type AdminResult = { ok: true; id?: number } | { ok: false; error: string };
+type AdminResult = { ok: true; id?: number } | { ok: false; error: string };
 type Values = Record<string, unknown>;
 
 const isTable = (value: unknown): value is Table => TABLES.includes(value as Table);

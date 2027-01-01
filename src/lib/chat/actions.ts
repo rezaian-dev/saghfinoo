@@ -2,19 +2,18 @@
 
 // Buyer <-> owner conversations about one listing. Every action checks the session and participation.
 import { revalidatePath } from "next/cache";
-import { ObjectId } from "mongodb";
 import mongoose from "mongoose";
 import { connectDB } from "@/lib/db/mongo";
 import { Listing } from "@/lib/db/models";
 import { getCurrentUser } from "@/lib/user/session";
 import { messageSchema } from "./schema";
+import { toObjectId } from "@/lib/db/object-id";
 
-export type ChatResult = { ok: true; id: string } | { ok: false; error: string };
+type ChatResult = { ok: true; id: string } | { ok: false; error: string };
 
 const conversations = () => mongoose.connection.db!.collection("conversations");
 const messages = () => mongoose.connection.db!.collection("messages");
 
-const toObjectId = (id: string) => (/^[a-f\d]{24}$/i.test(id) ? new ObjectId(id) : null);
 
 // Opens (or reuses) the conversation between the signed-in buyer and the listing owner.
 export async function startConversation(listingId: number): Promise<ChatResult> {

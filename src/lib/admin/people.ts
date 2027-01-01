@@ -7,7 +7,7 @@ import { z } from "zod";
 import { requireAdmin } from "@/lib/admin/guard";
 import { connectDB } from "@/lib/db/mongo";
 
-export type PeopleResult = { ok: true } | { ok: false; error: string };
+type PeopleResult = { ok: true } | { ok: false; error: string };
 
 const objectId = z.string().regex(/^[a-f0-9]{24}$/, "شناسه نامعتبر است");
 const roleSchema = z.object({ id: objectId, role: z.enum(["user", "admin"]) });

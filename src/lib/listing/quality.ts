@@ -1,5 +1,5 @@
 // Listing quality score: how complete an ad is. Pure, used by the ad form (live) and the server.
-export type QualityInput = {
+type QualityInput = {
   address?: string;
   size?: number;
   bedrooms?: number;

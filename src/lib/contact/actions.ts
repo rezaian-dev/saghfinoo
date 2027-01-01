@@ -5,7 +5,7 @@ import mongoose from "mongoose";
 import { connectDB } from "@/lib/db/mongo";
 import { contactSchema } from "@/lib/contact/schema";
 
-export type ContactResult = { ok: true } | { ok: false; error: string };
+type ContactResult = { ok: true } | { ok: false; error: string };
 
 export async function sendContactMessage(input: unknown): Promise<ContactResult> {
   const parsed = contactSchema.safeParse(input);

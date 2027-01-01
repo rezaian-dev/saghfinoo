@@ -1,6 +1,6 @@
 // Pure rule: does a listing satisfy a saved search? Used for alerts and easy to unit test.
-export type SearchCriteria = { transactionType: string; city: string; propertyType?: string | null };
-export type ListingFacts = { transactionType?: string; city?: string; propertyType?: string };
+type SearchCriteria = { transactionType: string; city: string; propertyType?: string | null };
+type ListingFacts = { transactionType?: string; city?: string; propertyType?: string };
 
 export function matchesSavedSearch(search: SearchCriteria, listing: ListingFacts): boolean {
   if (listing.transactionType !== search.transactionType) return false;

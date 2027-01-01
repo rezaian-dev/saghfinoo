@@ -6,7 +6,7 @@ import { useState } from "react";
 import { BarChart3, Building, Home, LayoutGrid, Mail, Menu, Newspaper, ShieldCheck, UserRound, Users } from "lucide-react";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
-export const ADMIN_NAV = [
+const ADMIN_NAV = [
   { href: "/admin", label: "داشبورد", icon: LayoutGrid },
   { href: "/admin/listings", label: "آگهی‌ها", icon: Home },
   { href: "/admin/agents", label: "مشاوران", icon: Users },

@@ -4,7 +4,7 @@
 import { useSyncExternalStore } from "react";
 import { MAX_COMPARE } from "@/lib/compare/limits";
 
-export type ToggleResult = "added" | "removed" | "full";
+type ToggleResult = "added" | "removed" | "full";
 
 const KEY = "saghfinoo-compare";
 const EMPTY: number[] = [];

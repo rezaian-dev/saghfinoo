@@ -6,5 +6,3 @@ export const notifySuccess = (message: string, onClose?: () => void) =>
   toast.success(message, { onDismiss: onClose, onAutoClose: onClose });
 
 export const notifyError = (message: string) => toast.error(message);
-
-export { toast };

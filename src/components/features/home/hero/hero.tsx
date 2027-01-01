@@ -52,7 +52,7 @@ const Hero = ({ cities }: { cities: City[] }) => {
   }, [cities]);
 
   const navigateToPropertyPage = useCallback((slug: string) => {
-    router.push(`/${listingType === "rent" ? "rent" : "buy"}/${encodeURIComponent(slug)}`);
+    router.push(`/${listingType}/${encodeURIComponent(slug)}`);
   }, [listingType, router]);
 
   const selectCityHandler = useCallback((city: City) => {

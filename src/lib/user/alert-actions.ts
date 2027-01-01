@@ -2,7 +2,6 @@
 
 // Saved searches and notifications for the signed-in user. Every write is scoped to the current user.
 import { revalidatePath } from "next/cache";
-import { ObjectId } from "mongodb";
 import { connectDB } from "@/lib/db/mongo";
 import { SavedSearch, Notification } from "@/lib/db/user-models";
 import { getSiteContent } from "@/lib/db/site-content";
@@ -10,10 +9,10 @@ import { TRANSACTION_LABELS, PROPERTY_LABELS } from "@/lib/listing/labels";
 import { MAX_SAVED_SEARCHES } from "@/lib/user/alert-constants";
 import { savedSearchSchema } from "@/lib/user/alert-schemas";
 import { getCurrentUser } from "@/lib/user/session";
+import { toObjectId } from "@/lib/db/object-id";
 
-export type ActionResult = { ok: true } | { ok: false; error: string };
+type ActionResult = { ok: true } | { ok: false; error: string };
 
-const toObjectId = (id: string) => (/^[a-f\d]{24}$/i.test(id) ? new ObjectId(id) : null);
 
 // Saves the current buy/rent search with a city and optional property type.
 export async function createSavedSearch(input: unknown): Promise<ActionResult> {

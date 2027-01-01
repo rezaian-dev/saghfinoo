@@ -7,7 +7,7 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { toPersianDigits } from "@/lib/format";
 
-export type GalleryImage = { id: number | string; src: string; alt: string };
+type GalleryImage = { id: number | string; src: string; alt: string };
 
 const PER_SLIDE = 3;
 const MAX_ZOOM = 3;
