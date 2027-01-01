@@ -48,12 +48,17 @@ async function loadListing(param: string): Promise<Detail | null> {
   return (await Listing.findOne({ id, ...PUBLIC_LISTING }, { _id: 0, __v: 0 }).lean()) as unknown as Detail | null;
 }
 
-// SSG: every listing is built at build time; new ones are generated on first request (dynamicParams).
+// SSG: the most viewed listings are built at build time; the rest are generated on first request and cached (dynamicParams).
 export const revalidate = 300;
+
+const PRERENDER_LIMIT = 300;
 
 export async function generateStaticParams() {
   await connectDB();
-  const items = (await Listing.find(PUBLIC_LISTING, { _id: 0, id: 1, propertyType: 1, transactionType: 1 }).lean()) as unknown as ListingItem[];
+  const items = (await Listing.find(PUBLIC_LISTING, { _id: 0, id: 1, propertyType: 1, transactionType: 1 })
+    .sort({ viewCount: -1, id: 1 })
+    .limit(PRERENDER_LIMIT)
+    .lean()) as unknown as ListingItem[];
   return items.map((item) => ({ slug: listingSlug(item) }));
 }
 
