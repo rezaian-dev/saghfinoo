@@ -18,7 +18,7 @@ import ContactForm from "@/components/features/contact/contact-form";
 export const revalidate = 300;
 
 type Params = Promise<{ id: string }>;
-type Review = { id: number; userName: string; rating: number; comment: string; date: string };
+type Review = { id: number; userName: string; rating: number; comment: string; date: string; image?: string };
 type Office = {
   id: number; title: string; location: string; popularity: string; activeAd: string; comment: string;
   image: string; alt: string; tikBlue?: boolean; city: string; reviews?: Review[];
@@ -102,8 +102,12 @@ export default async function OfficePage({ params }: { params: Params }) {
             {reviews.map((r) => (
               <li key={r.id} className="flex flex-col gap-3 rounded-xl border border-gray-4 bg-white p-5 shadow-border">
                 <div className="flex items-center gap-3">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-gray-3 font-bold text-gray-12" aria-hidden>
-                    {r.userName.slice(0, 1)}
+                  <span className="relative size-12 shrink-0 overflow-hidden rounded-full bg-gray-3 ring-2 ring-white shadow-md">
+                    {r.image ? (
+                      <Image src={imageSrc(r.image)} alt="" fill sizes="48px" className="object-cover" />
+                    ) : (
+                      <span className="flex size-full items-center justify-center font-bold text-gray-12" aria-hidden>{r.userName.slice(0, 1)}</span>
+                    )}
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-bold text-gray-12">{r.userName}</p>
