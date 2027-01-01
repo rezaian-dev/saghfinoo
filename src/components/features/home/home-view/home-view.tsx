@@ -21,7 +21,8 @@ export default async function HomeView() {
   return (
     <>
       {/* 🏗️ Header section with navigation and hero content */}
-      <header className="home-new-user__header">
+      <header className="home-new-user__header relative isolate rounded-b-[2rem] md:rounded-none">
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 rounded-b-[2rem] bg-gradient-to-b md:rounded-none from-gray-11/55 via-gray-11/25 to-gray-11/60" />
         <div className="container">
           <Header desktopMenu={desktopMenu} mobileMenu={mobileMenu} />
           <Hero cities={cities} />

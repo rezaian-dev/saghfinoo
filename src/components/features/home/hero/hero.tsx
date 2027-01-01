@@ -3,7 +3,6 @@
 import { useState, useCallback, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Search } from "lucide-react";
-import clsx from "clsx";
 import Typewriter from "./typewriter";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { notifyError } from "@/lib/toast";
@@ -97,14 +96,14 @@ const Hero = ({ cities }: { cities: City[] }) => {
         </h3>
       </div>
 
-      <div className="mx-auto mt-10 w-full max-w-3xl rounded-2xl bg-white/95 p-3 shadow-2xl ring-1 ring-black/5 backdrop-blur md:mt-14 md:p-4">
+      <div className="animate-fade-up mx-auto mt-8 w-full max-w-xl rounded-3xl bg-white/92 p-2 shadow-2xl ring-1 ring-white/40 backdrop-blur-xl md:mt-12 md:p-3">
         <Tabs value={listingType} onValueChange={(v) => setListingType(v as ListingType)}>
-          <TabsList className="grid h-11 w-full grid-cols-2 gap-1 rounded-xl bg-gray-2 p-1 md:w-72">
+          <TabsList className="grid h-11 w-full grid-cols-2 gap-1 rounded-2xl bg-gray-2 p-1">
             {(["rent", "buy"] as const).map((type) => (
               <TabsTrigger
                 key={type}
                 value={type}
-                className="h-full rounded-lg text-sm font-bold text-gray-8 shadow-none transition-all duration-200 hover:text-gray-12 data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-md"
+                className="h-full rounded-xl text-sm font-bold text-gray-8 shadow-none transition-all duration-300 hover:text-gray-12 data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-md"
               >
                 {type === "rent" ? "اجاره" : "خرید"}
               </TabsTrigger>
@@ -112,67 +111,62 @@ const Hero = ({ cities }: { cities: City[] }) => {
           </TabsList>
         </Tabs>
 
-        <div className="relative mt-3 flex items-stretch gap-2">
-          <div className="relative min-w-0 flex-1">
-            <Search className="pointer-events-none absolute start-4 top-1/2 size-5 -translate-y-1/2 text-gray-8" aria-hidden />
-            <input
-              type="text"
-              role="combobox"
-              aria-expanded={citiesFounded.length > 0}
-              aria-controls="city-suggestions"
-              aria-label="جست‌وجوی شهر"
-              placeholder="نام شهر را بنویسید، مثلاً تهران"
-              value={searchInput}
-              onChange={searchHandler}
-              onKeyDown={handleKeyDown}
-              disabled={isInputDisabled}
-              autoComplete="off"
-              className={clsx(
-                "h-14 w-full rounded-xl border border-gray-4 bg-gray-2/60 ps-12 pe-4 text-base text-gray-12 outline-none transition-[border-color,box-shadow,background-color] duration-200 placeholder:text-gray-7 focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/15 disabled:opacity-60",
-              )}
-            />
-          </div>
+        <div className="relative mt-2 flex items-center gap-1.5 rounded-2xl border border-gray-4 bg-white ps-3 pe-1.5 transition-[border-color,box-shadow] duration-300 focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/15">
+          <Search className="pointer-events-none size-5 shrink-0 text-gray-8" aria-hidden />
+          <input
+            type="text"
+            role="combobox"
+            aria-expanded={citiesFounded.length > 0}
+            aria-controls="city-suggestions"
+            aria-label="جست‌وجوی شهر"
+            placeholder="نام شهر، مثلاً تهران"
+            value={searchInput}
+            onChange={searchHandler}
+            onKeyDown={handleKeyDown}
+            disabled={isInputDisabled}
+            autoComplete="off"
+            className="h-12 min-w-0 flex-1 bg-transparent text-base text-gray-12 outline-none placeholder:text-gray-7 disabled:opacity-60"
+          />
           <button
             type="button"
             onClick={runSearch}
             disabled={isInputDisabled}
-            aria-label="جست‌وجو"
-            className="group inline-flex h-14 shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-base font-bold text-white shadow-md transition-all duration-200 hover:-translate-y-px hover:bg-primary/90 hover:shadow-lg active:translate-y-0 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60 sm:px-7"
+            className="group inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl bg-primary px-4 text-sm font-bold text-white shadow-md shadow-primary/30 transition-all duration-300 hover:bg-primary/90 hover:shadow-lg active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60"
           >
-            <span className="hidden sm:inline">جست‌وجو</span>
-            <ArrowLeft className="size-5 transition-transform duration-200 group-hover:-translate-x-1" aria-hidden />
+            جست‌وجو
+            <ArrowLeft className="size-4 transition-transform duration-300 group-hover:-translate-x-1" aria-hidden />
           </button>
         </div>
 
         {citiesFounded.length > 0 && !isInputDisabled && (
-            <ul
-              id="city-suggestions"
-              role="listbox"
-              className="animate-reveal-3d absolute inset-x-3 top-full z-30 mt-2 max-h-72 origin-top overflow-y-auto rounded-xl border border-gray-4 bg-white py-1 text-start shadow-xl md:inset-x-4"
-            >
-              {citiesFounded.map((city) => (
-                <li key={city.id} role="option" aria-selected={selectedCity?.id === city.id}>
-                  <button
-                    type="button"
-                    onClick={() => selectCityHandler(city)}
-                    className="group flex w-full items-center justify-between gap-3 px-4 py-2.5 text-start text-gray-8 transition-colors duration-150 hover:bg-tint-1 hover:text-gray-12 focus-visible:bg-gray-2 focus-visible:outline-none"
-                  >
-                    <span className="flex items-center gap-2">
-                      <Search className="size-4 text-gray-7 transition-colors group-hover:text-primary" aria-hidden />
-                      {normalizeFa(city.name).startsWith(normalizeFa(searchInput)) ? (
-                        <>
-                          <span className="font-bold text-gray-12">{city.name.substring(0, searchInput.length)}</span>
-                          {city.name.substring(searchInput.length)}
-                        </>
-                      ) : (
-                        city.name
-                      )}
-                    </span>
-                    {city.province && <span className="text-xs text-gray-7">{city.province}</span>}
-                  </button>
-                </li>
-              ))}
-            </ul>
+          <ul
+            id="city-suggestions"
+            role="listbox"
+            className="animate-fade-up absolute inset-x-2 top-full z-30 mt-2 max-h-72 origin-top overflow-y-auto rounded-2xl border border-gray-4 bg-white py-1.5 text-start shadow-2xl md:inset-x-3"
+          >
+            {citiesFounded.map((city) => (
+              <li key={city.id} role="option" aria-selected={selectedCity?.id === city.id}>
+                <button
+                  type="button"
+                  onClick={() => selectCityHandler(city)}
+                  className="group flex w-full items-center justify-between gap-3 px-4 py-2.5 text-start text-gray-8 transition-colors duration-200 hover:bg-tint-1 hover:text-gray-12 focus-visible:bg-gray-2 focus-visible:outline-none"
+                >
+                  <span className="flex items-center gap-2">
+                    <Search className="size-4 text-gray-7 transition-colors group-hover:text-primary" aria-hidden />
+                    {normalizeFa(city.name).startsWith(normalizeFa(searchInput)) ? (
+                      <>
+                        <span className="font-bold text-gray-12">{city.name.substring(0, searchInput.length)}</span>
+                        {city.name.substring(searchInput.length)}
+                      </>
+                    ) : (
+                      city.name
+                    )}
+                  </span>
+                  {city.province && <span className="text-xs text-gray-7">{city.province}</span>}
+                </button>
+              </li>
+            ))}
+          </ul>
         )}
 
         {isInputDisabled && (
