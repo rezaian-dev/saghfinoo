@@ -1,7 +1,7 @@
 // Account collections: saved searches, in-app notifications and visit requests.
 // Indexes are declared in the model factory so they are created once, not on every import.
 import mongoose, { Schema, type Model } from "mongoose";
-import { NOTIFICATION_KINDS, PROPERTY_TYPE_KEYS, VISIT_SLOTS, VISIT_STATUSES } from "@/lib/user/alert-constants";
+import { NOTIFICATION_KINDS, PROPERTY_TYPE_KEYS, TICKET_CATEGORIES, TICKET_STATUSES, type TicketCategory, type TicketStatus, VISIT_SLOTS, VISIT_STATUSES } from "@/lib/user/alert-constants";
 
 function userModel<T>(name: string, schema: Schema<T>): Model<T> {
   return (mongoose.models[name] as Model<T>) ?? mongoose.model<T>(name, schema);
@@ -69,3 +69,33 @@ visitRequestSchema.index(
   { unique: true, partialFilterExpression: { status: "pending" } },
 );
 export const VisitRequest = userModel("VisitRequest", visitRequestSchema);
+
+// Support tickets: one thread per ticket; messages carry the author role so the UI can tell users from staff.
+export type TicketMessage = { authorId: string; authorRole: "user" | "admin"; body: string; createdAt: Date };
+type TicketDoc = {
+  userId: string; subject: string; category: TicketCategory; status: TicketStatus;
+  messages: TicketMessage[]; createdAt: Date; updatedAt: Date;
+};
+const ticketSchema = new Schema<TicketDoc>(
+  {
+    userId: { type: String, required: true },
+    subject: { type: String, required: true, maxlength: 120 },
+    category: { type: String, enum: Object.keys(TICKET_CATEGORIES), required: true },
+    status: { type: String, enum: TICKET_STATUSES, default: "open" },
+    messages: [
+      {
+        _id: false,
+        authorId: { type: String, required: true },
+        authorRole: { type: String, enum: ["user", "admin"], required: true },
+        body: { type: String, required: true, maxlength: 2000 },
+        createdAt: { type: Date, default: Date.now },
+      },
+    ],
+    createdAt: { type: Date, default: Date.now },
+    updatedAt: { type: Date, default: Date.now },
+  },
+  { collection: "tickets" },
+);
+ticketSchema.index({ userId: 1, updatedAt: -1 });
+ticketSchema.index({ status: 1, updatedAt: -1 });
+export const Ticket = userModel("Ticket", ticketSchema);

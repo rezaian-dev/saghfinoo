@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { BarChart3, Building, Home, LayoutGrid, Mail, Menu, Newspaper, ShieldCheck, UserRound, Users } from "lucide-react";
+import { BarChart3, Building, Home, LayoutGrid, LifeBuoy, Mail, Menu, Newspaper, ShieldCheck, UserRound, Users } from "lucide-react";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
 const ADMIN_NAV = [
@@ -15,6 +15,7 @@ const ADMIN_NAV = [
   { href: "/admin/moderation", label: "بازبینی آگهی‌ها", icon: ShieldCheck },
   { href: "/admin/users", label: "کاربران", icon: UserRound },
   { href: "/admin/messages", label: "پیام‌های تماس", icon: Mail },
+  { href: "/admin/tickets", label: "تیکت‌ها", icon: LifeBuoy },
   { href: "/admin/reports", label: "گزارش‌ها", icon: BarChart3 },
 ] as const;
 
