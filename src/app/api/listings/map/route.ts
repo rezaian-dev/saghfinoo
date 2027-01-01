@@ -2,7 +2,7 @@
 // Listings with coordinates inside the viewport. Capped at 300 pins per request.
 import { NextResponse, type NextRequest } from "next/server";
 import { connectDB } from "@/lib/db/mongo";
-import { Listing } from "@/lib/db/models";
+import { Listing, PUBLIC_LISTING } from "@/lib/db/models";
 import { parseBbox } from "@/lib/geo/bbox";
 import { approximateLocation } from "@/lib/geo/approximate";
 
@@ -13,6 +13,7 @@ export async function GET(req: NextRequest) {
 
   const trx = p.get("transactionType");
   const query: Record<string, unknown> = {
+    ...PUBLIC_LISTING,
     lat: { $gte: box.south, $lte: box.north },
     lng: { $gte: box.west, $lte: box.east },
   };

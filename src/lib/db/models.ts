@@ -28,6 +28,8 @@ function catalogModel(name: string, collection: string, extraIndexes: Record<str
 
 export const Listing = catalogModel("Listing", "listings", [{ lat: 1, lng: 1 }]); // lat/lng: map viewport queries
 export const Agent = catalogModel("Agent", "agents");
+// Listings hidden by an admin have moderation "hidden"; documents without the field are visible.
+export const PUBLIC_LISTING = { moderation: { $ne: "hidden" } } as const;
 export const RealestateCard = catalogModel("RealestateCard", "realestate_cards");
 export const NewsArticle = catalogModel("NewsArticle", "news_articles");
 

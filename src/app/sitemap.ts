@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { connectDB } from "@/lib/db/mongo";
-import { Listing, NewsArticle } from "@/lib/db/models";
+import { Listing, NewsArticle, PUBLIC_LISTING } from "@/lib/db/models";
 import { PUBLISHED_NEWS } from "@/lib/db/news";
 import { getSiteContent } from "@/lib/db/site-content";
 import { listingPath, newsPath } from "@/lib/seo/paths";
@@ -14,7 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   await connectDB();
   const [cities, listings, articles] = await Promise.all([
     getSiteContent("cities"),
-    Listing.find({}, { _id: 0, id: 1, city: 1, propertyType: 1, transactionType: 1, updatedAt: 1 }).lean(),
+    Listing.find(PUBLIC_LISTING, { _id: 0, id: 1, city: 1, propertyType: 1, transactionType: 1, updatedAt: 1 }).lean(),
     NewsArticle.find(PUBLISHED_NEWS, { _id: 0, id: 1, slug: 1, updatedAt: 1, publishedAt: 1 }).lean(),
   ]);
   const cityWithListings = new Set(listings.map((l) => (l as { city?: string }).city).filter(Boolean));

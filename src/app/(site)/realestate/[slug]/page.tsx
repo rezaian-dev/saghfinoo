@@ -11,7 +11,7 @@ import VisitRequestPanel from "@/components/features/visits/visit-request-panel"
 import { priceInsight } from "@/lib/db/price-insight";
 import JsonLd from "@/components/seo/json-ld";
 import { connectDB } from "@/lib/db/mongo";
-import { Listing } from "@/lib/db/models";
+import { Listing, PUBLIC_LISTING } from "@/lib/db/models";
 import type { ListingItem } from "@/lib/db/listings";
 import { imageSrc, PROPERTY_LABELS, TRANSACTION_LABELS } from "@/lib/listing/labels";
 import { formatPrice, toPersianDigits } from "@/lib/format";
@@ -45,7 +45,7 @@ async function loadListing(param: string): Promise<Detail | null> {
   if (!parsed) return null;
   const { id } = parsed;
   await connectDB();
-  return (await Listing.findOne({ id }, { _id: 0, __v: 0 }).lean()) as unknown as Detail | null;
+  return (await Listing.findOne({ id, ...PUBLIC_LISTING }, { _id: 0, __v: 0 }).lean()) as unknown as Detail | null;
 }
 
 // SSG: every listing is built at build time; new ones are generated on first request (dynamicParams).
@@ -53,7 +53,7 @@ export const revalidate = 300;
 
 export async function generateStaticParams() {
   await connectDB();
-  const items = (await Listing.find({}, { _id: 0, id: 1, propertyType: 1, transactionType: 1 }).lean()) as unknown as ListingItem[];
+  const items = (await Listing.find(PUBLIC_LISTING, { _id: 0, id: 1, propertyType: 1, transactionType: 1 }).lean()) as unknown as ListingItem[];
   return items.map((item) => ({ slug: listingSlug(item) }));
 }
 

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Building2, MapPin, Phone, Star } from "lucide-react";
 import { connectDB } from "@/lib/db/mongo";
-import { Agent, Listing } from "@/lib/db/models";
+import { Agent, Listing, PUBLIC_LISTING } from "@/lib/db/models";
 import { imageSrc, PROPERTY_LABELS, TRANSACTION_LABELS } from "@/lib/listing/labels";
 import { shortPrice } from "@/lib/listing/price";
 import { toPersianDigits } from "@/lib/format";
@@ -53,7 +53,7 @@ export default async function AdvisorPage({ params }: { params: Params }) {
   const cities = await getSiteContent("cities");
   const cityName = cities.find((c) => c.slug === agent.city)?.name ?? agent.city;
   const listings = (await Listing.find(
-    { "advisor.id": agent.id },
+    { "advisor.id": agent.id, ...PUBLIC_LISTING },
     { _id: 0, id: 1, propertyType: 1, transactionType: 1, labelCity: 1, shortLocation: 1, size: 1, bedrooms: 1, price: 1, rent: 1, images: { $slice: 1 } },
   ).sort({ id: -1 }).limit(24).lean()) as unknown as ListingCard[];
 

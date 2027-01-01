@@ -1,6 +1,6 @@
 // Listing queries for the buy and rent pages. Sample data is read from the `listings` collection.
 import { connectDB } from "./mongo";
-import { Listing } from "./models";
+import { Listing, PUBLIC_LISTING } from "./models";
 import type { ListingFilters } from "@/lib/listing/filters";
 
 // Filters for the buy and rent pages. Price is the sale price for buy and the monthly rent for rent.
@@ -39,7 +39,7 @@ const SORTS: Record<NonNullable<ListingFilter["sort"]>, (priceField: string) => 
 // Returns matching listings and the total count. Newest first by default.
 export async function findListings(filter: ListingFilter, page = 1, limit = 20) {
   await connectDB();
-  const query: Record<string, unknown> = {};
+  const query: Record<string, unknown> = { ...PUBLIC_LISTING };
   if (filter.city) query.city = filter.city;
   if (filter.transactionType) query.transactionType = filter.transactionType;
   if (filter.propertyType) query.propertyType = filter.propertyType;
