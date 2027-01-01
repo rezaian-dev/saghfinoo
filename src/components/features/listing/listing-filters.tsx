@@ -13,8 +13,8 @@ import { BATHROOM_OPTIONS, filtersToQuery, hasActiveFilters, type BathroomType, 
 import { PROPERTY_LABELS } from "@/lib/listing/labels";
 import { toPersianDigits } from "@/lib/format";
 import { cn } from "@/lib/utils";
+import PriceRangeFilter from "@/components/features/listing/price-range-filter";
 
-const MILLION = 1_000_000;
 // Property types with unique labels (apartment and farm share one label).
 const UNIQUE_TYPES = Object.entries(PROPERTY_LABELS).filter(([, v], i, arr) => arr.findIndex(([, x]) => x === v) === i);
 
@@ -31,8 +31,6 @@ const COUNT_OPTIONS: { value: CountFilter | undefined; label: string }[] = [
 const BATHROOM_COUNT_OPTIONS = [{ value: undefined, label: "هر تعداد" }, ...COUNT_OPTIONS.slice(2)];
 
 // Millions of toman in the form, toman in the URL.
-const toMillion = (v: number | undefined) => (v === undefined ? "" : String(Math.round(v / MILLION)));
-const fromMillion = (s: string) => (s.trim() === "" || !Number.isFinite(Number(s)) ? undefined : Math.max(0, Math.round(Number(s) * MILLION)));
 const toCount = (s: string) => (s.trim() === "" || !Number.isFinite(Number(s)) ? undefined : Math.max(0, Math.round(Number(s))));
 
 function Section({ icon: Icon, title, children }: { icon: React.ComponentType<{ className?: string }>; title: string; children: React.ReactNode }) {
@@ -100,7 +98,6 @@ export default function ListingFilters({ transactionType, city, initial }: { tra
   const [draft, setDraft] = useState<ListingFilters>(initial);
   const [count, setCount] = useState<number | null>(null);
   const active = hasActiveFilters(initial);
-  const priceLabel = transactionType === "rent" ? "اجاره ماهانه" : "قیمت کل";
   const activeCount = [draft.propertyType, draft.bedrooms, draft.parking, draft.storage, draft.elevator, draft.bathrooms, draft.bathroomType, draft.minPrice, draft.maxPrice, draft.minSize, draft.maxSize, draft.immediate].filter((v) => v !== undefined && v !== "" && v !== false).length;
 
   const set = <K extends keyof ListingFilters>(key: K, value: ListingFilters[K]) => setDraft((d) => ({ ...d, [key]: value }));
@@ -161,7 +158,7 @@ export default function ListingFilters({ transactionType, city, initial }: { tra
               <p className="text-xs font-bold text-gray-8">نوع ملک</p>
               <SelectField aria-label="نوع ملک" value={draft.propertyType ?? ""} onValueChange={(v) => set("propertyType", v || undefined)} options={[{ value: "", label: "همه‌ی انواع" }, ...UNIQUE_TYPES.map(([k, v]) => ({ value: k, label: v }))]} />
             </div>
-            <RangeFields label={priceLabel} unit="میلیون تومان" from={toMillion(draft.minPrice)} to={toMillion(draft.maxPrice)} onFrom={(s) => set("minPrice", fromMillion(s))} onTo={(s) => set("maxPrice", fromMillion(s))} />
+            <PriceRangeFilter transactionType={transactionType} min={draft.minPrice} max={draft.maxPrice} onChange={({ min, max }) => setDraft((d) => ({ ...d, minPrice: min, maxPrice: max }))} />
             <RangeFields label="متراژ" unit="متر مربع" from={draft.minSize?.toString() ?? ""} to={draft.maxSize?.toString() ?? ""} onFrom={(s) => set("minSize", toCount(s))} onTo={(s) => set("maxSize", toCount(s))} />
           </Section>
 
