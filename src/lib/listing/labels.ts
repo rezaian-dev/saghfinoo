@@ -20,3 +20,12 @@ export const imageSrc = (path: string) => (path.startsWith("/") || path.startsWi
 // One-line listing title used in lists (chat, visits, alerts).
 export const listingTitle = (l: { size?: number; labelCity?: string }, fallbackId?: number) =>
   l.size && l.labelCity ? `${l.size} متر در ${l.labelCity}` : `آگهی ${fallbackId ?? ""}`.trim();
+
+// Dynamic segments can arrive still percent-encoded (Persian city slugs), so decode before matching.
+export const decodeParam = (value: string) => {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+};
