@@ -1,4 +1,5 @@
 """Builds the README banner: 3D background (docs/banner-bg.png) + Persian title, logo and stack chips.
+Stack logos are the official brand marks from Simple Icons (CC0), pre-rendered in scripts/assets/brand/.
 
 Usage: python3 scripts/assets/build-banner.py  ->  docs/hero.png (1600x900)
 The text block sits in the empty left part of the background; the buildings stay untouched.
@@ -12,21 +13,20 @@ LOGO = os.path.join(ROOT, "public/images/logos/logo.png")
 BOLD = os.path.join(ROOT, "scripts/assets/fonts/Shabnam-bold.ttf")
 REG = os.path.join(ROOT, "scripts/assets/fonts/Shabnam-regular.ttf")
 OUT = os.path.join(ROOT, "docs/hero.png")
+BRAND = os.path.join(ROOT, "scripts/assets/brand")
 RED = (203, 27, 27)
 INK = (28, 28, 28)
 MUTED = (88, 88, 88)
 RIGHT_EDGE = 740  # right edge of the text column (RTL); buildings start around x=800
 PERSIAN = re.compile(r"[\u0600-\u06FF]")
 
-def chip(draw, x, y, label, font):
-    latin = not PERSIAN.search(label)
-    w = int(draw.textlength(label, font=font, direction=None if latin else "rtl", language=None if latin else "fa")) + 58
+def chip(canvas, draw, x, y, label, slug, font):
+    """White pill with the brand logo and its name; returns the pill width."""
+    logo = Image.open(os.path.join(BRAND, f"{slug}.png")).convert("RGBA").resize((28, 28), Image.LANCZOS)
+    w = 18 + 28 + 10 + int(draw.textlength(label, font=font)) + 20
     draw.rounded_rectangle([x, y, x + w, y + 46], radius=23, fill=(255, 255, 255, 240), outline=(0, 0, 0, 24), width=1)
-    draw.ellipse([x + 18, y + 17, x + 30, y + 29], fill=RED)
-    if latin:
-        draw.text((x + 40, y + 23), label, font=font, fill=INK, anchor="lm")
-    else:
-        draw.text((x + w - 18, y + 23), label, font=font, fill=INK, anchor="rm", direction="rtl", language="fa")
+    canvas.alpha_composite(logo, (x + 16, y + 9))
+    draw.text((x + 16 + 28 + 10, y + 23), label, font=font, fill=INK, anchor="lm")
     return w
 
 def main():
@@ -57,14 +57,14 @@ def main():
 
     # Stack chips in three rows, starting at the left margin
     cf = ImageFont.truetype(BOLD, 22)
-    rows = [["Next.js 16", "React 19", "TypeScript", "MongoDB"],
-            ["Better Auth", "Tailwind CSS 4", "shadcn/ui", "Leaflet"],
-            ["Zod", "React Hook Form"]]
+    rows = [[("Next.js 16", "nextdotjs"), ("React 19", "react"), ("TypeScript", "typescript"), ("MongoDB", "mongodb")],
+            [("Tailwind CSS 4", "tailwindcss"), ("Better Auth", "betterauth"), ("shadcn/ui", "shadcnui"), ("Leaflet", "leaflet")],
+            [("Zod", "zod"), ("React Hook Form", "reacthookform")]]
     y = 716
     for row in rows:
         x = 84
-        for label in row:
-            x += chip(draw, x, y, label, cf) + 12
+        for label, slug in row:
+            x += chip(canvas, draw, x, y, label, slug, cf) + 12
         y += 58
 
     canvas.convert("RGB").save(OUT, "PNG", optimize=True)
