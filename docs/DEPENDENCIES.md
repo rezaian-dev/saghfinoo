@@ -43,7 +43,7 @@
 | بسته | دلیل استفاده | مستند رسمی |
 |---|---|---|
 | `typescript` | بررسی نوع در کد و در build | https://www.typescriptlang.org/docs |
-| `eslint`, `@eslint/js`, `eslint-config-next`, `eslint-plugin-react`, `eslint-plugin-react-hooks`, `eslint-plugin-react-refresh`, `globals` | کیفیت کد و قواعد hooks | https://eslint.org/docs/latest/ |
+| `eslint`, `eslint-config-next` | کیفیت کد؛ eslint-config-next قواعد Core Web Vitals و TypeScript را در flat config می‌دهد | https://nextjs.org/docs/app/api-reference/config/eslint |
 | `@playwright/test` | تست‌های e2e (ادمین و moderation) | https://playwright.dev/docs/intro |
 | `tsx` | اجرای اسکریپت seed با TypeScript | https://tsx.is |
 | `postcss` | پردازش CSS برای Tailwind | https://postcss.org |
