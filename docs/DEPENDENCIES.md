@@ -30,6 +30,7 @@
 | `tailwindcss`, `@tailwindcss/postcss` | ^4.3.5 | سیستم استایل؛ کلاس‌های ابزاری و متغیرهای تم | https://tailwindcss.com/docs |
 | `tw-animate-css` | ^1.5.0 | انیمیشن‌های آماده‌ی shadcn/ui؛ انیمیشن‌های CSS بدون JavaScript | https://github.com/Wombosvideo/tw-animate-css |
 | `radix-ui` | ^1.10.1 | کامپوننت‌های بدون استایل و قابل دسترس (Dialog، Popover، Select، Tooltip) | https://www.radix-ui.com/primitives/docs |
+| `motion` | ^15.1.0 | انیمیشن ورود و ثبت‌نام (چرخش سه‌بعدی و جابه‌جایی تب) با `LazyMotion` و `domMax` برای کاهش حجم بسته؛ فقط در صفحات احراز هویت | https://motion.dev/docs/react-lazy-motion |
 | `shadcn` (CLI) | ^4.24.1 | تولید کامپوننت‌های UI در کد پروژه، نه وابستگی زمان اجرا | https://ui.shadcn.com/docs |
 | `class-variance-authority` | ^0.7.1 | نسخه‌های دکمه و نشانگرها با variant | https://cva.style/docs |
 | `clsx`, `tailwind-merge` | ^2.1.1, ^3.7.3 | ترکیب امن کلاس‌های شرطی و حذف تعارض‌های Tailwind | https://github.com/dcastil/tailwind-merge |

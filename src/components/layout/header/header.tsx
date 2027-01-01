@@ -54,7 +54,7 @@ export default function Header({ desktopMenu, mobileMenu }: { desktopMenu: MenuI
   const handleRegister = () => {
     if (user) {
       setMenuOpen(false);
-      router.push("/register");
+      router.push("/profile/new-ad");
     } else {
       notifyError("لطفاً ابتدا وارد حساب کاربری خود شوید!");
     }

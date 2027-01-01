@@ -22,7 +22,7 @@ export default async function MyAdsPage() {
           <h1 className="text-2xl font-bold text-gray-12 md:text-[32px]">آگهی‌های من</h1>
           <p className="mt-1 text-sm text-primary">{toPersianDigits(items.length)} آگهی</p>
         </div>
-        <Link href="/register" className="inline-flex h-11 items-center rounded-lg bg-primary px-5 text-sm text-white">ثبت آگهی جدید</Link>
+        <Link href="/profile/new-ad" className="inline-flex h-11 items-center rounded-lg bg-primary px-5 text-sm text-white">ثبت آگهی جدید</Link>
       </div>
       {items.length > 0 ? (
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">{items.map((item) => <ListingCard key={item.id} item={item} />)}</div>

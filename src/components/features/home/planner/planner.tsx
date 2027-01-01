@@ -30,7 +30,7 @@ const CARDS = [
     btnContent: "ثبت آگهی",
     img: "/images/landing/home-newuser/property-owner.webp",
     alt: "propertyOwner",
-    link: "/register",
+    link: "/profile/new-ad",
   },
 ];
 

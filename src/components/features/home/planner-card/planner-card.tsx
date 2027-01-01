@@ -17,7 +17,7 @@ type HousingInfoBoxProps = {
   link: string;
 };
 
-const REGISTER_LINK = "/register";
+const REGISTER_LINK = "/profile/new-ad";
 
 // Info card with an image, text and an action button.
 // The register button requires a logged-in user.
